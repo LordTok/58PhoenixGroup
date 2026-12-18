@@ -1,299 +1,134 @@
 <!DOCTYPE html>
 <html lang="sk">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://cdn.discordapp.com https://media.discordapp.net; media-src 'self'; connect-src 'self' https://hrfvenycjsenjlbpztsd.supabase.co wss://hrfvenycjsenjlbpztsd.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://cdn.discordapp.com https://media.discordapp.net; font-src 'self'; media-src 'self'; connect-src 'self' https://hrfvenycjsenjlbpztsd.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script>
-(function(){
-  function maCache(){ try { return !!JSON.parse(localStorage.getItem("pg_ucet")||"null"); } catch(e){ return false; } }
-  function nastav(){ if(maCache()){ if(document.documentElement.className.indexOf("pg-auth")<0) document.documentElement.className+=" pg-auth"; } else { document.documentElement.classList.remove("pg-auth"); } }
-  nastav();
-  // vytvor banner hneď ako sa dá, nečakaj na skript na konci stránky
-  function skusChip(){
-    if (!maCache()) return;
-    if (typeof window.pgNavChip === "function" && document.querySelector("nav") && !document.getElementById("pg-nav-wrap")) {
-      try { window.pgNavChip(); } catch(e){}
-    }
-  }
-  var raf = 0, pokusy = 0;
-  function slucka(){
-    skusChip();
-    if (document.getElementById("pg-nav-wrap") || pokusy++ > 120) { cancelAnimationFrame(raf); return; }
-    raf = requestAnimationFrame(slucka);
-  }
-  function start(){ nastav(); slucka(); }
-  if (window.addEventListener) window.addEventListener("pagereveal", start);
-  window.addEventListener("pageshow", start);
-  // spusti aj hneď (pre prípad že nav už je)
-  slucka();
-})();
-</script>
-<style>html.pg-auth nav a[href="clenska-zona.html"]:not(#pg-nav-chip){display:none !important;}html.pg-auth #pg-nav-wrap{display:inline-block !important;}#pg-nav-chip{visibility:visible !important;}</style>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index,follow">
 <title>Podpora a prvé kroky — 58. Phoenix Group</title>
-<style>@view-transition { navigation: none; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }</style>
-<link rel="prefetch" href="clenska-zona.html">
-<link rel="prefetch" href="index.html">
-<link rel="prefetch" href="kronika.html">
-
-<meta name="description" content="Od Discordu po prvý výcvik — návod na pripojenie, modpacky, TeamSpeak, riešenie problémov a pravidlá 58. Phoenix Group.">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta name="description" content="Ako sa pripojiť k 58. Phoenix Group: Discord, pohovor, TeamSpeak, modpacky a základný výcvik. Riešenie najčastejších problémov a pravidlá.">
+<meta name="theme-color" content="#0a0b0d">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="58. Phoenix Group">
 <meta property="og:title" content="Podpora a prvé kroky — 58. Phoenix Group">
-<meta property="og:description" content="Od Discordu po prvý výcvik — všetko, čo nováčik potrebuje na jednom mieste.">
-<meta property="og:image" content="https://lordtok.github.io/58PhoenixGroup/assets/og-nahlad.jpg">
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<style>
-  :root {
-    --oliva: #242B1C; --oliva-svetla: #35402A; --oliva-panel: #2C3522;
-    --khaki: #9C9C74; --khaki-svetla: #C2C29E; --hneda: #C2A57B;
-    --text: #D8D8C0; --text-tlm: #A8A890;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--oliva); color: var(--text); font-family: 'Barlow', sans-serif; line-height: 1.6; }
-  h1, h2, h3 { font-family: 'Staatliches', sans-serif; letter-spacing: 3px; color: var(--khaki-svetla); font-weight: 400; }
-  a { color: var(--khaki-svetla); }
-  .sirka { box-sizing: content-box; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-
-  nav {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(36,43,28,.94); backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--oliva-svetla);
-  }
-  .nav-vnutro { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 24px; max-width: 1120px; margin: 0 auto; }
-  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  .nav-logo img { width: 38px; height: 38px; }
-  .nav-logo span { font-family: 'Staatliches', sans-serif; font-size: 20px; letter-spacing: 2px; color: var(--khaki-svetla); }
-  .nav-linky { display: flex; gap: 22px; flex-wrap: wrap; }
-  .nav-linky a { font-family: 'Staatliches', sans-serif; font-size: 16px; letter-spacing: 2px; text-decoration: none; color: var(--khaki); }
-  .nav-linky a:hover, .nav-linky a.tu { color: var(--khaki-svetla); }
-  @media (max-width: 640px) { .nav-linky { gap: 14px; } .nav-linky a { font-size: 14px; } }
-
-  header.podpora-hero {
-    background: linear-gradient(rgba(28,34,22,.85), rgba(36,43,28,.96)), url('assets/gal-prieskum.webp') center 40% / cover no-repeat;
-    border-bottom: 1px solid var(--oliva-svetla);
-    text-align: center; padding: 76px 24px 84px;
-  }
-  .podpora-hero .eyebrow { font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: 5px; color: var(--hneda); }
-  .podpora-hero h1 { font-size: clamp(36px, 6.5vw, 60px); margin-top: 6px; }
-  .podpora-hero p { max-width: 620px; margin: 18px auto 0; font-size: 17px; }
-
-  section { padding: 68px 0; }
-  section[id] { scroll-margin-top: 118px; }
-  .sekcia-hlava { margin-bottom: 34px; }
-  .sekcia-hlava .eyebrow { font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: 5px; color: var(--hneda); }
-  .sekcia-hlava h2 { font-size: clamp(28px, 4.5vw, 40px); margin-top: 4px; }
-  .sekcia-hlava p { max-width: 620px; margin-top: 12px; font-size: 15px; color: var(--text-tlm); }
-
-  .kroky { counter-reset: krok; display: grid; gap: 18px; max-width: 780px; }
-  .krok {
-    background: var(--oliva-panel); border: 1px solid var(--khaki); border-radius: 6px;
-    padding: 22px 24px 22px 78px; position: relative;
-  }
-  .krok::before {
-    counter-increment: krok; content: counter(krok, decimal-leading-zero);
-    position: absolute; left: 22px; top: 20px;
-    font-family: 'Staatliches', sans-serif; font-size: 30px; color: var(--hneda);
-  }
-  .krok h3 { font-size: 21px; letter-spacing: 2px; }
-  .krok p { margin-top: 8px; font-size: 15px; }
-  .krok .tip { margin-top: 10px; font-size: 14px; color: var(--text-tlm); border-left: 3px solid var(--hneda); padding-left: 12px; }
-  .krok a.tlacitko {
-    display: inline-block; margin-top: 12px; padding: 9px 18px;
-    font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: 2px;
-    color: var(--oliva); background: var(--khaki); border-radius: 4px; text-decoration: none;
-  }
-  .krok a.tlacitko:hover { background: var(--khaki-svetla); }
-
-  #problemy { background: var(--oliva-panel); border-top: 1px solid var(--oliva-svetla); border-bottom: 1px solid var(--oliva-svetla); }
-  .problem { max-width: 780px; border: 1px solid var(--khaki); border-radius: 6px; background: var(--oliva-svetla); margin-bottom: 12px; overflow: hidden; }
-  .problem summary {
-    cursor: pointer; list-style: none; padding: 16px 20px;
-    font-family: 'Staatliches', sans-serif; font-size: 18px; letter-spacing: 2px; color: var(--khaki-svetla);
-  }
-  .problem summary::-webkit-details-marker { display: none; }
-  .problem summary::before { content: '▸ '; color: var(--hneda); }
-  .problem[open] summary::before { content: '▾ '; }
-  .problem .riesenie { padding: 0 20px 18px; font-size: 15px; }
-  .problem .riesenie code {
-    background: var(--oliva); border: 1px solid var(--khaki); border-radius: 3px;
-    padding: 1px 6px; font-size: 13.5px; color: var(--khaki-svetla);
-  }
-
-  .pravidla { max-width: 780px; }
-  .pravidla li {
-    list-style: none; padding: 14px 18px 14px 42px; position: relative;
-    background: var(--oliva-panel); border: 1px solid var(--khaki); border-radius: 6px;
-    margin-bottom: 10px; font-size: 15.5px;
-  }
-  .pravidla li::before {
-    content: '▸'; position: absolute; left: 18px; top: 14px;
-    color: var(--hneda); font-family: 'Staatliches', sans-serif; font-size: 18px;
-  }
-  .pravidla li strong { color: var(--khaki-svetla); }
-  .navrh-stitok {
-    display: inline-block; margin-top: 14px; padding: 2px 10px;
-    font-family: 'Staatliches', sans-serif; font-size: 12px; letter-spacing: 2px;
-    color: var(--text-tlm); border: 1px dashed var(--text-tlm); border-radius: 3px;
-  }
-
-  .pomoc {
-    max-width: 780px; margin-top: 34px; padding: 22px 24px;
-    border: 1px solid var(--hneda); border-radius: 8px;
-    background: linear-gradient(135deg, var(--oliva-svetla), var(--oliva-panel));
-  }
-  .pomoc h3 { font-size: 20px; letter-spacing: 2px; }
-  .pomoc p { margin-top: 8px; font-size: 15px; }
-
-  footer { background: #1C2216; border-top: 1px solid var(--oliva-svetla); padding: 36px 0; text-align: center; }
-  .paticka-linky { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
-  .paticka-linky a { font-family: 'Staatliches', sans-serif; font-size: 16px; letter-spacing: 2px; text-decoration: none; color: var(--khaki); }
-  .paticka-linky a:hover { color: var(--khaki-svetla); }
-  .paticka-copy { margin-top: 18px; font-size: 13px; letter-spacing: 1px; color: var(--text-tlm); }
-</style>
-<script src="./config.js?v=0.78"></script>
-<script src="./pg-core.js?v=0.78"></script>
+<meta property="og:description" content="Ako sa pripojiť k 58. Phoenix Group: Discord, pohovor, TeamSpeak, modpacky a základný výcvik. Riešenie najčastejších problémov a pravidlá.">
+<meta property="og:image" content="https://lordtok.github.io/58PhoenixGroup/assets/img/og-nahlad.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preload" href="assets/fonts/Oswald-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/css/pg.css?v=1.0">
+<script src="assets/js/config.js?v=1.0"></script>
+<script src="assets/js/pg-core.js?v=1.0"></script>
 </head>
 <body>
-
-<nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(36,43,28,.94); backdrop-filter: blur(6px); border-bottom: 1px solid #35402A;">
-  <div style="box-sizing: content-box; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 24px; max-width: 1120px; margin: 0 auto;">
-    <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
-      <img src="assets/phoenix58.png" alt="" style="width: 38px; height: 38px; display: block;">
-      <span style="font-family: 'Staatliches', sans-serif; font-size: 20px; letter-spacing: 2px; color: #C2C29E;">58. Phoenix Group</span>
-    </a>
-    <div style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap;">
-      <a href="index.html" style="font-family: 'Staatliches', sans-serif; font-size: 16px; letter-spacing: 2px; text-decoration: none; color: #9C9C74;" style-hover="color: #C2C29E;">Domov</a>
-      <a href="kronika.html" style="font-family: 'Staatliches', sans-serif; font-size: 16px; letter-spacing: 2px; text-decoration: none; color: #9C9C74;" style-hover="color: #C2C29E;">Kampaň</a>
-      <a href="podpora.html" style="font-family: 'Staatliches', sans-serif; font-size: 16px; letter-spacing: 2px; text-decoration: none; color: #C2C29E;" style-hover="color: #C2C29E;">Podpora</a>
-      <a href="clenska-zona.html" style="font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: 2px; text-decoration: none; color: #C2C29E; border: 1px solid #9C9C74; padding: 7px 14px; border-radius: 4px;" style-hover="background: #35402A; border-color: #C2C29E;">Prihlásiť</a>
-      <a href="admin.html" style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 2px; text-decoration: none; color: #C2A57B; border: 1px solid #6E4C36; padding: 6px 12px; border-radius: 4px;" title="Veliteľské rozhranie">⚙ Admin</a>
-    </div>
+<a class="skip" href="#obsah">Preskočiť na obsah</a>
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="index.html"><img src="assets/img/phoenix58.png" alt="" width="32" height="32"><span>58. Phoenix Group</span></a>
+    <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="nav__links" aria-label="Hlavná navigácia">
+      <a class="nav__link" href="index.html">Domov</a>
+      <a class="nav__link" href="kronika.html">Kampaň</a>
+      <a class="nav__link" href="podpora.html" aria-current="page">Podpora</a>
+      <a class="nav__login" href="clenska-zona.html" data-acc>Prihlásiť sa</a>
+    </nav>
   </div>
-</nav>
-<div style="height: 59px;"></div>
-<div style="border-bottom: 1px solid #35402A; background: #1C2216; position: fixed; top: 59px; left: 0; right: 0; z-index: 40;">
-  <div style="box-sizing: content-box; display: flex; gap: 4px; max-width: 1120px; margin: 0 auto; padding: 0 24px; overflow-x: auto;">
-    <a href="#prve-kroky" style="border-bottom: 3px solid transparent; color: #9C9C74; font-family: 'Staatliches', sans-serif; font-size: 17px; letter-spacing: 2px; padding: 14px 18px 11px; text-decoration: none; white-space: nowrap; transition: color .2s, border-color .2s;" style-hover="color: #C2C29E;">Prvé kroky</a>
-    <a href="#problemy" style="border-bottom: 3px solid transparent; color: #9C9C74; font-family: 'Staatliches', sans-serif; font-size: 17px; letter-spacing: 2px; padding: 14px 18px 11px; text-decoration: none; white-space: nowrap; transition: color .2s, border-color .2s;" style-hover="color: #C2C29E;">Riešenie problémov</a>
-    <a href="#pravidla" style="border-bottom: 3px solid transparent; color: #9C9C74; font-family: 'Staatliches', sans-serif; font-size: 17px; letter-spacing: 2px; padding: 14px 18px 11px; text-decoration: none; white-space: nowrap; transition: color .2s, border-color .2s;" style-hover="color: #C2C29E;">Pravidlá</a>
-  </div>
-</div>
-<div style="height: 49px;"></div>
-<main>
-<header class="podpora-hero">
-  <div class="eyebrow">Podpora</div>
-  <h1>Od Discordu po prvý výcvik</h1>
-  <p>Všetko, čo potrebuješ na pripojenie k nám — krok za krokom, bez stresu. A keby čokoľvek nešlo podľa plánu, riešenia najčastejších problémov máš hneď pod tým.</p>
 </header>
+<main id="obsah">
+<section class="hero hero--page" aria-label="Úvod">
+  <img class="hero__media" src="assets/img/gal-schody.webp" alt="">
+  <span class="hero__shade"></span>
+  <div class="hero__in">
+    <div class="eyebrow">Podpora</div>
+    <h1 class="h-1">Od Discordu po prvý výcvik</h1>
+    <p class="lead">Všetko, čo potrebuješ na pripojenie k nám — krok za krokom, bez stresu. A keby niečo nešlo podľa plánu, riešenia najčastejších problémov máš hneď pod tým.</p>
+  </div>
+</section>
+<nav class="subnav" aria-label="Sekcie podpory"><div class="subnav__in">
+    <a class="subnav__a" href="#kroky">Prvé kroky</a>
+    <a class="subnav__a" href="#problemy">Riešenie problémov</a>
+    <a class="subnav__a" href="#pravidla">Pravidlá</a>
+</div></nav>
 
-<section id="prve-kroky">
-  <div class="sirka">
-    <div class="sekcia-hlava">
-      <div class="eyebrow">Krok za krokom</div>
-      <h2>Prvé kroky</h2>
-    </div>
-    <div class="kroky">
-      <div class="krok">
-        <h3>Pridaj sa na Discord</h3>
-        <p>Discord je centrum života klanu — organizácia, oznamy, pokec. Po pripojení napíš do náborového kanála, že máš záujem o vstup, a označ moderátorov.</p>
-        <a class="tlacitko" href="https://discord.gg/2sQKH3RkG9">Pripojiť sa na Discord ▸</a>
-      </div>
-      <div class="krok">
-        <h3>Pohovor s moderátorom</h3>
-        <p>Aj naši moderátori sú len ľudia — ozvú sa, hneď ako budú k dispozícii. Predstavíme ti fungovanie klanu, ty nám povieš niečo o sebe a dostaneš prístup ďalej.</p>
-      </div>
-      <div class="krok">
-        <h3>Nainštaluj si TeamSpeak</h3>
-        <p>Počas misií komunikujeme cez TeamSpeak — Discord počas hry nestačí. Stiahni si klienta a adresu nášho servera dostaneš po pohovore na Discorde.</p>
-        <a class="tlacitko" href="https://teamspeak.com/en/downloads/" target="_blank" rel="noopener">Stiahnuť TeamSpeak ▸</a>
-      </div>
-      <div class="krok">
-        <h3>Prihlás sa na odber modpackov</h3>
-        <p>Na Steam Workshope sa prihlás na odber modpacku <strong>Engine</strong> (technický základ, povinný vždy) a modpacku éry, ktorú budeme hrať — pre bežné sobotné misie je to <strong>Moderna</strong>. Steam stiahne všetko sám.</p>
-        <p class="tip">Sťahuje sa niekoľko gigabajtov — sprav to deň vopred, nie hodinu pred misiou. 🤓</p>
-        <a class="tlacitko" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2228993580" target="_blank" rel="noopener">Engine ▸</a>
-        <a class="tlacitko" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2228993880" target="_blank" rel="noopener">Moderna ▸</a>
-      </div>
-      <div class="krok">
-        <h3>Zapni módy v Arma 3 Launcheri</h3>
-        <p>Otvor Arma 3 Launcher → záložka Mods → over, že módy z modpacku sú stiahnuté a zaškrtnuté. Ideálne si z nich vytvor preset, nech ich nabudúce zapneš jedným klikom.</p>
-      </div>
-      <div class="krok">
-        <h3>Príď na základný výcvik</h3>
-        <p>Základný prijímací výcvik (ZaV) má šesť etáp a pripraví ťa na ostré misie. Termín si dohodneme na Discorde — a potom už len sobota 15:30, prvá kapitola s nami.</p>
-      </div>
+<section id="kroky" class="section">
+  <div class="wrap">
+    <div class="eyebrow">Krok za krokom</div>
+    <h2 class="h-2">Prvé kroky</h2>
+    <div class="steps" data-mt>
+      <div class="step"><h3>Pridaj sa na Discord</h3><p>Discord je centrum života klanu — organizácia, oznamy, pokec. Po pripojení napíš do náborového kanála, že máš záujem o vstup, a označ moderátorov.</p><div class="row"><a class="btn btn--sm btn--accent" href="https://discord.gg/2sQKH3RkG9" data-discord rel="noopener">Pripojiť sa na Discord ▸</a></div></div>
+      <div class="step"><h3>Pohovor s moderátorom</h3><p>Aj naši moderátori sú len ľudia — ozvú sa, hneď ako budú k dispozícii. Predstavíme ti fungovanie klanu, ty nám povieš niečo o sebe a dostaneš prístup ďalej.</p></div>
+      <div class="step"><h3>Nainštaluj si TeamSpeak</h3><p>Počas misií komunikujeme cez TeamSpeak — Discord počas hry nestačí. Stiahni si klienta; adresu nášho servera dostaneš po pohovore na Discorde.</p><div class="row"><a class="btn btn--sm btn--ghost" href="https://teamspeak.com/en/downloads/" rel="noopener">Stiahnuť TeamSpeak ▸</a></div></div>
+      <div class="step"><h3>Prihlás sa na odber modpackov</h3><p>Na Steam Workshope sa prihlás na odber modpacku Engine (technický základ, povinný vždy) a modpacku éry, ktorú budeme hrať — pre bežné sobotné misie je to Moderna. Steam stiahne všetko sám.</p><p class="note">Sťahuje sa niekoľko gigabajtov — sprav to deň vopred, nie hodinu pred misiou.</p><div class="row"><a class="btn btn--sm btn--ghost" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2228993580" rel="noopener">Engine ▸</a><a class="btn btn--sm btn--ghost" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2228993880" rel="noopener">Moderna ▸</a></div></div>
+      <div class="step"><h3>Zapni módy v Arma 3 Launcheri</h3><p>Otvor Arma 3 Launcher → záložka Mods → over, že módy z modpacku sú stiahnuté a zaškrtnuté. Ideálne si z nich vytvor preset, nech ich nabudúce zapneš jedným klikom.</p></div>
+      <div class="step"><h3>Príď na základný výcvik</h3><p>Základný prijímací výcvik (ZaV) má šesť etáp a pripraví ťa na ostré misie. Termín si dohodneme na Discorde — a potom už len sobota 15:30, prvá kapitola s nami.</p></div>
     </div>
   </div>
 </section>
 
-<section id="problemy">
-  <div class="sirka">
-    <div class="sekcia-hlava">
-      <div class="eyebrow">Keď niečo nejde</div>
-      <h2>Riešenie problémov</h2>
+<section id="problemy" class="section section--alt">
+  <div class="wrap">
+    <div class="eyebrow">Keď niečo nejde</div>
+    <h2 class="h-2">Riešenie problémov</h2>
+    <div class="acco" data-mt>
+      <details><summary>Server ma nepustí — hlási zlé alebo chýbajúce módy</summary><div class="acco__body"><p>Najčastejší problém. Over v Launcheri, že máš zapnuté <strong>všetky</strong> módy z modpacku a <strong>žiadne navyše</strong>. Potom v Steame: knižnica → Arma 3 → pravý klik → Vlastnosti → Nainštalované súbory → <strong>Overiť integritu</strong>. Ak Workshop hlási aktualizácie, počkaj, kým dobehnú.</p></div></details>
+      <details><summary>Módy sa sťahujú večnosť alebo sa sťahovanie zaseklo</summary><div class="acco__body"><p>V Steame: Nastavenia → Sťahovanie → zruš obmedzenie rýchlosti a vyskúšaj zmeniť región sťahovania. Zaseknutému odberu pomôže zrušiť ho a prihlásiť sa znova. A pamätaj na pravidlo z kroku 04 — deň vopred, nie hodinu.</p></div></details>
+      <details><summary>V TeamSpeaku ma nepočuť / nepočujem ostatných</summary><div class="acco__body"><p>Nastavenia → Options → Capture: over správny mikrofón a režim (odporúčame Push-to-Talk). V Playback over výstupné zariadenie. Ak používame rádiový mód (TFAR/ACRE), musí bežať Arma aj plugin — pomôžeme ti to nastaviť pred prvou misiou.</p></div></details>
+      <details><summary>Arma po zapnutí módov padá pri štarte</summary><div class="acco__body"><p>Typicky konflikt s módmi navyše. Vypni všetko, čo nie je v našom modpacku (hlavne staré osobné módy), a skús znova. Ak pád ostáva, over integritu hry v Steame (postup vyššie).</p></div></details>
     </div>
-    <details class="problem">
-      <summary>Server ma nepustí — hlási zlé alebo chýbajúce módy</summary>
-      <div class="riesenie">Najčastejší problém. Over v Launcheri, že máš zapnuté <strong>všetky</strong> módy z modpacku a <strong>žiadne navyše</strong>. Potom v Steame: knižnica → Arma 3 → pravý klik → Vlastnosti → Nainštalované súbory → <code>Overiť integritu</code>. Ak Workshop hlási aktualizácie, počkaj, kým dobehnú.</div>
-    </details>
-    <details class="problem">
-      <summary>Módy sa sťahujú večnosť alebo sa sťahovanie zaseklo</summary>
-      <div class="riesenie">V Steame: Nastavenia → Sťahovanie → zruš obmedzenie rýchlosti a vyskúšaj zmeniť región sťahovania. Zaseknutý odber pomôže zrušiť a prihlásiť znova. A pamätaj na pravidlo z kroku 04 — deň vopred, nie hodinu. 🤓</div>
-    </details>
-    <details class="problem">
-      <summary>V TeamSpeaku ma nepočuť / nepočujem ostatných</summary>
-      <div class="riesenie">Nastavenia → Options → Capture: over správny mikrofón a režim (Push-to-Talk odporúčame). V Playback over výstupné zariadenie. Ak používame rádiový mód (TFAR/ACRE), musí bežať Arma aj plugin — pomôžeme ti to nastaviť pred prvou misiou.</div>
-    </details>
-    <details class="problem">
-      <summary>Arma po zapnutí módov padá pri štarte</summary>
-      <div class="riesenie">Typicky konflikt módov navyše. Vypni všetko, čo nie je v našom modpacku (hlavne staré osobné módy), a skús znova. Ak pád ostáva, over integritu hry v Steame (postup vyššie).</div>
-    </details>
-    <div class="pomoc">
-      <h3>Nič z toho nepomohlo?</h3>
-      <p>Žiadna panika — napíš do technického kanála na <a href="https://discord.gg/2sQKH3RkG9">Discorde</a> a poradíme ti osobne. Nikoho nenecháme stáť pred bránou kvôli technike.</p>
-    </div>
+    <p class="note" data-mt>Nič z toho nepomohlo? Napíš do technického kanála na <a href="https://discord.gg/2sQKH3RkG9" data-discord rel="noopener">Discorde</a> a poradíme ti osobne. Nikoho nenecháme stáť pred bránou kvôli technike.</p>
   </div>
 </section>
 
-<section id="pravidla">
-  <div class="sirka">
-    <div class="sekcia-hlava">
-      <div class="eyebrow">Ako to u nás chodí</div>
-      <h2>Pravidlá</h2>
-      <p>Nie je ich veľa — sme tu, aby sme si hru užili. Ale to, čo tu je, berieme vážne.</p>
+<section id="pravidla" class="section">
+  <div class="wrap">
+    <div class="eyebrow">Ako to u nás chodí</div>
+    <h2 class="h-2">Pravidlá</h2>
+    <p class="lead small muted" data-mt>Nie je ich veľa — sme tu, aby sme si hru užili. Ale to, čo tu je, berieme vážne.</p>
+    <div class="rules" data-mt>
+      <div><b>Hráme seriózne</b><p>Počas misie platí velenie, rádiová disciplína a rola, na ktorú si sa zahlásil. Srandu si užijeme pred misiou a po nej.</p></div>
+      <div><b>Chuť učiť sa</b><p>Nikto nemusí nič vedieť vopred — ale očakávame ochotu prejsť výcvikom a zlepšovať sa.</p></div>
+      <div><b>Rešpekt v komunite</b><p>Na veku, skúsenostiach ani pôvode nezáleží. Urážky, toxicita a povyšovanie sa u nás nemajú miesto.</p></div>
+      <div><b>Zahlásený znamená prítomný</b><p>Ak sa zahlásiš na misiu a nemôžeš prísť, daj vedieť vopred — veliteľ s tebou počíta pri plánovaní.</p></div>
+      <div><b>Technická pripravenosť</b><p>Módy stiahnuté a odskúšané pred misiou, nie počas nej.</p></div>
     </div>
-    <ul class="pravidla">
-      <li><strong>Hráme seriózne.</strong> Počas misie platí velenie, rádiová disciplína a rola, na ktorú si sa zahlásil. Srandu si užijeme pred misiou a po nej.</li>
-      <li><strong>Chuť učiť sa.</strong> Nikto nemusí nič vedieť vopred — ale očakávame ochotu prejsť výcvikom a zlepšovať sa.</li>
-      <li><strong>Rešpekt v komunite.</strong> Na veku, skúsenostiach ani pôvode nezáleží. Urážky, toxicita a povyšovanie sa u nás nemajú miesto.</li>
-      <li><strong>Zahlásený znamená prítomný.</strong> Ak sa zahlásiš na misiu a nemôžeš prísť, daj vedieť vopred — veliteľ s tebou počíta pri plánovaní.</li>
-      <li><strong>Technická pripravenosť.</strong> Módy stiahnuté a odskúšané pred misiou, nie počas nej.</li>
-    </ul>
-    <span class="navrh-stitok">Návrhové znenie — nahradíme oficiálnymi pravidlami z vášho Discordu</span>
+    <div class="todo">Doplň: oficiálne znenie pravidiel z vášho Discordu (toto je návrh).</div>
   </div>
 </section>
 </main>
-
-<footer>
-  <div class="paticka-linky">
-    <a href="index.html">Domov</a>
-    <a href="kronika.html">Kronika</a>
-    <a href="https://discord.gg/2sQKH3RkG9">Discord</a>
-    <a href="https://www.instagram.com/58_phoenix_group/">Instagram</a>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <img src="assets/img/phoenix58.png" alt="" width="44" height="44">
+        <div class="foot__motto">Rise up to fire</div>
+      </div>
+      <div>
+        <h4>Web</h4>
+        <ul>
+          <li><a href="index.html">Domov</a></li>
+          <li><a href="kronika.html">Kampaň</a></li>
+          <li><a href="podpora.html">Podpora</a></li>
+          <li><a href="clenska-zona.html">Členská zóna</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Nájdeš nás</h4>
+        <ul>
+          <li><a href="https://discord.gg/2sQKH3RkG9" data-discord rel="noopener">Discord</a></li>
+          <li><a href="https://www.instagram.com/58_phoenix_group/" rel="noopener">Instagram</a></li>
+          <li><a href="https://units.arma3.com/unit/58pg" rel="noopener">Arma 3 Units</a></li>
+          <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2014515158" rel="noopener">Naše módy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__legal">
+      <p>© 2020–<span data-rok>2026</span> · 58. Phoenix Group · Česko-slovenská Arma 3 MILSIM komunita · <span data-ver></span></p>
+      <p>58. Phoenix Group je fanúšikovská herná komunita (MILSIM) pre hru Arma 3. Všetok obsah webu — jednotky, hodnosti, výcviky aj operácie — je čisto herný a fiktívny. Nie sme skutočná vojenská ani polovojenská organizácia a nemáme žiadne prepojenie s ozbrojenými silami, štátnymi inštitúciami ani reálnymi konfliktami. Arma 3 je produkt spoločnosti Bohemia Interactive a.s.; tento web s ňou nie je oficiálne spojený.</p>
+      <p>Web nepoužíva sledovacie cookies ani analytiku a nenačítava nič od tretích strán. <a href="sukromie.html">Ochrana osobných údajov</a></p>
+    </div>
   </div>
-  <p class="paticka-copy">© 2020–2026 · 58. Phoenix Group · Podpora a prvé kroky</p>
-
-<div style="max-width: 880px; margin: 26px auto 0; padding: 18px 24px 0; border-top: 1px solid rgba(74,90,56,.45); text-align: center;">
-  <p style="margin: 0 0 8px; font-size: 12px; line-height: 1.65; color: #8F8F7A;">58. Phoenix Group je fanúšikovská herná komunita (MILSIM) pre hru <strong style="color:#A8A890; font-weight:600;">Arma 3</strong>. Všetok obsah webu — jednotky, hodnosti, výcviky, operácie aj vyznamenania — je čisto herný a fiktívny. Nie sme skutočná vojenská ani polovojenská organizácia a nemáme žiadne prepojenie s ozbrojenými silami, štátnymi inštitúciami ani reálnymi konfliktami. Arma 3 je produkt spoločnosti Bohemia Interactive a.s.; tento fanúšikovský web s ňou nie je oficiálne spojený.</p>
-  <p style="margin: 0; font-size: 12px; line-height: 1.65; color: #8F8F7A;"><strong style="color:#A8A890; font-weight:600;">Súkromie:</strong> web nepoužíva cookies na sledovanie, reklamu ani analytiku a nenačítava nič od tretích strán (fonty a knižnice sú uložené priamo na webe). Členská zóna používa prihlásenie cez Discord a spracúva len údaje potrebné na chod klanu. <a href="sukromie.html" style="color:#C2C29E;">Ochrana osobných údajov</a></p>
-</div>
 </footer>
-
-<script src="./assets/vendor/supabase.js"></script>
 
 </body>
 </html>

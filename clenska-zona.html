@@ -1,1139 +1,133 @@
 <!DOCTYPE html>
 <html lang="sk">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://cdn.discordapp.com https://media.discordapp.net; media-src 'self'; connect-src 'self' https://hrfvenycjsenjlbpztsd.supabase.co wss://hrfvenycjsenjlbpztsd.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<script>
-(function(){
-  function maCache(){ try { return !!JSON.parse(localStorage.getItem("pg_ucet")||"null"); } catch(e){ return false; } }
-  function nastav(){ if(maCache()){ if(document.documentElement.className.indexOf("pg-auth")<0) document.documentElement.className+=" pg-auth"; } else { document.documentElement.classList.remove("pg-auth"); } }
-  nastav();
-  // vytvor banner hneď ako sa dá, nečakaj na skript na konci stránky
-  function skusChip(){
-    if (!maCache()) return;
-    if (typeof window.pgNavChip === "function" && document.querySelector("nav") && !document.getElementById("pg-nav-wrap")) {
-      try { window.pgNavChip(); } catch(e){}
-    }
-  }
-  var raf = 0, pokusy = 0;
-  function slucka(){
-    skusChip();
-    if (document.getElementById("pg-nav-wrap") || pokusy++ > 120) { cancelAnimationFrame(raf); return; }
-    raf = requestAnimationFrame(slucka);
-  }
-  function start(){ nastav(); slucka(); }
-  if (window.addEventListener) window.addEventListener("pagereveal", start);
-  window.addEventListener("pageshow", start);
-  // spusti aj hneď (pre prípad že nav už je)
-  slucka();
-})();
-</script>
-<style>html.pg-auth nav a[href="clenska-zona.html"]:not(#pg-nav-chip){display:none !important;}html.pg-auth #pg-nav-wrap{display:inline-block !important;}#pg-nav-chip{visibility:visible !important;}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=0.78"></script>
-<style>/* tab Výcviky skrytý (funkcie odchádzajú) */ [data-pg-tabs] > *:nth-child(5) { display:none !important; }</style>
-<script src="./config.js?v=0.78"></script>
-<script src="./pg-core.js?v=0.78"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://cdn.discordapp.com https://media.discordapp.net; font-src 'self'; media-src 'self'; connect-src 'self' https://hrfvenycjsenjlbpztsd.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow">
+<title>Členská zóna — 58. Phoenix Group</title>
+<meta name="description" content="Interná zóna členov 58. Phoenix Group.">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preload" href="assets/fonts/Oswald-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/css/pg.css?v=1.0">
+<script src="assets/js/config.js?v=1.0"></script>
+<script src="assets/js/pg-core.js?v=1.0"></script>
 </head>
 <body>
-<x-dc>
-<helmet>
-<style>@view-transition { navigation: none; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }</style>
-<link rel="prefetch" href="index.html">
-<link rel="prefetch" href="kronika.html">
-<link rel="prefetch" href="podpora.html">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<meta name="description" content="58. Phoenix Group — česko-slovenská Arma 3 MILSIM komunita od roku 2020. Replikujeme slovenskú armádu, príbehové misie každú sobotu, Joint Ops s ďalšími klanmi.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Členská zóna — 58. Phoenix Group">
-<meta property="og:description" content="Česko-slovenská MILSIM komunita od roku 2020. Replikujeme slovenskú armádu — pridaj sa k nám.">
-<meta property="og:image" content="https://lordtok.github.io/58PhoenixGroup/assets/og-nahlad.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<style>
-body { margin: 0; background: #242B1C; color: #D8D8C0; font-family: 'Barlow', sans-serif; line-height: 1.6; text-wrap: pretty; }
-a { color: #C2C29E; }
-a:hover { color: #E8E8CC; }
-</style>
-<style id="profil-mobil-fix">@media (max-width: 760px){ [style*="minmax(0, 2fr) minmax(280px, 1fr)"]{ grid-template-columns: 1fr !important; } [style*="minmax(0, 3fr) minmax(260px, 2fr)"]{ grid-template-columns: 1fr !important; } }</style>
-</helmet>
-
-<nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(36,43,28,.94); backdrop-filter: blur(6px); border-bottom: 1px solid #35402A;">
-  <div style="box-sizing: content-box; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 24px; max-width: 1120px; margin: 0 auto;">
-    <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
-      <img src="assets/phoenix58.png" alt="" style="width: 38px; height: 38px; display: block;">
-      <span style="font-family: 'Staatliches', sans-serif; font-size: 20px; letter-spacing: 2px; color: #C2C29E;">58. Phoenix Group</span>
-    </a>
-    <div style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap;">
-      <a href="index.html" style="font-family: 'Staatliches', sans-serif; font-size: 16px; letter-spacing: 2px; text-decoration: none; color: #9C9C74;" style-hover="color: #C2C29E;">Domov</a>
-      <a href="kronika.html" style="font-family: 'Staatliches', sans-serif; font-size: 16px; letter-spacing: 2px; text-decoration: none; color: #9C9C74;" style-hover="color: #C2C29E;">Kampaň</a>
-      <a href="podpora.html" style="font-family: 'Staatliches', sans-serif; font-size: 16px; letter-spacing: 2px; text-decoration: none; color: #9C9C74;" style-hover="color: #C2C29E;">Podpora</a>
-      <a href="clenska-zona.html" style="font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: 2px; text-decoration: none; color: #C2C29E; border: 1px solid #9C9C74; padding: 7px 14px; border-radius: 4px;" style-hover="background: #35402A; border-color: #C2C29E;">Prihlásiť</a>
-      <a href="admin.html" style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 2px; text-decoration: none; color: #C2A57B; border: 1px solid #6E4C36; padding: 6px 12px; border-radius: 4px;" title="Veliteľské rozhranie">⚙ Admin</a>
-    </div>
+<a class="skip" href="#obsah">Preskočiť na obsah</a>
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="index.html"><img src="assets/img/phoenix58.png" alt="" width="32" height="32"><span>58. Phoenix Group</span></a>
+    <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="nav__links" aria-label="Hlavná navigácia">
+      <a class="nav__link" href="index.html">Domov</a>
+      <a class="nav__link" href="kronika.html">Kampaň</a>
+      <a class="nav__link" href="podpora.html">Podpora</a>
+      <a class="nav__login" href="clenska-zona.html" data-acc>Prihlásiť sa</a>
+    </nav>
   </div>
-</nav>
-<div style="height: 59px;"></div>
-
-<div style="border-bottom: 1px solid #35402A; background: #1C2216; position: sticky; top: 59px; z-index: 40;">
-  <div role="tablist" aria-label="Sekcie členskej zóny" style="box-sizing: content-box; display: flex; gap: 4px; max-width: 1120px; margin: 0 auto; padding: 0 24px; overflow-x: auto;" data-pg-tabs>
-    <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6">
-      <button onClick="{{ t.pick }}" style="display: {{ t.display }}; background: {{ t.bg }}; border: none; border-bottom: 3px solid {{ t.underline }}; color: {{ t.color }}; font-family: 'Staatliches', sans-serif; font-size: 17px; letter-spacing: 2px; padding: 14px 18px 11px; cursor: pointer; white-space: nowrap; transition: color .2s, border-color .2s;">{{ t.label }}</button>
-    </sc-for>
-  </div>
-</div>
-
-<main style="max-width: 1120px; margin: 0 auto; padding: 40px 24px 72px;">
-
-  <div style="display: {{ showNastenka }};">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
-      <div style="grid-column: 1 / -1; background: linear-gradient(rgba(44,53,34,.92), rgba(44,53,34,.96)), url('assets/gal-strecha.webp') center / cover no-repeat; border: 1px solid #9C9C74; border-radius: 6px; padding: 26px 26px 28px;">
-        <div id="pg-nastenka-misia"><div style="color:#A8A890; font-size:14px;">Načítavam najbližšiu misiu…</div></div>
-      </div>
-      <div style="background: #2C3522; border: 1px solid #4A5A38; border-radius: 6px; padding: 22px 24px;">
-  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px;">
-    <div style="font-family: 'Staatliches', sans-serif; font-size: 14px; letter-spacing: 3px; color: #C2A57B;">Oznamy</div>
-    <button id="pg-oznam-novy" style="display: none; align-items:center; background:#8A5F44; color:#F0E6D8; border:none; border-radius:5px; padding:6px 13px; font-family:'Staatliches',sans-serif; letter-spacing:1px; font-size:12.5px; cursor:pointer;">+ Nový oznam</button>
-  </div>
-  <div id="pg-oznam-form" style="display: none; margin-bottom:14px; padding:14px; border:1px dashed #C2A57B; border-radius:6px;">
-    <input id="oznam-nadpis" aria-label="Nadpis oznamu" placeholder="Nadpis oznamu" style="width:100%; box-sizing:border-box; background:#242B1C; border:1px solid #4A5A38; border-radius:5px; color:#D8D8C0; padding:8px 12px; font-family:inherit; font-size:14px; margin-bottom:8px;">
-    <textarea id="oznam-text" aria-label="Text oznamu" rows="2" placeholder="Text oznamu" style="width:100%; box-sizing:border-box; background:#242B1C; border:1px solid #4A5A38; border-radius:5px; color:#D8D8C0; padding:8px 12px; font-family:inherit; font-size:14px;"></textarea>
-    <div style="display:flex; gap:8px; margin-top:8px;">
-      <button id="pg-oznam-uloz" style="background:#8A5F44; color:#F0E6D8; border:none; border-radius:5px; padding:7px 15px; font-family:'Staatliches',sans-serif; letter-spacing:1px; font-size:13px; cursor:pointer;">Pridať</button>
-      <button id="pg-oznam-zrus" style="background:transparent; color:#C2C29E; border:1px solid #9C9C74; border-radius:5px; padding:7px 13px; font-family:'Staatliches',sans-serif; letter-spacing:1px; font-size:13px; cursor:pointer;">Zrušiť</button>
-    </div>
-  </div>
-  <div id="pg-nastenka-oznamy"><div style="color:#A8A890; font-size:13px;">Načítavam…</div></div>
-</div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
-<div style="background: #2C3522; border: 1px solid #4A5A38; border-radius: 6px; padding: 22px 24px;">
-  <div style="font-family: 'Staatliches', sans-serif; font-size: 14px; letter-spacing: 3px; color: #C2A57B; margin-bottom: 12px;">Tvoja dochádzka</div><div id="pg-nastenka-doch"><div style="color:#A8A890; font-size:13px;">Načítavam…</div></div></div>
-<div style="background: #2C3522; border: 1px solid #4A5A38; border-radius: 6px; padding: 22px 24px;">
-  <div style="font-family: 'Staatliches', sans-serif; font-size: 14px; letter-spacing: 3px; color: #C2A57B; margin-bottom: 12px;">Moje prihlásenia</div><div id="pg-nastenka-prihlasenia"><div style="color:#A8A890; font-size:13px;">Načítavam…</div></div></div>
-</div>
-    </div>
-  
-  
-
-</div><div style="display: {{ showOrbat }};">
-    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px;">
-      <h2 style="font-family: 'Staatliches', sans-serif; font-weight: 400; letter-spacing: 3px; color: #C2C29E; font-size: 32px; margin: 0;">Členovia jednotky</h2>
-      <span style="font-size: 14px; color: #A8A890;">Ukážkové dáta — napojíme na Supabase</span>
-    </div>
-    <div style="font-family: 'Staatliches', sans-serif; font-size: 14px; letter-spacing: 3px; color: #C2A57B; margin-bottom: 12px;">Adresár tímov a frekvencie</div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 36px;">
-      <sc-for list="{{ dirTeams }}" as="d" hint-placeholder-count="6">
-        <div style="background: #2C3522; border: 1px solid #4A5A38; border-radius: 6px; padding: 14px 16px; display: grid; gap: 4px; transition: border-color .25s, transform .25s;" style-hover="border-color: #9C9C74; transform: translateY(-2px);">
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <img src="{{ d.patch }}" alt="" style="width: 34px;">
-            <div>
-              <div style="font-family: 'Staatliches', sans-serif; font-size: 18px; letter-spacing: 1.5px; color: #C2C29E; line-height: 1.1;">{{ d.name }}</div>
-              <div style="font-size: 11.5px; letter-spacing: 1px; color: #C2A57B; font-family: 'Staatliches', sans-serif;">{{ d.role }}</div>
-            </div>
-          </div>
-          <div style="display: flex; align-items: center; gap: 12px; margin-top: 6px; border-top: 1px solid #35402A; padding-top: 8px; font-feature-settings: 'tnum' 1;">
-            <span style="font-size: 12.5px; color: #A8A890;">LR <strong style="color: #C2C29E; font-weight: 600;">{{ d.lr }}</strong></span>
-            <span style="font-size: 12.5px; color: #A8A890;">SR <strong style="color: #C2C29E; font-weight: 600;">{{ d.sr }}</strong></span><button onClick="{{ d.uprav }}" title="Upraviť frekvencie" style="display: {{ editShow }}; align-items:center; justify-content:center; width:24px; height:24px; margin-left:auto; background:#35402A; border:1px solid #C2A57B; border-radius:4px; color:#C2A57B; cursor:pointer; font-size:12px;">✎</button>
-          </div>
-<div style="display: {{ d.editDisp }}; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap;">
-  <input id="tim-lr-{{ d.idx }}" aria-label="Frekvencia LR" placeholder="LR" style="width: 74px; background: #242B1C; border: 1px solid #4A5A38; border-radius: 4px; color: #D8D8C0; padding: 5px 8px; font-size: 13px; font-family: inherit;">
-  <input id="tim-sr-{{ d.idx }}" aria-label="Frekvencia SR" placeholder="SR" style="width: 74px; background: #242B1C; border: 1px solid #4A5A38; border-radius: 4px; color: #D8D8C0; padding: 5px 8px; font-size: 13px; font-family: inherit;">
-  <button onClick="{{ ulozTim }}" style="background:#8A5F44; color:#F0E6D8; border: none; border-radius: 4px; padding: 5px 12px; font-family: 'Staatliches', sans-serif; letter-spacing: 1px; font-size: 12px; cursor: pointer;">Uložiť</button>
-  <button onClick="{{ zrusTim }}" style="background: transparent; color: #C2C29E; border: 1px solid #9C9C74; border-radius: 4px; padding: 5px 10px; font-family: 'Staatliches', sans-serif; letter-spacing: 1px; font-size: 12px; cursor: pointer;">Zrušiť</button>
-</div>
-        </div>
-      </sc-for>
-    </div>
-    <div style="display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 12px;">
-      <div style="font-family: 'Staatliches', sans-serif; font-size: 14px; letter-spacing: 3px; color: #C2A57B;">Zoznam členov</div>
-      <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="7">
-          <button onClick="{{ f.pick }}" style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 1.5px; padding: 4px 12px; border-radius: 3px; cursor: pointer; background: {{ f.bg }}; border: 1px solid {{ f.border }}; color: {{ f.color }}; transition: background .2s, color .2s;">{{ f.label }}</button>
-        </sc-for>
-      </div>
-    </div>
-    <div style="background: #2C3522; border: 1px solid #4A5A38; border-radius: 6px; overflow: hidden;">
-      <div style="display: grid; grid-template-columns: 44px minmax(120px,1fr) 96px minmax(150px,1.4fr) 92px 112px; gap: 14px; align-items: center; padding: 10px 20px; background: #35402A; border-bottom: 1px solid #4A5A38; font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 2px; color: #C2A57B;">
-        <span></span><span>Člen</span><span>Oprávnenie</span><span>Špecializácie</span><span style="justify-self: end;">Vstup</span><span style="justify-self: end;">Naposledy hral</span>
-      </div>
-      <div style="display: {{ emRoster }}; border: 1px dashed #4A5A38; border-radius: 6px; padding: 30px; text-align: center; grid-column: 1 / -1;"><div style="font-family: 'Staatliches', sans-serif; letter-spacing: 3px; color: #C2A57B; font-size: 13px; margin-bottom: 6px;">ČAKÁ SA NA SPUSTENIE</div><div style="color: #A8A890; font-size: 14px;">ORBAT sa naplní po pridaní členov cez Discord.</div></div>
-<div style="display: block;"><div id="pg-roster-db"><div style="color:#A8A890; font-size:14px; padding:20px; text-align:center;">Načítavam členov…</div></div>
-    </div>
-  </div>
-
-  </div>
-<div style="display: {{ showKalendar }};">
-    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px;">
-      <h2 style="font-family: 'Staatliches', sans-serif; font-weight: 400; letter-spacing: 3px; color: #C2C29E; font-size: 32px; margin: 0;">Kalendár · september 2026</h2>
-      <span style="font-size: 14px; color: #A8A890;">Klikni na misiu pre brífing a prílohy</span>
-    </div>
-    <div style="display: grid; gap: 22px;">
-      <div style="display: {{ emEvents }}; border: 1px dashed #4A5A38; border-radius: 6px; padding: 30px; text-align: center; grid-column: 1 / -1;"><div style="font-family: 'Staatliches', sans-serif; letter-spacing: 3px; color: #C2A57B; font-size: 13px; margin-bottom: 6px;">ČAKÁ SA NA SPUSTENIE</div><div style="color: #A8A890; font-size: 14px;">Kalendár misií je pripravený — prvá misia pribudne z admin rozhrania.</div></div>
-<div style="display: grid; gap: 26px;"><div id="pg-kalendar-db"><div style="color:#A8A890; font-size:14px; padding:20px; text-align:center;">Načítavam misie…</div></div></div>
-    </div>
-  </div>
-
-  <div style="display: {{ showArchiv }};">
-    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px;">
-      <h2 style="font-family: 'Staatliches', sans-serif; font-weight: 400; letter-spacing: 3px; color: #C2C29E; font-size: 32px; margin: 0;">Archív misií · AAR</h2>
-      <span style="font-size: 14px; color: #A8A890;">After Action Reports odohraných operácií</span>
-    </div>
-    <div style="display: grid; gap: 12px;">
-      <div style="display: {{ emAars }}; border: 1px dashed #4A5A38; border-radius: 6px; padding: 30px; text-align: center; grid-column: 1 / -1;"><div style="font-family: 'Staatliches', sans-serif; letter-spacing: 3px; color: #C2A57B; font-size: 13px; margin-bottom: 6px;">ČAKÁ SA NA SPUSTENIE</div><div style="color: #A8A890; font-size: 14px;">Archív po-akčných hlásení sa začne plniť po prvej misii.</div></div>
-<div style="display: grid; gap: 26px;"><div id="pg-archiv-db"><div style="color:#A8A890; font-size:14px; padding:20px; text-align:center;">Načítavam archív…</div></div></div>
-    </div>
-  </div>
-
-  <div style="display: {{ showVycviky }};">
-    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px;">
-      <h2 style="font-family: 'Staatliches', sans-serif; font-weight: 400; letter-spacing: 3px; color: #C2C29E; font-size: 32px; margin: 0;">Výcviky a tvoj progres</h2>
-      <span style="font-size: 14px; color: #A8A890;">des. „Straka" · Líška</span>
-    </div>
-    <div style="display: {{ emTrainings }}; border: 1px dashed #4A5A38; border-radius: 6px; padding: 30px; text-align: center; margin-bottom: 24px;"><div style="font-family: 'Staatliches', sans-serif; letter-spacing: 3px; color: #C2A57B; font-size: 13px; margin-bottom: 6px;">ČAKÁ SA NA SPUSTENIE</div><div style="color: #A8A890; font-size: 14px;">Ponuka výcvikového strediska sa načíta z databázy.</div></div>
-<div style="display: {{ dataDisplay }};">
-  <div style="font-family: 'Staatliches', sans-serif; font-size: 14px; letter-spacing: 4px; color: #C2A57B; margin-bottom: 4px;">Výcvikové stredisko</div>
-  <p style="font-size: 14px; color: #A8A890; margin: 0 0 16px; max-width: 640px;">Kompletná ponuka výcvikov a kurzov. Prihlás sa — termín si dohodneš s inštruktorom na Discorde.</p>
-  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-bottom: 34px;">
-    <sc-for list="{{ katalog }}" as="k" hint-placeholder-count="15">
-      <div style="background: #2C3522; border: 1px solid {{ k.okraj }}; border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; transition: border-color .2s;" style-hover="border-color: #9C9C74;">
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-          <span style="font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: 1px; color: #C2A57B;">{{ k.skratka }}</span>
-          <span style="font-size: 10.5px; letter-spacing: 1.5px; font-family: 'Staatliches', sans-serif; padding: 2px 8px; border-radius: 3px; background: {{ k.typBg }}; color: {{ k.typColor }};">{{ k.typ }}</span>
-        </div>
-        <div style="font-size: 14.5px; color: #D8D8C0; line-height: 1.35; flex: 1;">{{ k.nazov }}</div>
-        <button onClick="{{ k.prihlas }}" style="align-self: stretch; padding: 7px 10px; font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 1px; border-radius: 4px; cursor: pointer; background: {{ k.btnBg }}; color: {{ k.btnColor }}; border: 1px solid {{ k.btnBorder }}; transition: background .2s;">{{ k.btnLabel }}</button>
-      </div>
-    </sc-for>
-  </div>
-</div>
-<div style="font-family: 'Staatliches', sans-serif; font-size: 14px; letter-spacing: 4px; color: #C2A57B; margin-bottom: 14px;">Tvoj progres</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-      <div style="display: {{ emTrainings }}; border: 1px dashed #4A5A38; border-radius: 6px; padding: 30px; text-align: center; grid-column: 1 / -1;"><div style="font-family: 'Staatliches', sans-serif; letter-spacing: 3px; color: #C2A57B; font-size: 13px; margin-bottom: 6px;">ČAKÁ SA NA SPUSTENIE</div><div style="color: #A8A890; font-size: 14px;">Zoznam výcvikov sa zobrazí po napojení výcvikového strediska.</div></div>
-<div style="display: {{ dataDisplay }};"><sc-for list="{{ trainings }}" as="tr" hint-placeholder-count="21">
-        <div style="display: {{ tr.disp }}; background: #2C3522; border: 1px solid #4A5A38; border-radius: 6px; padding: 20px 22px; transition: border-color .25s, transform .25s;" style-hover="border-color: #9C9C74; transform: translateY(-2px);">
-          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px;">
-            <div style="font-family: 'Staatliches', sans-serif; font-size: 19px; letter-spacing: 1.5px; color: #C2C29E;">{{ tr.name }}</div>
-            <span style="font-size: 12.5px; letter-spacing: 1px; padding: 2px 10px; border-radius: 3px; border: 1px solid {{ tr.stBorder }}; color: {{ tr.stColor }}; white-space: nowrap;">{{ tr.status }}</span>
-          </div>
-          <p style="font-size: 13.5px; color: #A8A890; margin: 8px 0 0; line-height: 1.5;">{{ tr.desc }}</p>
-          <div style="margin-top: 14px;">
-            <div style="display: flex; justify-content: space-between; font-size: 12.5px; color: #A8A890; margin-bottom: 5px;">
-              <span>{{ tr.stageText }}</span><span>{{ tr.pct }} %</span>
-            </div>
-            <div style="height: 8px; background: #1C2216; border-radius: 3px; overflow: hidden;">
-              <div style="height: 100%; width: {{ tr.pct }}%; background: {{ tr.barColor }}; transition: width .6s ease;"></div>
-            </div>
-          </div>
-        </div>
-      </sc-for></div>
-    </div>
-  </div>
-
-  <div style="display: {{ showProfil }};">
-<div id="pg-neak-banner" style="display: none; align-items: center; gap: 12px; background: rgba(110,76,54,.28); border: 1px solid #C2A57B; border-radius: 6px; padding: 12px 18px; margin-bottom: 20px; flex-wrap: wrap;">
-  <span style="font-size: 17px;">🔕</span>
-  <span style="flex: 1; min-width: 220px; font-size: 14px; color: #F0E6D8;">Nahlásená neaktivita do <strong id="pg-neak-banner-do"></strong><span id="pg-neak-banner-dovod"></span> — misie ťa v tomto období automaticky ospravedlňujú.</span>
-  <button data-pg-neak-zrus style="background: transparent; color: #C2A57B; border: 1px solid #C2A57B; border-radius: 4px; padding: 6px 13px; font-family: 'Staatliches', sans-serif; letter-spacing: 1px; font-size: 12.5px; cursor: pointer;">Zrušiť neaktivitu</button>
-</div><div style="display: {{ emRoster }}; border: 1px dashed #4A5A38; border-radius: 8px; padding: 44px 30px; text-align: center;"><div style="font-family: 'Staatliches', sans-serif; letter-spacing: 3px; color: #C2A57B; font-size: 14px; margin-bottom: 8px;">ČAKÁ SA NA SPUSTENIE</div><div style="color: #D8D8C0; font-size: 15px; margin-bottom: 4px;">Tvoj služobný záznam sa vytvorí po prihlásení cez Discord.</div><div style="color: #A8A890; font-size: 13.5px;">Hodnosť, odznaky, veterancia aj história povýšení sa naplnia z tvojej reálnej aktivity v klane.</div></div><div style="display: {{ dataDisplay }};">
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
-    <div style="grid-column: 1 / -1; background: linear-gradient(rgba(44,53,34,.94), rgba(36,43,28,.97)), url('assets/gal-prieskum.webp') center 30% / cover no-repeat; border: 1px solid #9C9C74; border-radius: 8px; overflow: hidden;">
-  <div style="display: grid; grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr); gap: 0;">
-    <div style="padding: 28px;">
-        <div style="display: flex; gap: 18px; align-items: center;">
-          <div style="width: 88px; height: 88px; border-radius: 50%; background: #35402A; border: 2px solid #9C9C74; display: grid; place-items: center; font-family: 'Staatliches', sans-serif; font-size: 34px; color: #C2C29E; flex-shrink: 0; overflow: hidden;" id="pg-profil-avatar">S</div>
-          <div>
-            <div style="font-family: 'Staatliches', sans-serif; font-size: 26px; letter-spacing: 2px; color: #C2C29E;" id="pg-profil-nick">„Straka"</div>
-            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px;">
-      <img src="assets/hodnosti/04-desiatnik.png" alt="desiatnik" style="width: 34px; height: 34px; object-fit: contain;" id="pg-profil-insig">
-      <span style="font-size: 14.5px; color: #D8D8C0;" id="pg-profil-hodnost">desiatnik</span>
-      
-      <span style="color: #4A5A38;">·</span>
-      <span style="font-size: 14px; color: #A8A890;" id="pg-profil-vstup">v jednotke od 03/2022</span>
-    </div>
-          </div>
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 22px; border-top: 1px solid #4A5A38; padding-top: 18px;">
-          <div><div style="font-family: 'Staatliches', sans-serif; font-size: 26px; color: #C2C29E; line-height: 1;" id="pg-stat-misie">—</div><div style="font-size: 12.5px; color: #A8A890; margin-top: 4px;">odohraných misií</div></div>
-          <div><div style="font-family: 'Staatliches', sans-serif; font-size: 26px; color: #C2C29E; line-height: 1;" id="pg-stat-doch">—</div><div style="font-size: 12.5px; color: #A8A890; margin-top: 4px;">dochádzka</div></div>
-          <div><div style="font-family: 'Staatliches', sans-serif; font-size: 26px; color: #C2C29E; line-height: 1;" id="pg-stat-zamerania">—</div><div style="font-size: 12.5px; color: #A8A890; margin-top: 4px;">zamerania</div></div>
-        </div>
-        <div style="margin-top: 20px;">
-          <div style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 3px; color: #C2A57B; margin-bottom: 8px;">Zamerania</div>
-          <div id="pg-profil-zamerania"><div style="color:#A8A890; font-size:13px;">Načítavam…</div></div>
-        </div>
-      </div>
-    <div style="padding: 28px; border-left: 1px solid #4A5A38; background: rgba(28,34,22,.35);">
-            <div style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 3px; color: #C2A57B; margin-bottom: 12px;">XP a postup</div><div id="pg-profil-xp"><div style="color:#A8A890; font-size:13px;">Načítavam…</div></div></div>
-  </div>
-</div>
-  </div>
-  <div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 20px; margin-top: 20px;">
-    <div style="background: #2C3522; border: 1px solid #4A5A38; border-radius: 8px; overflow: hidden;"><div style="padding: 26px;">
-        <div style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 3px; color: #C2A57B; margin-bottom: 16px;">Kvalifikačné odznaky</div>
-        <div id="pg-profil-odznaky"><div style="color:#A8A890; font-size:13px;">Načítavam…</div></div>
-      </div><div style="border-top: 1px solid #4A5A38; padding: 26px;">
-        <div style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 3px; color: #C2A57B; margin-bottom: 16px;">História povýšení</div><div id="pg-profil-povysenia"><div style="color:#A8A890; font-size:13px;">Načítavam…</div></div></div><div style="border-top: 1px solid #4A5A38; padding: 26px;">
-        <div style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 3px; color: #C2A57B; margin-bottom: 12px;">Služobný záznam</div><div id="pg-profil-zaznam"><div style="color:#A8A890; font-size:13px;">Načítavam…</div></div></div></div>
-    <div style="display: grid; gap: 20px; align-content: start;">
-<div style="background: #2C3522; border: 1px solid #4A5A38; border-radius: 6px; padding: 18px 20px;">
-  <div style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 3px; color: #C2A57B; margin-bottom: 10px;">Neaktivita</div>
-  <div id="pg-neak-form" style="display: block;">
-    <p style="font-size: 13px; color: #A8A890; margin: 0 0 10px;">Nahlás obdobie, keď sa nebudeš môcť zúčastňovať — systém ťa na misiách automaticky ospravedlní.</p>
-    <label style="display: block; margin-bottom: 10px;"><span style="display: block; font-size: 12px; color: #A8A890; margin-bottom: 4px;">Neaktívny do</span>
-      <input type="date" id="neak-do" aria-label="Neaktívny do dátumu" style="width: 100%; box-sizing: border-box; background: #242B1C; border: 1px solid #4A5A38; border-radius: 5px; color: #D8D8C0; padding: 8px 10px; font-family: inherit; font-size: 14px; color-scheme: dark;">
-    </label>
-    <label style="display: block; margin-bottom: 12px;"><span style="display: block; font-size: 12px; color: #A8A890; margin-bottom: 4px;">Dôvod (dobrovoľné)</span>
-      <input id="neak-dovod" aria-label="Dôvod neaktivity" placeholder="napr. dovolenka, skúškové…" style="width: 100%; box-sizing: border-box; background: #242B1C; border: 1px solid #4A5A38; border-radius: 5px; color: #D8D8C0; padding: 8px 10px; font-family: inherit; font-size: 14px;">
-    </label>
-    <button id="pg-neak-uloz" style="background:#8A5F44; color:#F0E6D8; border: none; border-radius: 5px; padding: 8px 16px; font-family: 'Staatliches', sans-serif; letter-spacing: 1px; font-size: 13px; cursor: pointer;">Nahlásiť neaktivitu</button>
-  </div>
-  <div id="pg-neak-aktiv" style="display: none;">
-    <p style="font-size: 13.5px; color: #F0E6D8; margin: 0 0 4px;">🔕 Neaktívny do <strong id="pg-neak-do-txt"></strong></p>
-    <p id="pg-neak-dovod-txt" style="font-size: 12.5px; color: #A8A890; margin: 0 0 12px;"></p>
-    <button data-pg-neak-zrus style="background: transparent; color: #C2A57B; border: 1px solid #C2A57B; border-radius: 4px; padding: 6px 13px; font-family: 'Staatliches', sans-serif; letter-spacing: 1px; font-size: 12.5px; cursor: pointer;">Zrušiť neaktivitu</button>
-  </div>
-</div><div style="background: #2C3522; border: 1px solid #4A5A38; border-radius: 6px; padding: 26px;">
-        <div style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 3px; color: #C2A57B; margin-bottom: 14px;">Dochádzka</div><div id="pg-profil-doch"><div style="color:#A8A890; font-size:13px;">Načítavam…</div></div></div><div style="background: #2C3522; border: 1px solid #4A5A38; border-radius: 6px; padding: 26px;">
-        <div style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 3px; color: #C2A57B; margin-bottom: 14px;">Moje prihlásenia</div><div id="pg-profil-prihlasenia"><div style="color:#A8A890; font-size:13px;">Načítavam…</div></div></div></div>
-  </div>
+</header>
+<main id="obsah">
+<div id="app" class="app" hidden>
+<div class="subnav"><div class="subnav__in" role="tablist" aria-label="Členská zóna">
+    <button class="subnav__a" type="button" role="tab" id="tab-nastenka" data-tab="nastenka" aria-controls="panel-nastenka" aria-selected="true">Nástenka</button>
+    <button class="subnav__a" type="button" role="tab" id="tab-clenovia" data-tab="clenovia" aria-controls="panel-clenovia" aria-selected="false">Členovia</button>
+    <button class="subnav__a" type="button" role="tab" id="tab-kalendar" data-tab="kalendar" aria-controls="panel-kalendar" aria-selected="false">Kalendár</button>
+    <button class="subnav__a" type="button" role="tab" id="tab-archiv" data-tab="archiv" aria-controls="panel-archiv" aria-selected="false">Archív</button>
+    <button class="subnav__a" type="button" role="tab" id="tab-profil" data-tab="profil" aria-controls="panel-profil" aria-selected="false">Môj profil</button>
 </div></div>
 
-</main>
+  <div class="wrap">
+    <section id="panel-nastenka" class="panel" role="tabpanel" aria-labelledby="tab-nastenka">
+      <div id="cz-neak-banner" class="banner-off" hidden></div>
+      <div id="cz-misia" class="mission"></div>
+      <div class="layout-2 cz-gap">
+        <div class="card"><h2 class="card__title"><span>Oznamy</span><button class="btn btn--sm btn--ghost" type="button" id="cz-oznam-novy" hidden>+ Nový oznam</button></h2>
+          <form id="cz-oznam-form" class="stack" hidden>
+            <label class="field"><span>Nadpis</span><input class="input" name="titulok" maxlength="120" required></label>
+            <label class="field"><span>Text</span><textarea class="textarea" name="text" maxlength="1500"></textarea></label>
+            <div class="row"><button class="btn btn--sm btn--accent" type="submit">Pridať oznam</button><button class="btn btn--sm btn--ghost" type="button" data-zrus>Zrušiť</button></div>
+          </form>
+          <div id="cz-oznamy" class="list"></div>
+        </div>
+        <div class="col">
+          <div class="card"><h2 class="card__title">Tvoja dochádzka</h2><div id="cz-doch"></div></div>
+          <div class="card"><h2 class="card__title">Moje prihlásenia</h2><div id="cz-prihlasenia" class="list"></div></div>
+        </div>
+      </div>
+    </section>
 
-<footer style="background: #1C2216; border-top: 1px solid #35402A; padding: 28px 24px;">
-  <p style="margin: 0; text-align: center; font-size: 13px; letter-spacing: 1px; color: #A8A890;">© 2020–2026 · 58. Phoenix Group · Interná členská zóna</p>
+    <section id="panel-clenovia" class="panel" role="tabpanel" aria-labelledby="tab-clenovia" hidden>
+      <div class="row cz-between"><h2 class="h-3">Členovia jednotky</h2><label class="field cz-search"><span class="sr-only">Hľadať člena</span><input class="input" type="search" id="cz-hladaj" placeholder="Hľadať člena…"></label></div>
+      <div class="roster" id="cz-roster"></div>
+    </section>
 
-<div style="max-width: 880px; margin: 26px auto 0; padding: 18px 24px 0; border-top: 1px solid rgba(74,90,56,.45); text-align: center;">
-  <p style="margin: 0 0 8px; font-size: 12px; line-height: 1.65; color: #8F8F7A;">58. Phoenix Group je fanúšikovská herná komunita (MILSIM) pre hru <strong style="color:#A8A890; font-weight:600;">Arma 3</strong>. Všetok obsah webu — jednotky, hodnosti, výcviky, operácie aj vyznamenania — je čisto herný a fiktívny. Nie sme skutočná vojenská ani polovojenská organizácia a nemáme žiadne prepojenie s ozbrojenými silami, štátnymi inštitúciami ani reálnymi konfliktami. Arma 3 je produkt spoločnosti Bohemia Interactive a.s.; tento fanúšikovský web s ňou nie je oficiálne spojený.</p>
-  <p style="margin: 0; font-size: 12px; line-height: 1.65; color: #8F8F7A;"><strong style="color:#A8A890; font-weight:600;">Súkromie:</strong> web nepoužíva cookies na sledovanie, reklamu ani analytiku a nenačítava nič od tretích strán (fonty a knižnice sú uložené priamo na webe). Členská zóna používa prihlásenie cez Discord a spracúva len údaje potrebné na chod klanu. <a href="sukromie.html" style="color:#C2C29E;">Ochrana osobných údajov</a></p>
-</div>
-</footer>
+    <section id="panel-kalendar" class="panel" role="tabpanel" aria-labelledby="tab-kalendar" hidden>
+      <h2 class="h-3">Naplánované misie a výcviky</h2>
+      <p class="small muted cz-sub">Prihlásenie sa prepíše aj na Discord. Druhým klikom na aktívne tlačidlo voľbu zrušíš.</p>
+      <div id="cz-kalendar" class="events"></div>
+    </section>
 
-<div style="display: {{ toastShow }}; position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%); z-index: 70; background: #35402A; border: 1px solid #9C9C74; border-radius: 6px; padding: 12px 22px; color: #D8D8C0; font-size: 14px; box-shadow: 0 4px 16px rgba(0,0,0,.4);">
-  <span style="color:#C2C29E;">✎</span> Toto je náhľad — zmeny sa zatiaľ neukladajú.
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script>
-class Component extends DCLogic {
-  state = { tab: 0, signed: (typeof localStorage!=="undefined" && JSON.parse(localStorage.getItem("pg_signed")||"{}")), excused: (typeof localStorage!=="undefined" && JSON.parse(localStorage.getItem("pg_excused")||"{}")), zmazMisie: (typeof localStorage!=="undefined" && JSON.parse(localStorage.getItem("pg_zmaz_misie")||"[]")), zmazAar: (typeof localStorage!=="undefined" && JSON.parse(localStorage.getItem("pg_zmaz_aar")||"[]")), oznamy: (function(){ try { var s = localStorage.getItem("pg_oznamy2"); if (s) return JSON.parse(s); } catch(e){} return [
-      { nadpis: "Aktualizácia modpacku Moderna 4.2", text: "Stiahni pred sobotou — nové vybavenie pre ženistov.", datum: "22. 8. 2026", aktivny: true },
-      { nadpis: "Joint Ops s 22. MEU potvrdené", text: "5. 9. o 15:30 — prihlasovanie otvorené v kalendári.", datum: "18. 8. 2026", aktivny: true },
-      { nadpis: "Výcvik CLS + RTO", text: "Streda 9. 9. o 19:00 — kapacita 8 miest.", datum: "15. 8. 2026", aktivny: true },
-      { nadpis: "", text: "", datum: "", aktivny: false }, { nadpis: "", text: "", datum: "", aktivny: false },
-      { nadpis: "", text: "", datum: "", aktivny: false }, { nadpis: "", text: "", datum: "", aktivny: false },
-      { nadpis: "", text: "", datum: "", aktivny: false } ]; })(), novyOznam: false, editTeam: -1, neaktivita: (typeof localStorage!=="undefined" && localStorage.getItem("pg_neaktivita")) ? JSON.parse(localStorage.getItem("pg_neaktivita")) : null, vycvikPrihlasky: (typeof localStorage!=="undefined" && JSON.parse(localStorage.getItem("pg_vycvik_prihlasky")||"{}")), openEv: -1, openAar: -1, now: Date.now(), filter: "Všetci", mode: (typeof localStorage !== "undefined" && localStorage.getItem("pg_mode")) || "demo", rola: (typeof localStorage !== "undefined" && localStorage.getItem("pg_rola")) || "member", atrapaMsg: 0 };
-  tabHashes = ["", "orbat", "kalendar", "archiv", "vycviky", "profil"];
-  tabDefs = ["Nástenka", "Členovia", "Kalendár", "Archív", "Výcviky", "Môj profil"];
-  teamDir = [
-    { name: "Alžbeta", role: "Veliteľstvo", patch: "assets/patch-alzbeta.png", lr: "30.0", sr: "151.0" },
-    { name: "Líška", role: "Prieskum", patch: "assets/team-fox.png", lr: "31.0", sr: "152.0" },
-    { name: "Vlk", role: "Ťažké zbrane", patch: "assets/team-wolf.png", lr: "32.0", sr: "153.0" },
-    { name: "Grizzly", role: "Mechanizovaný", patch: "assets/team-grizzly.png", lr: "33.0", sr: "154.0" },
-    { name: "Duch", role: "Hĺbkový prieskum", patch: "assets/team-duch.png", lr: "34.0", sr: "155.0" },
-    { name: "Hotel", role: "Vrtuľníky", patch: "assets/team-hotel.png", lr: "35.0", sr: "156.0" }
-  ];
-  rosterData = [
-    { rank: "npor.", nick: "Havran", team: "Alžbeta", roles: ["PL", "RTO", "JTAC"], status: "Aktívny" },
-    { rank: "rtm.", nick: "Sova", team: "Alžbeta", roles: ["SL", "RTO", "MED"], status: "Aktívny" },
-    { rank: "čat.", nick: "Ďateľ", team: "Alžbeta", roles: ["RTO"], status: "Záloha" },
-    { rank: "čat.", nick: "Rys", team: "Líška", roles: ["TL", "R", "SS"], status: "Aktívny" },
-    { rank: "des.", nick: "Straka", team: "Líška", roles: ["R", "RTO"], status: "Aktívny" },
-    { rank: "slob.", nick: "Kuna", team: "Líška", roles: ["R", "UAV"], status: "Aktívny" },
-    { rank: "voj.", nick: "Jazvec", team: "Líška", roles: ["R"], status: "Nováčik" },
-    { rank: "čat.", nick: "Medveď", team: "Vlk", roles: ["TL", "HW", "MG"], status: "Aktívny" },
-    { rank: "des.", nick: "Bizón", team: "Vlk", roles: ["HW", "AB"], status: "Aktívny" },
-    { rank: "slob.", nick: "Diviak", team: "Vlk", roles: ["MG", "AB"], status: "Aktívny" },
-    { rank: "rtm.", nick: "Baran", team: "Grizzly", roles: ["SL", "IFV-O"], status: "Aktívny" },
-    { rank: "des.", nick: "Tur", team: "Grizzly", roles: ["IFV-O", "GL"], status: "Aktívny" },
-    { rank: "slob.", nick: "Los", team: "Grizzly", roles: ["IFV-O", "R", "CLS"], status: "Aktívny" },
-    { rank: "voj.", nick: "Srnec", team: "Grizzly", roles: ["R"], status: "Nováčik" },
-    { rank: "čat.", nick: "Tieň", team: "Duch", roles: ["TL", "SN"], status: "Aktívny" },
-    { rank: "des.", nick: "Hmla", team: "Duch", roles: ["SS", "RTO", "UAV"], status: "Aktívny" },
-    { rank: "slob.", nick: "Šero", team: "Duch", roles: ["UAV", "EOD"], status: "Záloha" },
-    { rank: "rtm.", nick: "Sokol", team: "Hotel", roles: ["Pilot", "TL"], status: "Aktívny" },
-    { rank: "des.", nick: "Orol", team: "Hotel", roles: ["Pilot", "MED"], status: "Aktívny" },
-    { rank: "slob.", nick: "Jastrab", team: "Hotel", roles: ["MG", "CLS"], status: "Aktívny" }
-  ];
-  eventDefs = [
-    { day: "So 29. 8.", time: "15:30", title: "Operácia Tichý hrebeň, časť III", note: "Zraz na TS 15:00 · brífing 15:15", type: "Interná", modpack: "Moderna", kind: "misia",
-      brief: "Záverečné vyčistenie údolí Severnej provincie. Líška a Duch zaisťujú prieskum kót, Grizzly vedie hlavný postup údolím, Hotel drží MEDEVAC pohotovosť. Očakávaný odpor: pechota s ATGM.", attach: "OPORD-2026-31.pdf", img: "assets/gal-prieskum.webp", imgCap: "AO — hrebeň nad údolím, foto z prieskumu" },
-    { day: "So 5. 9.", time: "15:30", title: "Joint Ops s 22. MEU", note: "Spoločná operácia · 30+ hráčov", type: "Joint Ops", modpack: "Moderna", kind: "joint",
-      brief: "Spoločný obojživelný výsadok s 22. MEU. My staviame prieskum a vrtuľníkové krídlo, partneri mechanizovanú pechotu. Jednotný ACRE plán — frekvencie v prílohe.", attach: "COMMS-PLAN-JO22.pdf", img: "assets/gal-clny.webp", imgCap: "Nočný presun na člnoch — nácvik výsadku" },
-    { day: "St 9. 9.", time: "19:00", title: "Výcvik CLS + RTO", note: "Kapacita 8 miest · inštruktor Sova", type: "Výcvik", modpack: "Engine", kind: "vycvik",
-      brief: "Kombinovaný večerný výcvik: prvá pomoc pod paľbou (CLS etapa 3) a rádiová prevádzka pre nováčikov. Prines si vlastné poznámky z minulej etapy.", attach: "sylabus-CLS-3.pdf", img: "assets/gal-schody.webp", imgCap: "Výcvikový priestor — CQB dom" },
-    { day: "So 12. 9.", time: "15:30", title: "Operácia Tichý hrebeň, časť IV", note: "Pokračovanie kampane", type: "Interná", modpack: "Moderna", kind: "misia",
-      brief: "Nadväzuje na výsledok časti III — presný zámer sa dozvieš na brífingu podľa toho, ako dopadne sobota. Veliteľstvo pripravuje dve vetvy scenára.", attach: "WARNORD-2026-32.pdf", img: "assets/gal-pandur.webp", imgCap: "Mechanizovaná zostava Grizzly" },
-    { day: "St 16. 9.", time: "19:00", title: "Pilotný výcvik — Hotel", note: "Len pre vrtuľníkové krídlo", type: "Výcvik", modpack: "Engine", kind: "vycvik",
-      brief: "Nočné lietanie s NVG: okruhy, pristátia v neoznačenej LZ, núdzové postupy pri výpadku motora. Povinné pre nových kopilotov.", attach: "sylabus-NVG.pdf", img: "assets/gal-noc.webp", imgCap: "Nočné podmienky — NVG" },
-    { day: "So 19. 9.", time: "15:30", title: "Odľahčená akcia — Zeus", note: "Otvorené aj pre nováčikov", type: "Voľná", modpack: "Moderna", kind: "volna",
-      brief: "Oddychová sobota mimo kampane — Zeus scenár na želanie. Ideálna príležitosť vyskúšať si novú rolu bez tlaku na výsledok.", attach: "bez príloh", img: "assets/gal-cqb.webp", imgCap: "CQB nácvik z minulej voľnej akcie" }
-  ];
-  aarDefs = [
-    { date: "22. 8.", name: "Op. Tichý hrebeň II", result: "Úspech", img: "assets/gal-sniper.webp", imgCap: "Prekrytie postupu — DMR pozícia",
-      report: "Obsadené obe kóty nad údolím. Duch odhalil mínometnú pozíciu skôr, než stihla zasiahnuť hlavný postup — umlčaná Vlkom na druhú salvu. Jedna evakuácia, žiadne straty. Pripomienka z debrífu: hlásiť prechody medzi SR sieťami skôr." },
-    { date: "15. 8.", name: "Op. Tichý hrebeň I", result: "Čiastočný", img: "assets/gal-uav.webp", imgCap: "ISR obraz pred postupom",
-      report: "Vstup do údolia zabezpečený, ale severný priesmyk ostal v rukách milícií po strate IFV na míne. EOD odviedol dobrú prácu na sekundárnom vstupe. Pokračujeme časťou II s upraveným plánom." },
-    { date: "8. 8.", name: "Joint Ops — Redwood", result: "Úspech", img: "assets/gal-clny.webp", imgCap: "Spoločný nočný výsadok",
-      report: "Spoločná operácia s Redwood PMC — nočný výsadok na pobrežie a raid na sklad zbraní. Naša úloha (prieskum + door gunneri) splnená bez strát. Partneri ocenili disciplínu v éteri." },
-    { date: "1. 8.", name: "Op. Posledný konvoj", result: "Úspech", img: "assets/gal-pandur.webp", imgCap: "Konvoj pred výjazdom",
-      report: "Eskorta humanitárneho konvoja cez sporné územie. Dve léčky — obe odrazené, konvoj bez strát. Grizzly si sadol ako predné aj zadné krytie, výborná komunikácia s Alžbetou." },
-    { date: "25. 7.", name: "Op. Studňa", result: "Neúspech", img: "assets/gal-cqb.webp", imgCap: "Vstup do komplexu",
-      report: "Raid na veliteľské stanovište milícií zlyhal na strate momentu prekvapenia — hliadka nás odhalila pri infiltrácii. Organizovaný ústup bez strát. Poučenie: viac času na pozorovanie pred vstupom, menej rádiovej prevádzky pri infiltrácii." }
-  ];
-  trainingDefs = [
-    { name: "Základný výcvik", desc: "Šesť etáp — pohyb, komunikácia, zdravoveda, streľba, taktika tímu, záverečné cvičenie.", stage: 6, total: 6, status: "Dokončený" },
-    { name: "Prieskumník", desc: "Práca v prieskumnej hliadke, pozorovanie, hlásenia SALUTE, skryté presuny.", stage: 4, total: 4, status: "Dokončený" },
-    { name: "RTO — spojár", desc: "Rádiová prevádzka, ACRE siete, žiadosti o podporu, MEDEVAC 9-liner.", stage: 3, total: 3, status: "Dokončený" },
-    { name: "CLS — zdravotník", desc: "Rozšírená zdravoveda ACE — triáž, stabilizácia, evakuácia ranených.", stage: 2, total: 4, status: "Prebieha" },
-    { name: "Sniper / spotter", desc: "Presná streľba na veľké vzdialenosti, balistika, práca v dvojici.", stage: 0, total: 5, status: "Dostupný" },
-    { name: "Operátor UAV", desc: "Prieskumné drony — ovládanie, ISR obraz pre veliteľstvo, koordinácia s JTAC.", stage: 0, total: 3, status: "Dostupný" }
-  ];
-    vycvikyKatalog = [
-      { skratka: "ZaV",      nazov: "Základný prijímací výcvik", typ: "TRAINING" },
-      { skratka: "CMD-T",    nazov: "Command training",          typ: "TRAINING" },
-      { skratka: "RTO-T",    nazov: "Radio tower operator training", typ: "TRAINING" },
-      { skratka: "M-T",      nazov: "Medical training",          typ: "TRAINING" },
-      { skratka: "SS/SN-T",  nazov: "Sharpshooter/Sniper training", typ: "TRAINING" },
-      { skratka: "SP/ENG-T", nazov: "Sapper/Engineer training",  typ: "TRAINING" },
-      { skratka: "MO-T",     nazov: "Mechanized operator training", typ: "TRAINING" },
-      { skratka: "UAV-T",    nazov: "UAV operator training",     typ: "TRAINING" },
-      { skratka: "P-T",      nazov: "Pilot training",            typ: "TRAINING" },
-      { skratka: "TM-T",     nazov: "Tactical movement training", typ: "TRAINING" },
-      { skratka: "CQC-T",    nazov: "Close Quarters Combat training", typ: "TRAINING" },
-      { skratka: "AT-C",     nazov: "Anti-tank course",          typ: "COURSE" },
-      { skratka: "AA-C",     nazov: "Anti-air course",           typ: "COURSE" },
-      { skratka: "MG-C",     nazov: "Machine gunner course",     typ: "COURSE" },
-      { skratka: "GL-C",     nazov: "Grenade launcher course",   typ: "COURSE" }
-    ];
-  attendData = [1,1,1,0,1,1,1,1,2,1,1,1];
-  badgeData = [
-    { img: "assets/odznaky/odznak-zav-zlato.png",     name: "Základný výcvik · zlato",    done: true },
-    { img: "assets/odznaky/odznak-rto-striebro.png",  name: "RTO training · striebro",    done: true },
-    { img: "assets/odznaky/odznak-med-bronz.png",     name: "Medical training · bronz",   done: true },
-    { img: "assets/odznaky/odznak-cmd-zlato.png",     name: "Command training — prebieha", done: false }
-  ];
-  rankData = [
-    { rank: "voj.", img: "assets/hodnosti/01-vojak-1-stupna.png", note: "Nástup do jednotky · 03/2022", state: "past" },
-    { rank: "slob.", img: "assets/hodnosti/03-slobodnik.png", note: "Po základnom výcviku · 11/2022", state: "past" },
-    { rank: "des.", img: "assets/hodnosti/04-desiatnik.png", note: "Aktuálna hodnosť · od 06/2026", state: "now" },
-    { rank: "čat.", img: "assets/hodnosti/05-catar.png", note: "Ďalšia hodnosť — vyžaduje výcvik TL", state: "next" }
-  ];
-  componentDidMount() {
-    const map = { orbat: 1, kalendar: 2, archiv: 3, vycviky: 4, profil: 5 };
-    const h = (location.hash || "").replace("#", "").toLowerCase();
-    if (map[h] != null) this.setState({ tab: map[h] });
-    this._t = setInterval(() => this.setState({ now: Date.now() }), 1000);
-  }
-  componentWillUnmount() { clearInterval(this._t); }
-  get isOstry() { return this.state.mode === "ostry"; }
-    get isVelitel() { return this.state.rola === "velitel"; }
-    mojeXp = 1240;
-    _xpCfg() {
-      if (!this._xpCfgCache) {
-        let stupne = [["Nováčik",0],["Vojak kampane",300],["Skúsený operátor",800],["Veterán",1600],["Legenda Vardaku",2600]];
-        try { const s = typeof localStorage !== "undefined" && localStorage.getItem("pg_xp_config");
-          if (s) { const c = JSON.parse(s); if (c.stupne && c.stupne.length) stupne = c.stupne.slice().sort((a,b)=>a[1]-b[1]); } } catch(e){}
-        this._xpCfgCache = { stupne };
-      }
-      return this._xpCfgCache;
-    }
-    get neaktivitaAktivna() { const n = this.state.neaktivita; if (!n || !n.do) return false; return new Date().toISOString().slice(0, 10) <= n.do; }
-    d(pole) { return this.isOstry ? [] : pole; }
-    _teamDir() {
-      if (!this._tdLoaded && typeof localStorage !== "undefined") {
-        const t = localStorage.getItem("pg_teamdir");
-        if (t) { try { this.teamDir = JSON.parse(t); } catch(e){} }
-        this._tdLoaded = true;
-      }
-      return this.teamDir;
-    }
-    renderVals() {
-      
-    const { tab, signed, openEv, openAar } = this.state;
-    const now = new Date();
-    const target = new Date(now);
-    target.setDate(now.getDate() + ((6 - now.getDay() + 7) % 7));
-    target.setHours(15, 30, 0, 0);
-    if (target <= now) target.setDate(target.getDate() + 7);
-    const ms = target - now;
-    const pad = n => String(n).padStart(2, "0");
-    const countdown = Math.floor(ms / 86400000) + "d " + pad(Math.floor(ms / 3600000) % 24) + ":" + pad(Math.floor(ms / 60000) % 60) + ":" + pad(Math.floor(ms / 1000) % 60);
-    const stMap = { "Aktívny": ["#4A6741", "#A8C29E", "rgba(74,103,65,.25)", "#7FB069"], "Nováčik": ["#9C9C74", "#C2C29E", "rgba(156,156,116,.2)", "#C2C29E"], "Neaktívny": ["#6E4C36", "#C2A57B", "rgba(110,76,54,.25)", "#C2A57B"], "Záloha": ["#5A4A3A", "#A8A890", "rgba(90,74,58,.25)", "#A8A890"] }
-      const rankMap = { "voj.": ["01-vojak-1-stupna", "Vojak 1. stupňa"], "slob.": ["03-slobodnik", "Slobodník"], "des.": ["04-desiatnik", "Desiatnik"], "čat.": ["05-catar", "Čatár"], "rtn.": ["06-rotny", "Rotný"], "rtm.": ["07-rotmajster", "Rotmajster"], "nrtm.": ["08-nadrotmajster", "Nadrotmajster"], "por.": ["13-porucik", "Poručík"], "npor.": ["14-nadporucik", "Nadporučík"], "kpt.": ["15-kapitan", "Kapitán"], "mjr.": ["16-major", "Major"] };
-    const tagMap = { "Interná": ["#4A6741", "#A8C29E", "rgba(74,103,65,.25)"], "Joint Ops": ["#9C9C74", "#C2C29E", "transparent"], "Výcvik": ["#C2A57B", "#C29E8A", "rgba(138,95,68,.2)"], "Voľná": ["#5A6B45", "#A8A890", "transparent"] };
-    const resMap = { "Úspech": ["#4A6741", "#A8C29E"], "Čiastočný": ["#9C9C74", "#C2C29E"], "Neúspech": ["#C2A57B", "#C29E8A"] };
-    const attLabels = ["Účasť", "Absencia", "Ospravedlnený"];
-    return {
-      setDemo: () => { if (typeof localStorage!=="undefined") localStorage.setItem("pg_mode","demo"); this.setState({ mode: "demo" }); },
-      setOstry: () => { if (typeof localStorage!=="undefined") localStorage.setItem("pg_mode","ostry"); this.setState({ mode: "ostry" }); },
-      emRoster: this.isOstry ? "block" : "none",
-      emEvents: this.isOstry ? "block" : "none",
-      emAars: this.isOstry ? "block" : "none",
-      emTrainings: this.isOstry ? "block" : "none",
-      dataDisplay: this.isOstry ? "none" : "block",
-      dataDisplayGrid: this.isOstry ? "none" : "grid",
-      countdown: (() => { const now = new Date(); const t = new Date(now); t.setDate(now.getDate() + ((6 - now.getDay() + 7) % 7)); t.setHours(15, 30, 0, 0); if (t <= now) t.setDate(t.getDate() + 7); const ms = t - now; const dd = Math.floor(ms / 86400000), hh = Math.floor(ms / 3600000) % 24, mm = Math.floor(ms / 60000) % 60; const p = n => String(n).padStart(2, "0"); return dd + "d " + p(hh) + ":" + p(mm); })(),
-      emDataInline: this.isOstry ? "block" : "none",
-      dochPct: (() => { const d = this.d(this.attendData); if (!d.length) return 0; return Math.round(d.filter(v => v === 1).length / d.length * 100); })(),
-      dochPocet: this.d(this.attendData).length,
-      mojePrihlasky: this.d(this.eventDefs).map((e, i) => { const podp = !!(this.state.signed && this.state.signed[i]); const del = (this.state.zmazMisie||[]).includes(i); const neak = this.neaktivitaAktivna; const exc = !!(this.state.excused && this.state.excused[i]) || neak; return { title: e.title, date: e.date, stavLabel: exc ? "Ospravedlnený" : "Prihlásený", disp: (podp && !del) ? "block" : "none" }; }),
-      prihlaskyEmpty: (this.isOstry || !this.d(this.eventDefs).some((e, i) => (this.state.signed && this.state.signed[i]) && !(this.state.zmazMisie||[]).includes(i))) ? "block" : "none",
-      demoBg: this.state.mode === "demo" ? "#9C9C74" : "transparent",
-      demoColor: this.state.mode === "demo" ? "#242B1C" : "#C2C29E",
-      ostryBg: this.state.mode === "ostry" ? "#C2A57B" : "transparent",
-      ostryColor: this.state.mode === "ostry" ? "#F0E6D8" : "#C2C29E",
-      setMember: () => { if (typeof localStorage!=="undefined") localStorage.setItem("pg_rola","member"); this.setState({ rola: "member" }); },
-      setVelitel: () => { if (typeof localStorage!=="undefined") localStorage.setItem("pg_rola","velitel"); this.setState({ rola: "velitel" }); },
-      memberBg: this.state.rola === "member" ? "#9C9C74" : "transparent",
-      memberColor: this.state.rola === "member" ? "#242B1C" : "#C2C29E",
-      velitelBg: this.state.rola === "velitel" ? "#C2A57B" : "transparent",
-      velitelColor: this.state.rola === "velitel" ? "#F0E6D8" : "#C2C29E",
-      ulozAtrapa: () => { const t = Date.now(); this.setState({ atrapaMsg: t }); setTimeout(() => { if (this.state.atrapaMsg === t) this.setState({ atrapaMsg: 0 }); }, 2600); },
-      countdown,
-      tabs: this.tabDefs.map((label, i) => ({
-        label,
-        pick: () => { this.setState({ tab: i }); history.replaceState(null, "", i === 0 ? location.pathname + location.search : "#" + this.tabHashes[i]); },
-        bg: i === tab ? "#242B1C" : "transparent",
-        underline: i === tab ? "#9C9C74" : "transparent",
-        color: i === tab ? "#C2C29E" : "#7A7A5C"
-      })),
-      showNastenka: tab === 0 ? "block" : "none",
-      showOrbat: tab === 1 ? "block" : "none",
-      showKalendar: tab === 2 ? "block" : "none",
-      showArchiv: tab === 3 ? "block" : "none",
-      showVycviky: tab === 4 ? "block" : "none",
-      showProfil: tab === 5 ? "block" : "none",
-      toastShow: this.state.atrapaMsg ? "block" : "none",
-      katalog: (this.isOstry ? [] : this.vycvikyKatalog).map(k => { const p = !!this.state.vycvikPrihlasky[k.skratka]; return { ...k,
-        okraj: p ? "#9C9C74" : "#4A5A38",
-        typBg: k.typ === "TRAINING" ? "rgba(138,95,68,.3)" : "rgba(156,156,116,.25)",
-        typColor: k.typ === "TRAINING" ? "#C2A57B" : "#C2C29E",
-        btnLabel: p ? "Prihlásený ✓" : "Prihlásiť sa",
-        btnBg: p ? "#9C9C74" : "transparent", btnColor: p ? "#242B1C" : "#C2C29E", btnBorder: p ? "#C2C29E" : "#9C9C74",
-        prihlas: () => { this.setState(st => { const n = { ...st.vycvikPrihlasky, [k.skratka]: !st.vycvikPrihlasky[k.skratka] }; if(typeof localStorage!=="undefined") localStorage.setItem("pg_vycvik_prihlasky", JSON.stringify(n)); return { vycvikPrihlasky: n }; }); }
-      }; }),
-      oznamy: this.state.oznamy.map((o, i) => ({ ...o, disp: (this.isOstry || !o.aktivny) ? "none" : "block", zmaz: () => { if(!confirm("Naozaj zmazať tento oznam?")) return; const akt = this.state.oznamy.filter((x, k) => x.aktivny && k !== i); const novy = akt.slice(0, 8); while (novy.length < 8) novy.push({ nadpis: "", text: "", datum: "", aktivny: false }); if(typeof localStorage!=="undefined") localStorage.setItem("pg_oznamy2", JSON.stringify(novy)); this.setState({ oznamy: novy }); } })),
-      oznamyEmpty: (this.isOstry || this.state.oznamy.filter(o => o.aktivny).length === 0) ? "block" : "none",
-      novyOznamShow: (this.state.novyOznam && !this.isOstry) ? "block" : "none",
-      pridajOznam: () => this.setState({ novyOznam: true }),
-      zrusOznam: () => this.setState({ novyOznam: false }),
-      ulozOznam: () => { const nEl = document.getElementById("oznam-nadpis"), tEl = document.getElementById("oznam-text"); const nad = (nEl && nEl.value || "").trim(), tx = (tEl && tEl.value || "").trim(); if (!nad) { if (nEl) nEl.focus(); return; } const d = new Date(), dat = d.getDate() + ". " + (d.getMonth()+1) + ". " + d.getFullYear(); const akt = this.state.oznamy.filter(o => o.aktivny); const novy = [{ nadpis: nad, text: tx, datum: dat, aktivny: true }].concat(akt).slice(0, 8); while (novy.length < 8) novy.push({ nadpis: "", text: "", datum: "", aktivny: false }); if(typeof localStorage!=="undefined") localStorage.setItem("pg_oznamy2", JSON.stringify(novy)); if (nEl) nEl.value = ""; if (tEl) tEl.value = ""; this.setState({ oznamy: novy, novyOznam: false }); },
-      editShow: this.isVelitel ? "inline-flex" : "none",
-      dirTeams: (this.isOstry ? [] : this._teamDir()).map((d, i) => ({ ...d, idx: i,
-        uprav: () => { this.setState({ editTeam: i }); setTimeout(() => { const l = document.getElementById("tim-lr-" + i), s = document.getElementById("tim-sr-" + i); if (l) l.value = d.lr; if (s) s.value = d.sr; }, 0); },
-        editDisp: this.state.editTeam === i ? "flex" : "none" })),
-      ulozTim: () => { const i = this.state.editTeam; if (i < 0) return; const l = document.getElementById("tim-lr-" + i), s = document.getElementById("tim-sr-" + i); const td = this._teamDir().slice(); td[i] = { ...td[i], lr: (l && l.value.trim()) || td[i].lr, sr: (s && s.value.trim()) || td[i].sr }; this.teamDir = td; if (typeof localStorage !== "undefined") localStorage.setItem("pg_teamdir", JSON.stringify(td)); this.setState({ editTeam: -1 }); },
-      zrusTim: () => this.setState({ editTeam: -1 }),
-      neakBannerShow: this.neaktivitaAktivna ? "flex" : "none",
-      neakFormShow: this.neaktivitaAktivna ? "none" : "block",
-      neakAktivShow: this.neaktivitaAktivna ? "block" : "none",
-      neakDo: (() => { const n = this.state.neaktivita; if (!n || !n.do) return ""; const p = n.do.split("-"); return p.length === 3 ? (parseInt(p[2],10) + ". " + parseInt(p[1],10) + ". " + p[0]) : n.do; })(),
-      neakDovodText: (this.state.neaktivita && this.state.neaktivita.dovod) ? (" · dôvod: " + this.state.neaktivita.dovod) : "",
-      nahlasNeak: () => { const dEl = document.getElementById("neak-do"), vEl = document.getElementById("neak-dovod"); const doD = dEl && dEl.value; if (!doD) { if (dEl) dEl.focus(); return; } const n = { do: doD, dovod: (vEl && vEl.value.trim()) || "" }; if (typeof localStorage !== "undefined") localStorage.setItem("pg_neaktivita", JSON.stringify(n)); if (vEl) vEl.value = ""; this.setState({ neaktivita: n }); },
-      zrusNeak: () => { if (!confirm("Zrušiť nahlásenú neaktivitu?")) return; if (typeof localStorage !== "undefined") localStorage.removeItem("pg_neaktivita"); this.setState({ neaktivita: null }); },
-      ...((() => {
-        const xs = this._xpCfg().stupne, xp = this.mojeXp;
-        const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
-        let akt = xs[0] || ["—", 0], dalsi = null;
-        for (const s of xs) { if (xp >= s[1]) akt = s; else { dalsi = s; break; } }
-        return {
-          vetMeno: akt[0],
-          vetXpText: dalsi ? (fmt(xp) + " / " + fmt(dalsi[1]) + " XP") : (fmt(xp) + " XP"),
-          vetBarW: dalsi ? Math.max(2, Math.min(100, Math.round((xp - akt[1]) / (dalsi[1] - akt[1]) * 100))) : 100,
-          vetDalsi: dalsi ? ("Ďalší stupeň: " + dalsi[0]) : "Najvyšší stupeň dosiahnutý",
-          vetVrchol: xs.length ? ("vrchol: " + xs[xs.length - 1][0]) : ""
-        };
-      })()),
-      filters: ["Všetci", "Záloha"].map(label => ({
-        label,
-        pick: () => this.setState({ filter: label }),
-        bg: this.state.filter === label ? "#9C9C74" : "transparent",
-        border: this.state.filter === label ? "#C2C29E" : "#4A5A38",
-        color: this.state.filter === label ? "#242B1C" : "#9C9C74"
-      })),
-      roster: this.d(this.rosterData).filter(m => this.state.filter === "Záloha" ? m.status === "Záloha" : true).map(m => { const st = (m.nick === "Straka" && this.neaktivitaAktivna) ? "Neaktívny" : m.status; const sm = stMap[st] || stMap["Aktívny"]; const rk = rankMap[m.rank] || rankMap["voj."]; return ({ ...m, status: st, insig: "assets/hodnosti/" + rk[0] + ".png", rankFull: rk[1], stBorder: sm[0], stColor: sm[1], stBg: sm[2], stDot: sm[3] }); }),
-      attend: this.d(this.attendData).map((v, i) => ({ bg: v === 1 ? "#A8C29E" : v === 2 ? "#9C9C74" : "#5A4A3A", label: attLabels[v === 1 ? 0 : v === 0 ? 1 : 2] })),
-      events: this.d(this.eventDefs).map((e, i) => {
-        const _del = (this.state.zmazMisie||[]).includes(i); const _excM = !!(this.state.excused && this.state.excused[i]); const _neak = this.neaktivitaAktivna; const _exc = _excM || _neak; const s = !!signed[i], tg = tagMap[e.type], open = openEv === i;
-        return { ...e, disp: _del ? "none" : "block", tagBorder: tg[0], tagColor: tg[1], tagBg: tg[2],
-          stripe: e.kind === "vycvik" ? "#C2A57B" : e.kind === "joint" ? "#9C9C74" : "#4A6741",
-          cardBorder: open ? "#9C9C74" : "#4A5A38",
-          expand: () => this.setState({ openEv: open ? -1 : i }),
-          rows: open ? "1fr" : "0fr",
-          chevRot: open ? "rotate(180deg)" : "rotate(0deg)",
-          toggle: (ev) => { ev.stopPropagation(); this.setState(st => { const n = { ...st.signed, [i]: !st.signed[i] }; if(typeof localStorage!=="undefined") localStorage.setItem("pg_signed", JSON.stringify(n)); return { signed: n }; }); },
-          btnLabel: s ? "Prihlásený ✓" : "Prihlásiť",
-          btnColor: s ? "#242B1C" : "#C2C29E", btnBg: s ? "#9C9C74" : "transparent", btnBorder: s ? "#C2C29E" : "#9C9C74", excuse: (ev) => { ev.stopPropagation(); this.setState(st => { const n = { ...(st.excused||{}), [i]: !(st.excused&&st.excused[i]) }; if(typeof localStorage!=="undefined") localStorage.setItem("pg_excused", JSON.stringify(n)); return { excused: n }; }); }, excuseLabel: _neak ? "Ospravedlnený · neaktivita" : (_excM ? "Ospravedlnený ✓" : "Ospravedlniť sa"),
-      excBg: _exc ? "#6E4C36" : "transparent", excColor: _exc ? "#F0E6D8" : "#C2A57B", excBorder: _exc ? "#C2A57B" : "#6E4C36", zmaz: (ev) => { ev.stopPropagation(); if(confirm('Zmazať túto misiu z kalendára?')){ this.setState(st => { const z = [...(st.zmazMisie||[]), i]; if(typeof localStorage!=="undefined") localStorage.setItem("pg_zmaz_misie", JSON.stringify(z)); return { zmazMisie: z }; }); } } };
-      }),
-      aars: this.d(this.aarDefs).map((a, i) => {
-        const open = openAar === i, r = resMap[a.result];
-        return { ...a, disp: (this.state.zmazAar||[]).includes(i) ? "none" : "block", resBorder: r[0], resColor: r[1],
-          cardBorder: open ? "#9C9C74" : "#4A5A38",
-          toggle: () => this.setState({ openAar: open ? -1 : i }),
-          rows: open ? "1fr" : "0fr",
-          chevRot: open ? "rotate(180deg)" : "rotate(0deg)", zmaz: () => { if (!confirm("Naozaj zmazať túto misiu z archívu?")) return; this.setState(st => { const z = [...(st.zmazAar||[]), i]; if (typeof localStorage !== "undefined") localStorage.setItem("pg_zmaz_aar", JSON.stringify(z)); return { zmazAar: z }; }); } };
-      }),
-      badges: this.d(this.badgeData).map(b => ({
-        ...b,
-        filter: b.done ? "none" : "grayscale(1) brightness(.75)",
-        labelColor: b.done ? "#D8D8C0" : "#7A7A5C",
-        opacity: b.done ? 1 : 0.6
-      })),
-      ranks: this.d(this.rankData).map(r => ({
-        ...r,
-        dotBg: r.state === "now" ? "#C2C29E" : r.state === "past" ? "#9C9C74" : "#2C3522",
-        dotBorder: r.state === "next" ? "#4A5A38" : "#9C9C74",
-        color: r.state === "now" ? "#E8E8CC" : r.state === "past" ? "#C2C29E" : "#7A7A5C"
-      })),
-      mySignups: this.d(this.eventDefs).map((e, i) => ({ ...e, idx: i })).filter(e => !!signed[e.idx]).map(e => ({
-        ...e,
-        unsign: () => this.setState(st => ({ signed: { ...st.signed, [e.idx]: false } }))
-      })),
-      signupsEmpty: (this.isOstry || Object.keys(this.state.signed).length === 0) ? "block" : "none",
-      goKalendar: () => { this.setState({ tab: 2 }); history.replaceState(null, "", "#kalendar"); },
-      trainings: this.d(this.trainingDefs).concat(this.isOstry ? [] : this.vycvikyKatalog.map(k => ({ name: k.nazov, desc: "Prihlásený — termín podľa dohody s inštruktorom na Discorde.", stage: 0, total: 1, status: "Prihlásený", _kat: true, _signed: !!this.state.vycvikPrihlasky[k.skratka] }))).map(tr => {
-        const pct = Math.round(tr.stage / tr.total * 100);
-        const stC = tr.status === "Dokončený" ? ["#4A6741", "#A8C29E"] : tr.status === "Prebieha" ? ["#9C9C74", "#C2C29E"] : ["#5A6B45", "#A8A890"];
-        return { ...tr, disp: (tr._kat && !tr._signed) ? "none" : "block", pct, stageText: "Etapa " + tr.stage + " z " + tr.total, stBorder: stC[0], stColor: stC[1],
-          barColor: tr.status === "Dokončený" ? "#A8C29E" : "#9C9C74" };
-      })
-    };
-  }
-}
-</script>
+    <section id="panel-archiv" class="panel" role="tabpanel" aria-labelledby="tab-archiv" hidden>
+      <h2 class="h-3">Archív odohraných misií</h2>
+      <div id="cz-archiv" class="events cz-gap"></div>
+    </section>
 
-<div id="pg-auth-overlay" style="position: fixed; inset: 0; z-index: 100; background: #242B1C; display: flex; align-items: center; justify-content: center; padding: 24px;">
-  <div style="max-width: 420px; width: 100%; background: #2C3522; border: 1px solid #4A5A38; border-radius: 8px; padding: 36px 32px; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.5);">
-    <img src="assets/phoenix58.png" alt="58. Phoenix Group" style="width: 84px; height: 84px; object-fit: contain; margin: 0 auto 14px; display: block;">
-    <div style="font-family: 'Staatliches', sans-serif; font-size: 26px; letter-spacing: 3px; color: #E8E8CC;">Členská zóna</div>
-    <div id="pg-auth-stav" role="status" aria-live="polite" style="margin-top: 8px; font-size: 14px; color: #A8A890;">Overujem prístup…</div>
-    <div id="pg-auth-login" style="display: none; margin-top: 22px;">
-      <p style="font-size: 14px; color: #D8D8C0; margin: 0 0 18px;">Prístup majú len členovia 58. Phoenix Group. Prihlás sa svojím Discord účtom.</p>
-      <button onclick="pgLogin()" style="cursor: pointer; border: none; border-radius: 6px; background: #5865F2; color: #fff; font-family: 'Staatliches', sans-serif; font-size: 17px; letter-spacing: 2px; padding: 12px 26px; width: 100%;">Prihlásiť cez Discord</button>
-    </div>
-    <div id="pg-auth-denied" style="display: none; margin-top: 22px;">
-      <p style="font-size: 14px; color: #D8D8C0; margin: 0 0 8px;">Tvoj Discord účet nemá klanovú rolu 58. Phoenix Group.</p>
-      <p style="font-size: 13px; color: #A8A890; margin: 0 0 18px;">Ak sa chceš pridať, navštív náš Discord a podaj prihlášku.</p>
-      <button onclick="pgLogout()" style="cursor: pointer; border: 1px solid #9C9C74; border-radius: 6px; background: transparent; color: #C2C29E; font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: 2px; padding: 10px 22px;">Odhlásiť</button>
-    </div>
-    <div id="pg-auth-chyba" style="display: none; margin-top: 22px;">
-      <p style="font-size: 14px; color: #C98B7A; margin: 0 0 18px;">Overenie zlyhalo. Skús to znova.</p>
-      <button onclick="location.reload()" style="cursor: pointer; border: 1px solid #9C9C74; border-radius: 6px; background: transparent; color: #C2C29E; font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: 2px; padding: 10px 22px;">Skúsiť znova</button>
-    </div>
-    <p style="margin: 26px 0 0; font-size: 11.5px; color: #6b6b56;">Prihlásenie beží cez Discord — spracúvame len meno, ID a role na serveri.</p>
+    <section id="panel-profil" class="panel" role="tabpanel" aria-labelledby="tab-profil" hidden>
+      <div id="cz-prof" class="prof"></div>
+      <div class="layout-2 cz-gap">
+        <div class="col">
+          <div class="card"><h2 class="card__title">XP a postup</h2><div id="cz-xp"></div></div>
+          <div class="card"><h2 class="card__title">Kvalifikačné odznaky</h2><div id="cz-odznaky"></div></div>
+          <div class="card"><h2 class="card__title">Služobný záznam</h2><div id="cz-zaznam" class="list"></div></div>
+        </div>
+        <div class="col">
+          <div class="card"><h2 class="card__title">Neaktivita</h2><div id="cz-neak"></div></div>
+          <div class="card"><h2 class="card__title">Dochádzka</h2><div id="cz-doch2"></div></div>
+          <div class="card"><h2 class="card__title">História povýšení</h2><div id="cz-ranks"></div></div>
+        </div>
+      </div>
+    </section>
   </div>
 </div>
-<script src="./assets/vendor/supabase.js"></script>
-<script>
-(function(){
-  var klient = window.pgSupaKlient();
-  var ov = document.getElementById("pg-auth-overlay");
-  function kesUcet() { try { return JSON.parse(localStorage.getItem("pg_ucet") || "null"); } catch (e) { return null; } }
-  function ukaz(stav, text) {
-    ["login","denied","chyba"].forEach(function(k){
-      document.getElementById("pg-auth-" + k).style.display = (k === stav) ? "block" : "none";
-    });
-    document.getElementById("pg-auth-stav").textContent = text || "";
-    ov.style.display = "flex";
-  }
-  window.pgNaVyprsanie = function () { ukaz("login", "Prihlásenie vypršalo — prihlás sa znova."); };
-  function dnu() { ov.style.display = "none"; if (window.pgNavChip) window.pgNavChip(); naplnProfil(); naplnKalendar(); naplnArchiv(); naplnRoster(); naplnPrehlad(); }
-  function tagFarby(typ) {
-    if (typ === "vycvik") return ["#4A5A38", "#9C9C74", "rgba(156,156,116,.12)", "#C2A57B"];
-    if (typ === "event")  return ["#4A5A38", "#A8A890", "rgba(168,168,144,.12)", "#5A6B44"];
-    return ["#C2A57B", "#C2A57A", "rgba(138,95,68,.15)", "#C2A57B"]; // misia
-  }
-  function misiaKarta(m, archiv) {
-    var d = m.datum ? new Date(m.datum) : null;
-    var den = d ? d.toLocaleDateString("sk-SK", { weekday:"short", day:"numeric", month:"numeric" }) : "";
-    var cas = d ? d.toLocaleTimeString("sk-SK", { hour:"2-digit", minute:"2-digit" }) : "";
-    var typLabel = m.typ === "vycvik" ? "Výcvik" : (m.typ === "event" ? "Event" : "Misia");
-    var f = tagFarby(m.typ);
-    var tagBorder = f[0], tagColor = f[1], tagBg = f[2], stripe = f[3];
-    var h = '<div style="margin-bottom: 22px;">';
-    // ZÁLOŽKA hore (zložkový vzhľad)
-    h += '<div style="display: inline-flex; align-items: center; gap: 10px; background: #35402A; border: 1px solid #4A5A38; border-bottom: none; border-radius: 6px 6px 0 0; padding: 5px 16px; margin-left: 16px; position: relative; top: 1px;">'
-      + '<span style="font-family: \'Staatliches\', sans-serif; font-size: 15px; letter-spacing: 2px; color: #C2C29E;">' + esc(den) + '</span>'
-      + '<span style="font-size: 12.5px; color: #A8A890;">' + esc(cas) + '</span>'
-      + '<span style="font-size: 11.5px; letter-spacing: 1px; padding: 1px 8px; border-radius: 3px; border: 1px solid ' + tagBorder + '; color: ' + tagColor + '; background: ' + tagBg + ';">' + typLabel + '</span>'
-      + '</div>';
-    // TELO karty s ľavým prúžkom
-    h += '<div style="background: #2C3522; border: 1px solid #4A5A38; border-left: 4px solid ' + stripe + '; border-radius: 0 6px 6px 6px; padding: 18px 20px;">';
-    h += '<div style="font-family: \'Staatliches\', sans-serif; font-size: 21px; letter-spacing: 1px; color: #C2C29E; margin-bottom: 6px;">' + esc(m.nazov || "") + '</div>';
-    if (m.brief) h += '<div style="font-size: 14px; color: #D8D8C0; line-height: 1.65; margin-bottom: 10px;">' + esc(m.brief) + '</div>';
-    var meta = [];
-    if (m.modpack) meta.push("Modpack: " + esc(m.modpack));
-    if (typeof m.pocet_prihlasenych === "number") meta.push("Prihlásených: " + m.pocet_prihlasenych);
-    if (meta.length) h += '<div style="font-size: 12.5px; color: #8A8A6E; margin-bottom: ' + (archiv ? "0" : "14") + 'px;">' + meta.join("  ·  ") + '</div>';
-    // PRIHLASOVACIE TLAČIDLÁ (len kalendár, nie archív)
-    if (!archiv) {
-      var jePr = m.moj_stav === "prihlaseny";
-      var jeOs = m.moj_stav === "ospravedlneny";
-      h += '<div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">'
-        + '<button data-akcia="prihlasit" data-misia="' + esc(m.id) + '" style="cursor:pointer; font-family:\'Staatliches\',sans-serif; letter-spacing:1px; font-size:14px; padding:8px 18px; border-radius:5px; border:1px solid ' + (jePr ? "#7FB069" : "#4A5A38") + '; background:' + (jePr ? "rgba(127,176,105,.18)" : "transparent") + '; color:' + (jePr ? "#9Fd089" : "#C2C29E") + ';">' + (jePr ? "✓ Zúčastním sa" : "Zúčastním sa") + '</button>'
-        + '<button data-akcia="ospravedlnit" data-misia="' + esc(m.id) + '" style="cursor:pointer; font-family:\'Staatliches\',sans-serif; letter-spacing:1px; font-size:14px; padding:8px 18px; border-radius:5px; border:1px solid ' + (jeOs ? "#C9A227" : "#4A5A38") + '; background:' + (jeOs ? "rgba(201,162,39,.16)" : "transparent") + '; color:' + (jeOs ? "#D8B45A" : "#C2C29E") + ';">' + (jeOs ? "✓ Ospravedlnený" : "Ospravedlním sa") + '</button>'
-        + '</div>';
-    }
-    h += '</div></div>';
-    return h;
-  }
-  async function prihlasNaMisiu(misiaId, akcia, btn) {
-    if (btn) { btn.disabled = true; btn.style.opacity = "0.6"; }
-    try {
-      var v = await window.pgVolaj("prihlas-na-misiu", { misiaId: misiaId, akcia: akcia });
-      if (!v || v.error) { if (btn){ btn.disabled=false; btn.style.opacity="1"; } if (!(v && v.vyprsalo)) pgChyba("Prihlásenie na misiu zlyhalo: " + pgChybaText(v)); return; }
-      pgToast(akcia === "odhlasit" ? "Prihlásenie zrušené." : (akcia === "ospravedlnit" ? "Ospravedlnenie zapísané." : "Si prihlásený na misiu."));
-    } catch (e) { if (btn){ btn.disabled=false; btn.style.opacity="1"; } pgChyba("Prihlásenie na misiu zlyhalo: " + pgChybaText(e)); return; }
-    // prekresli kalendár (aby sa aktualizoval stav aj počty)
-    naplnKalendar();
-  }
-  function naviazPrihlasky(box) {
-    box.querySelectorAll("button[data-akcia]").forEach(function(b){
-      b.onclick = function(){
-        var misiaId = b.getAttribute("data-misia");
-        var akcia = b.getAttribute("data-akcia");
-        // druhý klik na aktívne = odhlásiť
-        var akt = b.textContent.indexOf("✓") > -1;
-        prihlasNaMisiu(misiaId, akt ? "odhlasit" : akcia, b);
-      };
-    });
-  }
-    async function nacitajMisieProZonu(archiv) {
-    var v = await window.pgVolaj("nacitaj-kalendar", { archiv: !!archiv });
-    if (!v || v.error) return null;
-    return v.misie || [];
-  }
-  async function naplnKalendar(pokus) {
-    pokus = pokus || 0;
-    var box = document.getElementById("pg-kalendar-db");
-    if (!box) { if (pokus < 30) setTimeout(function(){ naplnKalendar(pokus+1); }, 250); return; }
-    var misie = await nacitajMisieProZonu(false);
-    if (misie === null) { box.innerHTML = '<div style="color:#A8A890; font-size:14px; padding:20px; text-align:center;">Misie sa nepodarilo načítať.</div>'; return; }
-    if (!misie.length) { box.innerHTML = '<div style="border:1px dashed #4A5A38; border-radius:6px; padding:30px; text-align:center; color:#A8A890; font-size:14px;">Žiadne naplánované misie. Nová pribudne z admin rozhrania.</div>'; return; }
-    box.innerHTML = misie.map(function(m){ return misiaKarta(m, false); }).join("");
-    naviazPrihlasky(box);
-  }
-  function clenRiadok(m) {
-    var d = m.vstup ? new Date(m.vstup) : null;
-    var vstupTxt = d ? d.toLocaleDateString("sk-SK", { day:"numeric", month:"numeric", year:"numeric" }) : "—";
-    var hd = m.naposledy_hral ? new Date(m.naposledy_hral) : null;
-    var hralTxt = hd ? hd.toLocaleDateString("sk-SK", { day:"numeric", month:"numeric", year:"numeric" }) : "—";
-    var avatar = pgImgUrl(m.avatar_url) ? '<img src="' + esc(pgImgUrl(m.avatar_url)) + '" alt="" style="width:38px; height:38px; border-radius:50%; object-fit:cover; background:#35402A; justify-self:center;">' : '<div style="width:38px; height:38px; border-radius:50%; background:#35402A; display:grid; place-items:center; font-family:\'Staatliches\',sans-serif; color:#C2C29E; justify-self:center;">' + esc((m.nick||"?").charAt(0).toUpperCase()) + '</div>';
-    var opravnenie = m.je_velitel
-      ? '<span style="font-size:10.5px; letter-spacing:1px; padding:1px 8px; border-radius:999px; background:rgba(156,156,116,.2); border:1px solid #9C9C74; color:#C2C29E;">VELITEĽ</span>'
-      : '<span style="font-size:12px; color:#A8A890;">člen</span>';
-    if (m.neaktivny_do && new Date(m.neaktivny_do).getTime() > Date.now()) {
-      var nDo = new Date(m.neaktivny_do).toLocaleDateString("sk-SK",{day:"numeric",month:"numeric"});
-      opravnenie += '<span title="Neaktívny do ' + nDo + '" style="display:inline-block; margin-top:3px; font-size:10.5px; letter-spacing:1px; padding:1px 8px; border-radius:999px; background:rgba(110,76,54,.28); border:1px solid #C2A57B; color:#E8D5B5;">🔕 do ' + nDo + '</span>';
-    }
-    var spec = (m.vycviky && m.vycviky.length)
-      ? '<span style="font-size:11.5px; letter-spacing:1px; color:#9C9C74; font-family:\'Staatliches\',sans-serif;">' + m.vycviky.map(function(k){ return esc(String(k).toUpperCase()); }).join(" · ") + '</span>'
-      : '<span style="font-size:12px; color:#6b6b56;">—</span>';
-    var h = '<div style="display:grid; grid-template-columns:44px minmax(120px,1fr) 96px minmax(150px,1.4fr) 92px 112px; gap:14px; align-items:center; padding:10px 20px; border-bottom:1px solid #35402A; font-size:14.5px;">';
-    h += avatar;
-    h += '<span style="min-width:0;"><span style="display:block; color:#E8E8CC; font-weight:600; line-height:1.25;">' + esc(m.nick||"") + '</span>'
-       + '<span style="display:block; font-size:12px; color:#9C9C74; font-family:\'Staatliches\',sans-serif; letter-spacing:1px; margin-top:2px;">' + esc(m.hodnost || "—") + '</span></span>';
-    h += '<span>' + opravnenie + '</span>';
-    h += '<span style="min-width:0;">' + spec + '</span>';
-    h += '<span style="font-size:13px; color:#A8A890; justify-self:end;">' + vstupTxt + '</span>';
-    h += '<span style="font-size:13px; color:#A8A890; justify-self:end;">' + hralTxt + '</span>';
-    h += '</div>'; return h;
-  }
-  async function naplnRoster(pokus) {
-    pokus = pokus || 0;
-    var box = document.getElementById("pg-roster-db");
-    if (!box) { if (pokus < 30) setTimeout(function(){ naplnRoster(pokus+1); }, 250); return; }
-    try {
-      var v = await window.pgVolaj("nacitaj-clenov", {});
-      if (!v || v.error) { box.innerHTML = '<div style="color:#A8A890; font-size:14px; padding:20px; text-align:center;">Členov sa nepodarilo načítať.</div>'; return; }
-      if (!v.clenovia || !v.clenovia.length) { box.innerHTML = '<div style="border:1px dashed #4A5A38; border-radius:6px; padding:30px; text-align:center; color:#A8A890; font-size:14px;">Zatiaľ žiadni členovia v databáze.</div>'; return; }
-      box.innerHTML = v.clenovia.map(clenRiadok).join("");
-    } catch (e) { box.innerHTML = '<div style="color:#A8A890; font-size:14px; padding:20px; text-align:center;">Chyba: ' + esc(e.message) + '</div>'; }
-  }
-  var PG_ODPOCET = null;
-  function pgOdpocetText(cielMs) {
-    var d = cielMs - Date.now();
-    if (d <= 0) return "prebieha";
-    var dni = Math.floor(d/86400000), hod = Math.floor(d%86400000/3600000), min = Math.floor(d%3600000/60000), sek = Math.floor(d%60000/1000);
-    return "o " + (dni>0 ? dni+"d " : "") + String(hod).padStart(2,"0") + ":" + String(min).padStart(2,"0") + ":" + String(sek).padStart(2,"0");
-  }
-  function pgStavFarby(stav) {
-    if (stav === "dorazil") return ["#7FB069","Dorazil"];
-    if (stav === "osprav") return ["#C9A227","Ospravedlnený"];
-    if (stav === "nedorazil") return ["#C2A57B","Nedorazil"];
-    return ["#35402A","Bez záznamu"];
-  }
-  function pgDochBox(d, mini) {
-    var h = '<div style="display:flex; align-items:baseline; gap:10px;"><span style="font-family:\'Staatliches\',sans-serif; font-size:40px; color:#C2C29E; line-height:1;">' + esc(d.percento) + '&nbsp;%</span><span style="font-size:14px; color:#A8A890;">za posledných ' + d.misie.length + ' misií</span></div>';
-    h += '<div style="display:flex; gap:5px; margin-top:14px;">';
-    var vyplnene = d.misie.slice().reverse(); // najstaršia vľavo
-    for (var i = 0; i < 12; i++) {
-      var m = vyplnene[i - (12 - vyplnene.length)] || null;
-      var f = m ? pgStavFarby(m.stav) : ["#2C3522",""];
-      var tt = m ? ((m.nazov||"") + " — " + f[1]) : "";
-      h += '<span title="' + esc(tt) + '" style="flex:1; height:10px; background:' + f[0] + '; border-radius:2px;"></span>';
-    }
-    h += '</div>';
-    if (mini) {
-      var uc = d.misie.filter(function(x){return x.stav==="dorazil";}).length;
-      var os = d.misie.filter(function(x){return x.stav==="osprav";}).length;
-      var ab = d.misie.filter(function(x){return x.stav==="nedorazil";}).length;
-      h += '<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-top:18px; border-top:1px solid #35402A; padding-top:16px;">'
-        + '<div><div style="font-family:\'Staatliches\',sans-serif; font-size:22px; color:#C2C29E; line-height:1;">' + uc + '</div><div style="font-size:12.5px; color:#A8A890; margin-top:4px;">účastí</div></div>'
-        + '<div><div style="font-family:\'Staatliches\',sans-serif; font-size:22px; color:#C2C29E; line-height:1;">' + os + '</div><div style="font-size:12.5px; color:#A8A890; margin-top:4px;">ospravedlnení</div></div>'
-        + '<div><div style="font-family:\'Staatliches\',sans-serif; font-size:22px; color:#C2C29E; line-height:1;">' + ab + '</div><div style="font-size:12.5px; color:#A8A890; margin-top:4px;">absencií</div></div></div>';
-    } else if (d.posledna_absencia) {
-      h += '<p style="font-size:13.5px; color:#A8A890; margin:12px 0 0;">Posledná absencia ' + new Date(d.posledna_absencia).toLocaleDateString("sk-SK",{day:"numeric",month:"numeric"}) + '</p>';
-    }
-    return h;
-  }
-  function pgPrihlaseniaHtml(zoznam) {
-    if (!zoznam || !zoznam.length) return '<div style="color:#A8A890; font-size:14px; padding:4px 0;">Zatiaľ nie si prihlásený na žiadnu misiu — pozri Kalendár.</div>';
-    return zoznam.map(function(p){
-      var d = new Date(p.datum);
-      var dz = d.toLocaleDateString("sk-SK",{weekday:"short",day:"numeric",month:"numeric"}) + " " + d.toLocaleTimeString("sk-SK",{hour:"2-digit",minute:"2-digit"});
-      var os = p.stav === "ospravedlneny";
-      return '<div style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; padding:9px 0; border-bottom:1px solid #35402A;">'
-        + '<span style="font-family:\'Staatliches\',sans-serif; font-size:15px; letter-spacing:1.5px; color:#C2C29E; white-space:nowrap;">' + esc(dz) + '</span>'
-        + '<span style="font-size:14px; color:#D8D8C0; flex:1; min-width:120px;">' + esc(p.nazov||"") + '</span>'
-        + '<span style="font-size:11.5px; letter-spacing:1px; padding:1px 8px; border-radius:999px; border:1px solid ' + (os?"#C9A227":"#7FB069") + '; color:' + (os?"#D8B45A":"#9Fd089") + ';">' + (os?"Ospravedlnený":"Prihlásený") + '</span></div>';
-    }).join("");
-  }
-  async function pgOznam(telo) { return await window.pgVolaj("sprava-oznamov", telo); }
-  async function pgNeaktivita(telo) { return await window.pgVolaj("nastav-neaktivitu", telo); }
-  async function naplnPrehlad(pokus) {
-    pokus = pokus || 0;
-    function znova(){ if (pokus < 30) setTimeout(function(){ naplnPrehlad(pokus+1); }, 350); else pgChyba("Nástenku sa nepodarilo načítať. Skús obnoviť stránku."); }
-    var cielove = ["pg-nastenka-misia","pg-nastenka-doch","pg-nastenka-prihlasenia","pg-profil-doch","pg-profil-prihlasenia","pg-profil-zaznam"];
-    if (!cielove.some(function(id){ return document.getElementById(id); })) { znova(); return; }
-    var v = null;
-    try {
-      v = await window.pgVolaj("nacitaj-moj-prehlad", {});
-      if (!v || v.error) { if (v && v.vyprsalo) return; znova(); return; }
-    } catch(e){ znova(); return; }
-
-    // BANNER najbližšia misia
-    var bm = document.getElementById("pg-nastenka-misia");
-    if (bm) {
-      if (!v.najblizsia) {
-        bm.innerHTML = '<div style="font-family:\'Staatliches\',sans-serif; font-size:14px; letter-spacing:4px; color:#C2A57B;">Najbližšia misia</div><h1 style="font-family:\'Staatliches\',sans-serif; font-weight:400; letter-spacing:2px; color:#C2C29E; font-size:clamp(24px,3vw,32px); margin:6px 0 0;">Žiadna misia nie je vypísaná</h1><p style="margin:10px 0 0; font-size:14.5px; color:#A8A890;">Nová pribudne z veliteľského rozhrania.</p>';
-      } else {
-        var nb = v.najblizsia; var nd = new Date(nb.datum);
-        var dz = nd.toLocaleDateString("sk-SK",{weekday:"long",day:"numeric",month:"numeric"}) + " " + nd.toLocaleTimeString("sk-SK",{hour:"2-digit",minute:"2-digit"});
-        PG_ODPOCET = nd.getTime();
-        var jePr = nb.moj_stav === "prihlaseny", jeOs = nb.moj_stav === "ospravedlneny";
-        bm.innerHTML = '<div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">'
-          + '<span style="font-family:\'Staatliches\',sans-serif; font-size:14px; letter-spacing:4px; color:#C2A57B;">Najbližšia misia · ' + esc(dz) + '</span>'
-          + '<span id="pg-countdown" style="font-family:\'Staatliches\',sans-serif; font-size:16px; letter-spacing:2px; color:#E8E8CC; background:#35402A; border:1px solid #9C9C74; border-radius:4px; padding:2px 12px;">' + pgOdpocetText(PG_ODPOCET) + '</span></div>'
-          + '<h1 style="font-family:\'Staatliches\',sans-serif; font-weight:400; letter-spacing:2px; color:#C2C29E; font-size:clamp(28px,4vw,40px); margin:6px 0 0;">' + esc(nb.nazov||"") + '</h1>'
-          + (nb.brief ? '<p style="max-width:620px; margin:12px 0 0; font-size:15.5px;">' + esc(nb.brief) + '</p>' : '')
-          + (nb.modpack ? '<p style="margin:8px 0 0; font-size:13px; color:#A8A890;">Modpack: ' + esc(nb.modpack) + ' · Prihlásených: ' + esc(nb.pocet_prihlasenych) + '</p>' : '')
-          + '<div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">'
-          + '<button data-nb-akcia="prihlasit" style="padding:10px 24px; font-family:\'Staatliches\',sans-serif; font-size:16px; letter-spacing:2px; border-radius:4px; cursor:pointer; color:' + (jePr?"#242B1C":"#242B1C") + '; background:' + (jePr?"#C2C29E":"#9C9C74") + '; border:2px solid #C2C29E;">' + (jePr?"✓ Prihlásený":"Prihlásiť účasť") + '</button>'
-          + '<button data-nb-akcia="ospravedlnit" style="padding:10px 24px; font-family:\'Staatliches\',sans-serif; font-size:16px; letter-spacing:2px; border-radius:4px; cursor:pointer; color:' + (jeOs?"#242B1C":"#C2C29E") + '; background:' + (jeOs?"#C9A227":"transparent") + '; border:2px solid ' + (jeOs?"#C9A227":"#9C9C74") + ';">' + (jeOs?"✓ Ospravedlnený":"Ospravedlniť sa") + '</button></div>';
-        bm.querySelectorAll("button[data-nb-akcia]").forEach(function(b){
-          b.onclick = async function(){
-            var akcia = b.getAttribute("data-nb-akcia");
-            var akt = b.textContent.indexOf("✓") > -1;
-            b.disabled = true; b.style.opacity = "0.6";
-            await prihlasNaMisiu(nb.id, akt ? "odhlasit" : akcia, null);
-            naplnPrehlad();
-          };
-        });
-      }
-    }
-    // DOCHÁDZKY
-    var nd1 = document.getElementById("pg-nastenka-doch");
-    if (nd1) nd1.innerHTML = pgDochBox(v.dochadzka12, false);
-    var pd = document.getElementById("pg-profil-doch");
-    if (pd) pd.innerHTML = pgDochBox(v.dochadzka12, true);
-    // ŠTATISTIKY hlavičky
-    var sm = document.getElementById("pg-stat-misie"); if (sm) sm.textContent = v.pocet_misii;
-    var sd = document.getElementById("pg-stat-doch"); if (sd) sd.textContent = v.dochadzka12.percento + " %";
-    var sz = document.getElementById("pg-stat-zamerania"); if (sz) sz.textContent = (v.vycviky || []).length;
-    // PRIHLÁSENIA
-    var np = document.getElementById("pg-nastenka-prihlasenia"); if (np) np.innerHTML = pgPrihlaseniaHtml(v.moje_prihlasenia);
-    var pp = document.getElementById("pg-profil-prihlasenia"); if (pp) pp.innerHTML = pgPrihlaseniaHtml(v.moje_prihlasenia);
-    // OZNAMY
-    var oz = document.getElementById("pg-nastenka-oznamy");
-    if (oz) {
-      var jeVel = false;
-      try { var uc = JSON.parse(localStorage.getItem("pg_ucet")||"null"); jeVel = !!(uc && uc.rola === "velitel"); } catch(e){}
-      var novyBtn = document.getElementById("pg-oznam-novy");
-      if (novyBtn) {
-        novyBtn.style.display = jeVel ? "inline-flex" : "none";
-        novyBtn.onclick = function(){
-          var f = document.getElementById("pg-oznam-form");
-          if (f) f.style.display = (f.style.display === "none" ? "block" : "none");
-        };
-      }
-      var zrusBtn = document.getElementById("pg-oznam-zrus");
-      if (zrusBtn) zrusBtn.onclick = function(){ var f = document.getElementById("pg-oznam-form"); if (f) f.style.display = "none"; };
-      var ulozBtn2 = document.getElementById("pg-oznam-uloz");
-      if (ulozBtn2) ulozBtn2.onclick = async function(){
-        var nad = (document.getElementById("oznam-nadpis")||{}).value || "";
-        var txt = (document.getElementById("oznam-text")||{}).value || "";
-        if (!nad.trim()) { pgChyba("Napíš nadpis oznamu."); return; }
-        ulozBtn2.disabled = true; ulozBtn2.textContent = "Ukladám…";
-        var vv = await pgOznam({ akcia: "pridat", titulok: nad, text: txt });
-        ulozBtn2.disabled = false; ulozBtn2.textContent = "Pridať";
-        if (!vv || vv.error) { pgChyba("Oznam sa neuložil: " + pgChybaText(vv)); return; }
-        pgToast("Oznam pridaný.");
-        var ni = document.getElementById("oznam-nadpis"); if (ni) ni.value = "";
-        var ti = document.getElementById("oznam-text"); if (ti) ti.value = "";
-        var f = document.getElementById("pg-oznam-form"); if (f) f.style.display = "none";
-        naplnPrehlad();
-      };
-      var zoznamO = v.oznamy || [];
-      if (!zoznamO.length) oz.innerHTML = '<div style="color:#A8A890; font-size:14px; padding:6px 0;">Zatiaľ žiadne oznamy.</div>';
-      else {
-        oz.innerHTML = '<div style="display:grid;">' + zoznamO.map(function(o){
-          var d = new Date(o.created_at);
-          var dz = d.toLocaleDateString("sk-SK",{day:"numeric",month:"numeric",year:"numeric"});
-          return '<div style="border-bottom:1px solid #35402A; padding:10px 0;"><div style="display:flex; gap:12px; align-items:flex-start;">'
-            + '<div style="flex:1; min-width:0;"><div style="font-size:15px; color:#C2C29E; font-weight:600;">' + esc(o.titulok||"") + '</div>'
-            + (o.text ? '<div style="font-size:13.5px; color:#A8A890; margin-top:2px;">' + esc(o.text) + '</div>' : '')
-            + '<div style="font-size:11.5px; color:#C2A57B; margin-top:4px;">' + esc(dz) + '</div></div>'
-            + (jeVel ? '<button data-pg-oznam-zmaz="' + esc(o.id) + '" title="Zmazať oznam" style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; background:#35402A; border:1px solid #7A3B2E; border-radius:4px; color:#C98B7A; cursor:pointer; font-size:12.5px; flex-shrink:0;">🗑</button>' : '')
-            + '</div></div>';
-        }).join("") + '</div>';
-        oz.querySelectorAll("[data-pg-oznam-zmaz]").forEach(function(b){
-          b.onclick = async function(){
-            if (!confirm("Zmazať tento oznam?")) return;
-            b.disabled = true;
-            var vv = await pgOznam({ akcia: "zmazat", id: b.getAttribute("data-pg-oznam-zmaz") });
-            if (!vv || vv.error) { pgChyba("Oznam sa nepodarilo zmazať: " + pgChybaText(vv)); b.disabled = false; return; }
-            pgToast("Oznam zmazaný.");
-            naplnPrehlad();
-          };
-        });
-      }
-    }
-    // ZAMERANIA (z výcvikov)
-    var pz2 = document.getElementById("pg-profil-zamerania");
-    if (pz2) {
-      var PG_VYC_Z = {zav:"Základný výcvik",cmd:"Command training",rto:"RTO — spojár",med:"Medic",sn:"Sharpshooter/Sniper",eng:"Sapper/Engineer",mo:"Mechanized operator",uav:"UAV operátor",p:"Pilot",tm:"Tactical movement",cqc:"CQC",at:"Anti-tank",aa:"Anti-air",mg:"Machine gunner",gl:"Grenade launcher"};
-      var vycZ = v.vycviky || [];
-      if (!vycZ.length) pz2.innerHTML = '<div style="color:#A8A890; font-size:14px;">Zatiaľ žiadne zameranie — získaš ho absolvovaním výcviku.</div>';
-      else pz2.innerHTML = '<div style="display:flex; gap:8px; flex-wrap:wrap;">' + vycZ.map(function(x){
-        return '<span style="font-size:13px; letter-spacing:1px; padding:4px 12px; border:1px solid #4A6741; border-radius:3px; color:#A8C29E; background:rgba(74,103,65,.25);">' + esc(PG_VYC_Z[x.kod] || String(x.kod).toUpperCase()) + '</span>';
-      }).join("") + '</div>';
-    }
-    // NEAKTIVITA
-    var nb2 = document.getElementById("pg-neak-banner");
-    var nf = document.getElementById("pg-neak-form");
-    var na = document.getElementById("pg-neak-aktiv");
-    if (nb2 && nf && na) {
-      if (v.neaktivita) {
-        var nd2 = new Date(v.neaktivita.do);
-        var doTxt = nd2.toLocaleDateString("sk-SK",{day:"numeric",month:"numeric",year:"numeric"});
-        nb2.style.display = "flex";
-        document.getElementById("pg-neak-banner-do").textContent = doTxt;
-        document.getElementById("pg-neak-banner-dovod").textContent = v.neaktivita.dovod ? " (" + v.neaktivita.dovod + ")" : "";
-        nf.style.display = "none"; na.style.display = "block";
-        document.getElementById("pg-neak-do-txt").textContent = doTxt;
-        document.getElementById("pg-neak-dovod-txt").textContent = v.neaktivita.dovod ? "Dôvod: " + v.neaktivita.dovod : "";
-      } else {
-        nb2.style.display = "none"; nf.style.display = "block"; na.style.display = "none";
-      }
-      var ulozBtn = document.getElementById("pg-neak-uloz");
-      if (ulozBtn) ulozBtn.onclick = async function(){
-        var doD = (document.getElementById("neak-do")||{}).value;
-        if (!doD) { pgChyba("Vyber dátum, do kedy budeš neaktívny."); return; }
-        var dovod = (document.getElementById("neak-dovod")||{}).value || "";
-        ulozBtn.disabled = true; ulozBtn.textContent = "Ukladám…";
-        var vv = await pgNeaktivita({ akcia: "nastavit", "do": doD, dovod: dovod });
-        ulozBtn.disabled = false; ulozBtn.textContent = "Nahlásiť neaktivitu";
-        if (!vv || vv.error) { pgChyba("Neaktivitu sa nepodarilo nahlásiť: " + pgChybaText(vv)); return; }
-        pgToast("Neaktivita nahlásená.");
-        naplnPrehlad(); naplnKalendar(); naplnRoster();
-      };
-      document.querySelectorAll("[data-pg-neak-zrus]").forEach(function(b){
-        b.onclick = async function(){
-          if (!confirm("Zrušiť vypísanú neaktivitu?")) return;
-          b.disabled = true;
-          var vv = await pgNeaktivita({ akcia: "zrusit" });
-          b.disabled = false;
-          if (!vv || vv.error) { pgChyba("Neaktivitu sa nepodarilo zrušiť: " + pgChybaText(vv)); return; }
-          pgToast("Neaktivita zrušená.");
-          naplnPrehlad(); naplnRoster();
-        };
-      });
-    }
-    // XP A POSTUP
-    var px = document.getElementById("pg-profil-xp");
-    if (px && v.xp) {
-      var xph = '<div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;">'
-        + '<span style="font-family:\'Staatliches\',sans-serif; font-size:24px; letter-spacing:2px; color:#C2C29E;">' + esc(v.xp.celkom) + ' XP</span>';
-      if (v.xp.dalsi) xph += '<span style="font-size:14px; color:#A8A890;">do hodnosti ' + esc(v.xp.dalsi.hodnost) + ' chýba ' + esc(v.xp.dalsi.chyba) + ' XP</span>';
-      else xph += '<span style="font-size:14px; color:#A8A890;">najvyššia hodnosť</span>';
-      xph += '</div>';
-      if (v.xp.dalsi) {
-        var zaklad = v.xp.prahy[v.xp.akt_idx] || 0;
-        var rozsah = Math.max(1, v.xp.dalsi.prah - zaklad);
-        var pct = Math.max(0, Math.min(100, Math.round(((v.xp.celkom - zaklad) / rozsah) * 100)));
-        xph += '<div style="margin-top:12px; height:12px; border-radius:6px; background:#242B1C; border:1px solid #4A5A38; overflow:hidden;"><div style="width:' + pct + '%; height:100%; background:linear-gradient(to right, #4A6741, #9C9C74);"></div></div>';
-      }
-      xph += '<p style="font-size:12.5px; color:#A8A890; margin:10px 0 0;">Účasť na misii +' + esc(v.xp.sadzba_ucast) + ' XP · splnený výcvik +' + esc(v.xp.sadzba_vycvik) + ' XP' + (v.xp.bonus ? ' · bonus ' + esc(v.xp.bonus) + ' XP' : '') + '. Po dosiahnutí prahu ťa systém navrhne veliteľovi na povýšenie.</p>';
-      px.innerHTML = xph;
-    }
-    // HISTÓRIA POVÝŠENÍ
-    var pv = document.getElementById("pg-profil-povysenia");
-    if (pv) {
-      var HODN = ["Vojak 1. stupňa","Vojak 2. stupňa","Slobodník","Desiatnik","Čatár","Rotný","Rotmajster","Nadrotmajster","Štábny nadrotmajster","Podpráporčík","Práporčík","Nadpráporčík","Poručík","Nadporučík","Kapitán","Major","Podplukovník","Plukovník"];
-      var HODN_IMG = ["01-vojak-1-stupna","02-vojak-2-stupna","03-slobodnik","04-desiatnik","05-catar","06-rotny","07-rotmajster","08-nadrotmajster","09-stabny-nadrotmajster","10-podpraporcik","11-praporcik","12-nadpraporcik","13-porucik","14-nadporucik","15-kapitan","16-major","17-podplukovnik","18-plukovnik"];
-      var KATEG = [[0,2,"Mužstvo"],[3,8,"Poddôstojníci"],[9,11,"Práporčíci"],[12,17,"Dôstojníci"]];
-      var aktIdx = Math.max(0, HODN.indexOf(v.hodnost || ""));
-      var datumy = {};
-      (v.povysenia || []).forEach(function(p){ datumy[p.hodnost] = p.datum; });
-      var hh = "";
-      KATEG.forEach(function(k){
-        hh += '<div style="font-family:\'Staatliches\',sans-serif; font-size:12.5px; letter-spacing:3px; color:#C2A57B; margin:14px 0 8px;">' + k[2] + '</div>';
-        for (var ri = k[0]; ri <= k[1]; ri++) {
-          var dosiahnute = ri <= aktIdx;
-          var dt = datumy[HODN[ri]] ? new Date(datumy[HODN[ri]]).toLocaleDateString("sk-SK",{day:"numeric",month:"numeric",year:"numeric"}) : null;
-          hh += '<div style="display:grid; grid-template-columns:40px minmax(0,1fr) auto; gap:12px; align-items:center; padding:5px 0;' + (dosiahnute ? '' : ' opacity:.38; filter:grayscale(1);') + '">'
-            + '<img src="assets/hodnosti/' + HODN_IMG[ri] + '.png" alt="" style="width:34px; height:34px; object-fit:contain;">'
-            + '<span style="font-family:\'Staatliches\',sans-serif; font-size:17px; letter-spacing:1.5px; color:' + (ri === aktIdx ? '#E8E8CC' : '#C2C29E') + ';">' + HODN[ri] + (ri === aktIdx ? ' <span style="font-size:11px; letter-spacing:1px; color:#9C9C74;">— aktuálna</span>' : '') + '</span>'
-            + '<span style="font-size:12.5px; color:#A8A890;">' + (dosiahnute ? (dt || "dosiahnuté") : "") + '</span></div>';
-        }
-      });
-      pv.innerHTML = hh;
-    }
-    // KVALIFIKAČNÉ ODZNAKY
-    var po = document.getElementById("pg-profil-odznaky");
-    if (po) {
-      var PG_VYC = {zav:"Základný výcvik",cmd:"Command training",rto:"RTO training",med:"Medical training",sn:"Sharpshooter/Sniper",eng:"Sapper/Engineer",mo:"Mechanized operator",uav:"UAV operator",p:"Pilot training",tm:"Tactical movement",cqc:"CQC training",at:"Anti-tank course",aa:"Anti-air course",mg:"Machine gunner course",gl:"Grenade launcher course"};
-      var vyc = v.vycviky || [];
-      if (!vyc.length) po.innerHTML = '<div style="color:#A8A890; font-size:14px;">Zatiaľ žiadne kvalifikácie — absolvuj výcvik.</div>';
-      else {
-        po.innerHTML = '<div style="display:flex; gap:20px; flex-wrap:wrap;">' + vyc.map(function(x){
-          var kod = String(x.kod || "").replace(/[^a-z0-9_-]/gi, ""), ur = String(x.uroven || "bronz").replace(/[^a-z0-9_-]/gi, "");
-          var nazov = PG_VYC[kod] || kod.toUpperCase();
-          return '<div style="display:grid; justify-items:center; gap:8px; width:100px;">'
-            + '<img src="assets/odznaky/odznak-' + kod + '-' + ur + '.png" alt="' + esc(nazov) + '" style="width:84px; height:84px; object-fit:contain;" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'grid\';">'
-            + '<div style="display:none; width:84px; height:84px; place-items:center; border:1px solid #4A5A38; border-radius:8px; font-family:\'Staatliches\',sans-serif; font-size:20px; color:#C2C29E;">' + kod.toUpperCase() + '</div>'
-            + '<div style="font-size:12px; color:#C2C29E; text-align:center; line-height:1.3;">' + esc(nazov) + '<br><span style="color:#9C9C74; font-size:11px;">' + ur + '</span></div></div>';
-        }).join("") + '</div>'
-        + '<p style="font-size:12.5px; color:#A8A890; margin:16px 0 0;">Odznaky podľa absolvovaných výcvikov (bronz / striebro / zlato)</p>';
-      }
-    }
-    // SLUŽOBNÝ ZÁZNAM
-    var pz = document.getElementById("pg-profil-zaznam");
-    if (pz) {
-      if (!v.sluzobny_zaznam.length) pz.innerHTML = '<div style="color:#A8A890; font-size:14px;">Zatiaľ žiadne odohrané misie.</div>';
-      else pz.innerHTML = '<div style="display:grid; gap:0;">' + v.sluzobny_zaznam.map(function(z){
-        var d = new Date(z.datum);
-        var dz = d.toLocaleDateString("sk-SK",{month:"2-digit",year:"numeric"});
-        return '<div style="display:grid; grid-template-columns:92px minmax(0,1fr); gap:12px; padding:10px 0; border-bottom:1px solid #35402A; font-size:14.5px;"><span style="color:#9C9C74; font-family:\'Staatliches\',sans-serif; letter-spacing:1px;">' + esc(dz) + '</span><span>Účasť — ' + esc(z.nazov||"") + '</span></div>';
-      }).join("") + '</div>';
-    }
-  }
-  setInterval(function(){ var el = document.getElementById("pg-countdown"); if (el && PG_ODPOCET) el.textContent = pgOdpocetText(PG_ODPOCET); }, 1000);
-
-  async function naplnArchiv(pokus) {
-    pokus = pokus || 0;
-    var box = document.getElementById("pg-archiv-db");
-    if (!box) { if (pokus < 30) setTimeout(function(){ naplnArchiv(pokus+1); }, 250); return; }
-    var misie = await nacitajMisieProZonu(true);
-    if (misie === null) { box.innerHTML = '<div style="color:#A8A890; font-size:14px; padding:20px; text-align:center;">Archív sa nepodarilo načítať.</div>'; return; }
-    if (!misie.length) { box.innerHTML = '<div style="border:1px dashed #4A5A38; border-radius:6px; padding:30px; text-align:center; color:#A8A890; font-size:14px;">Archív je zatiaľ prázdny.</div>'; return; }
-    box.innerHTML = misie.map(function(m){ return misiaKarta(m, true); }).join("");
-  }
-  async function naplnProfil() {
-    try {
-      var v = await window.pgVolaj("nacitaj-profil", {});
-      if (!v || v.error || !v.profil) return;
-      var p = v.profil;
-      var elN = document.getElementById("pg-profil-nick");
-      if (elN) elN.textContent = "„" + (p.nick || "") + "\u201c";
-      var elA = document.getElementById("pg-profil-avatar");
-      if (elA) {
-        if (pgImgUrl(p.avatar_url)) { elA.innerHTML = '<img src="' + esc(pgImgUrl(p.avatar_url)) + '" alt="" style="width:100%;height:100%;object-fit:cover;">'; }
-        else { elA.textContent = (p.nick || "?").charAt(0).toUpperCase(); }
-      }
-      var elV = document.getElementById("pg-profil-vstup");
-      if (elV && p.vstup) {
-        var dt = new Date(p.vstup);
-        var mes = String(dt.getMonth() + 1).padStart(2, "0");
-        elV.textContent = "v jednotke od " + mes + "/" + dt.getFullYear();
-      }
-      // hodnosť + insígnia
-      var HODM = ["Vojak 1. stupňa","Vojak 2. stupňa","Slobodník","Desiatnik","Čatár","Rotný","Rotmajster","Nadrotmajster","Štábny nadrotmajster","Podpráporčík","Práporčík","Nadpráporčík","Poručík","Nadporučík","Kapitán","Major","Podplukovník","Plukovník"];
-      var HODIMG = ["01-vojak-1-stupna","02-vojak-2-stupna","03-slobodnik","04-desiatnik","05-catar","06-rotny","07-rotmajster","08-nadrotmajster","09-stabny-nadrotmajster","10-podpraporcik","11-praporcik","12-nadpraporcik","13-porucik","14-nadporucik","15-kapitan","16-major","17-podplukovnik","18-plukovnik"];
-      var elH = document.getElementById("pg-profil-hodnost");
-      var elI = document.getElementById("pg-profil-insig");
-      if (p.hodnost) {
-        if (elH) elH.textContent = p.hodnost.toLowerCase();
-        var idx = HODM.indexOf(p.hodnost);
-        if (elI && idx > -1) { elI.src = "assets/hodnosti/" + HODIMG[idx] + ".png"; elI.alt = p.hodnost; }
-      }
-    } catch (e) {}
-  }
-  async function overNaServeri(sess) {
-    var ident = (sess.user.identities || []).filter(function(x){ return x.provider === "discord"; })[0];
-    var discordId = ident ? ident.id : (sess.user.user_metadata || {}).provider_id;
-    if (!discordId) { ukaz("login", ""); return; }
-    ukaz(null, "Overujem členstvo…");
-    var v;
-    try {
-      var r = await fetch(SUPA_URL + "/functions/v1/over-clenstvo", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sess.access_token, "apikey": SUPA_ANON },
-        body: JSON.stringify({ discord_id: discordId })
-      });
-      v = await r.json();
-    } catch (e) { ukaz("chyba", ""); return; }
-    if (!v || v.error) { ukaz("chyba", ""); return; }
-    if (!v.je_clen) { try { localStorage.removeItem("pg_ucet"); } catch(e){} ukaz("denied", ""); return; }
-    var rola = v.je_velitel ? "velitel" : "member";
-    try {
-      localStorage.setItem("pg_rola", rola);
-      localStorage.setItem("pg_mode", "demo");
-      localStorage.setItem("pg_ucet", JSON.stringify({ nick: v.nick || "", rola: rola, avatar: v.avatar_url || "" }));
-    } catch (e) {}
-    if (!sessionStorage.getItem("pg_auth_ok")) {
-      sessionStorage.setItem("pg_auth_ok", "1");
-      location.reload();
-      return;
-    }
-    dnu();
-  }
-  async function start() {
-    if (!klient) { ukaz("chyba", ""); return; }
-    if (kesUcet()) { dnu(); return; }
-    var s = await klient.auth.getSession();
-    var sess = s.data ? s.data.session : null;
-    if (!sess) { ukaz("login", ""); return; }
-    await overNaServeri(sess);
-  }
-  window.pgLogin = function () {
-    if (!klient) return;
-    try { sessionStorage.removeItem("pg_auth_ok"); } catch (e) {}
-    klient.auth.signInWithOAuth({ provider: "discord", options: { scopes: "identify", redirectTo: location.origin + location.pathname, queryParams: { scope: "identify" } } });
-  };
-  window.pgLogout = async function () {
-    try { if (klient) await klient.auth.signOut(); } catch (e) {}
-    try { localStorage.removeItem("pg_ucet"); localStorage.removeItem("pg_rola"); sessionStorage.removeItem("pg_auth_ok"); } catch (e) {}
-    location.href = "index.html";
-  };
-  // samostatný spúšťač napĺňania sekcií (nezávisle od gate) — dc môže kontajnery vložiť neskôr
-  function spustSekcie() {
-    if (!kesUcet()) return;
-    if (typeof naplnKalendar === "function") naplnKalendar();
-    if (typeof naplnArchiv === "function") naplnArchiv();
-    if (typeof naplnProfil === "function") naplnProfil();
-    if (typeof naplnRoster === "function") naplnRoster();
-    if (typeof naplnPrehlad === "function") naplnPrehlad();
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(spustSekcie, 400); });
-  else setTimeout(spustSekcie, 400);
-  start();
-})();
-</script>
-
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <img src="assets/img/phoenix58.png" alt="" width="44" height="44">
+        <div class="foot__motto">Rise up to fire</div>
+      </div>
+      <div>
+        <h4>Web</h4>
+        <ul>
+          <li><a href="index.html">Domov</a></li>
+          <li><a href="kronika.html">Kampaň</a></li>
+          <li><a href="podpora.html">Podpora</a></li>
+          <li><a href="clenska-zona.html">Členská zóna</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Nájdeš nás</h4>
+        <ul>
+          <li><a href="https://discord.gg/2sQKH3RkG9" data-discord rel="noopener">Discord</a></li>
+          <li><a href="https://www.instagram.com/58_phoenix_group/" rel="noopener">Instagram</a></li>
+          <li><a href="https://units.arma3.com/unit/58pg" rel="noopener">Arma 3 Units</a></li>
+          <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2014515158" rel="noopener">Naše módy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__legal">
+      <p>© 2020–<span data-rok>2026</span> · 58. Phoenix Group · Česko-slovenská Arma 3 MILSIM komunita · <span data-ver></span></p>
+      <p>58. Phoenix Group je fanúšikovská herná komunita (MILSIM) pre hru Arma 3. Všetok obsah webu — jednotky, hodnosti, výcviky aj operácie — je čisto herný a fiktívny. Nie sme skutočná vojenská ani polovojenská organizácia a nemáme žiadne prepojenie s ozbrojenými silami, štátnymi inštitúciami ani reálnymi konfliktami. Arma 3 je produkt spoločnosti Bohemia Interactive a.s.; tento web s ňou nie je oficiálne spojený.</p>
+      <p>Web nepoužíva sledovacie cookies ani analytiku a nenačítava nič od tretích strán. <a href="sukromie.html">Ochrana osobných údajov</a></p>
+    </div>
+  </div>
+</footer>
+<script src="assets/vendor/supabase.js?v=1.0"></script>
+<script src="assets/js/pg-api.js?v=1.0"></script>
+<script src="assets/js/clenska.js?v=1.0"></script>
 </body>
 </html>

@@ -1,567 +1,376 @@
 <!DOCTYPE html>
 <html lang="sk">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://cdn.discordapp.com https://media.discordapp.net; media-src 'self'; connect-src 'self' https://hrfvenycjsenjlbpztsd.supabase.co wss://hrfvenycjsenjlbpztsd.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<script>
-(function(){
-  function maCache(){ try { return !!JSON.parse(localStorage.getItem("pg_ucet")||"null"); } catch(e){ return false; } }
-  function nastav(){ if(maCache()){ if(document.documentElement.className.indexOf("pg-auth")<0) document.documentElement.className+=" pg-auth"; } else { document.documentElement.classList.remove("pg-auth"); } }
-  nastav();
-  // vytvor banner hneď ako sa dá, nečakaj na skript na konci stránky
-  function skusChip(){
-    if (!maCache()) return;
-    if (typeof window.pgNavChip === "function" && document.querySelector("nav") && !document.getElementById("pg-nav-wrap")) {
-      try { window.pgNavChip(); } catch(e){}
-    }
-  }
-  var raf = 0, pokusy = 0;
-  function slucka(){
-    skusChip();
-    if (document.getElementById("pg-nav-wrap") || pokusy++ > 120) { cancelAnimationFrame(raf); return; }
-    raf = requestAnimationFrame(slucka);
-  }
-  function start(){ nastav(); slucka(); }
-  if (window.addEventListener) window.addEventListener("pagereveal", start);
-  window.addEventListener("pageshow", start);
-  // spusti aj hneď (pre prípad že nav už je)
-  slucka();
-})();
-</script>
-<style>html.pg-auth nav a[href="clenska-zona.html"]:not(#pg-nav-chip){display:none !important;}html.pg-auth #pg-nav-wrap{display:inline-block !important;}#pg-nav-chip{visibility:visible !important;}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=0.78"></script>
-<script src="./config.js?v=0.78"></script>
-<script src="./pg-core.js?v=0.78"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://cdn.discordapp.com https://media.discordapp.net; font-src 'self'; media-src 'self'; connect-src 'self' https://hrfvenycjsenjlbpztsd.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index,follow">
+<title>58. Phoenix Group — Arma 3 MILSIM komunita</title>
+<meta name="description" content="Česko-slovenská Arma 3 MILSIM jednotka, ktorá replikuje slovenskú armádu. Každú sobotu ďalšia kapitola súvislej príbehovej kampane. Pridaj sa na Discord.">
+<meta name="theme-color" content="#0a0b0d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="58. Phoenix Group">
+<meta property="og:title" content="58. Phoenix Group — Arma 3 MILSIM komunita">
+<meta property="og:description" content="Česko-slovenská Arma 3 MILSIM jednotka, ktorá replikuje slovenskú armádu. Každú sobotu ďalšia kapitola súvislej príbehovej kampane. Pridaj sa na Discord.">
+<meta property="og:image" content="https://lordtok.github.io/58PhoenixGroup/assets/img/og-nahlad.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preload" href="assets/fonts/Oswald-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/css/pg.css?v=1.0">
+<script src="assets/js/config.js?v=1.0"></script>
+<script src="assets/js/pg-core.js?v=1.0"></script>
 </head>
 <body>
-<x-dc>
-<helmet>
-<style>@view-transition { navigation: none; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }</style>
-<link rel="prefetch" href="clenska-zona.html">
-<link rel="prefetch" href="kronika.html">
-<link rel="prefetch" href="podpora.html">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<meta name="description" content="58. Phoenix Group — česko-slovenská Arma 3 MILSIM komunita od roku 2020. Replikujeme slovenskú armádu, príbehové misie každú sobotu, Joint Ops s ďalšími klanmi.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="58. Phoenix Group — Arma 3 MILSIM komunita">
-<meta property="og:description" content="Česko-slovenská MILSIM komunita od roku 2020. Replikujeme slovenskú armádu — pridaj sa k nám.">
-<meta property="og:image" content="https://lordtok.github.io/58PhoenixGroup/assets/og-nahlad.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<style>
-body { margin: 0; background: #242B1C; color: #D8D8C0; font-family: 'Barlow', sans-serif; line-height: 1.6; text-wrap: pretty; }
-a { color: #C2C29E; }
-a:hover { color: #E8E8CC; }
-html { scroll-behavior: smooth; }
-img { max-width: 100%; }
-</style>
-</helmet>
-
-<nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(36,43,28,.94); backdrop-filter: blur(6px); border-bottom: 1px solid #35402A;">
-  <div style="box-sizing: content-box; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 24px; max-width: 1120px; margin: 0 auto;">
-    <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
-      <img src="assets/phoenix58.png" alt="" style="width: 38px; height: 38px; display: block;">
-      <span style="font-family: 'Staatliches', sans-serif; font-size: 20px; letter-spacing: 2px; color: #C2C29E;">58. Phoenix Group</span>
-    </a>
-    <div style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap;">
-      <a href="index.html" style="font-family: 'Staatliches', sans-serif; font-size: 16px; letter-spacing: 2px; text-decoration: none; color: #C2C29E;" style-hover="color: #C2C29E;">Domov</a>
-      <a href="kronika.html" style="font-family: 'Staatliches', sans-serif; font-size: 16px; letter-spacing: 2px; text-decoration: none; color: #9C9C74;" style-hover="color: #C2C29E;">Kampaň</a>
-      <a href="podpora.html" style="font-family: 'Staatliches', sans-serif; font-size: 16px; letter-spacing: 2px; text-decoration: none; color: #9C9C74;" style-hover="color: #C2C29E;">Podpora</a>
-      <a href="clenska-zona.html" style="font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: 2px; text-decoration: none; color: #C2C29E; border: 1px solid #9C9C74; padding: 7px 14px; border-radius: 4px;" style-hover="background: #35402A; border-color: #C2C29E;">Prihlásiť</a>
-      <a href="admin.html" style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 2px; text-decoration: none; color: #C2A57B; border: 1px solid #6E4C36; padding: 6px 12px; border-radius: 4px;" title="Veliteľské rozhranie">⚙ Admin</a>
-    </div>
-  </div>
-</nav>
-<div style="height: 59px;"></div>
-<div style="border-bottom: 1px solid #35402A; background: #1C2216; position: fixed; top: 59px; left: 0; right: 0; z-index: 40;">
-  <div style="box-sizing: content-box; display: flex; gap: 4px; max-width: 1120px; margin: 0 auto; padding: 0 24px; overflow-x: auto;">
-    <a href="#onas" style="border-bottom: 3px solid {{ ulOnas }}; color: {{ navOnas }}; font-family: 'Staatliches', sans-serif; font-size: 17px; letter-spacing: 2px; padding: 14px 18px 11px; text-decoration: none; white-space: nowrap; transition: color .2s, border-color .2s;" style-hover="color: #C2C29E;">O nás</a>
-    <a href="#timy" style="border-bottom: 3px solid {{ ulTimy }}; color: {{ navTimy }}; font-family: 'Staatliches', sans-serif; font-size: 17px; letter-spacing: 2px; padding: 14px 18px 11px; text-decoration: none; white-space: nowrap; transition: color .2s, border-color .2s;" style-hover="color: #C2C29E;">Tímy</a>
-    <a href="#zamerania" style="border-bottom: 3px solid {{ ulZamerania }}; color: {{ navZamerania }}; font-family: 'Staatliches', sans-serif; font-size: 17px; letter-spacing: 2px; padding: 14px 18px 11px; text-decoration: none; white-space: nowrap; transition: color .2s, border-color .2s;" style-hover="color: #C2C29E;">Zamerania</a>
-    <a href="#galeria" style="border-bottom: 3px solid {{ ulGaleria }}; color: {{ navGaleria }}; font-family: 'Staatliches', sans-serif; font-size: 17px; letter-spacing: 2px; padding: 14px 18px 11px; text-decoration: none; white-space: nowrap; transition: color .2s, border-color .2s;" style-hover="color: #C2C29E;">Galéria</a>
-    <a href="#nabor" style="border-bottom: 3px solid {{ ulNabor }}; color: {{ navNabor }}; font-family: 'Staatliches', sans-serif; font-size: 17px; letter-spacing: 2px; padding: 14px 18px 11px; text-decoration: none; white-space: nowrap; transition: color .2s, border-color .2s;" style-hover="color: #C2C29E;">Nábor</a>
-  </div>
-</div>
-<div style="height: 49px;"></div>
-
-<main>
-<header style="background: linear-gradient(rgba(36,43,28,.72), rgba(36,43,28,.95)), url('assets/gal-prieskum.webp') center 35% / cover no-repeat; border-bottom: 1px solid #35402A;">
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: center; max-width: 1120px; margin: 0 auto; padding: 80px 24px 88px;">
-    <div>
-      <h1 style="font-family: 'Staatliches', sans-serif; font-weight: 400; letter-spacing: 3px; color: #C2C29E; font-size: clamp(44px, 7vw, 72px); line-height: 1.02; margin: 0;">58. Phoenix Group</h1>
-      <p style="font-family: 'Staatliches', sans-serif; font-size: clamp(18px, 3vw, 24px); letter-spacing: 7px; color: #C2A57B; margin: 6px 0 0;">Rise up to fire</p>
-      <p style="max-width: 520px; margin: 22px 0 0; font-size: 18px;">Česko-slovenská <strong style="color: #C2C29E; font-weight: 600;">Arma 3 MILSIM</strong> komunita. Replikujeme slovenskú armádu — od pechoty cez špeciálne tímy až po vrtuľníky.</p>
-      <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px;">
-        <a href="https://discord.gg/2sQKH3RkG9" style="display: inline-block; padding: 13px 30px; font-family: 'Staatliches', sans-serif; font-size: 19px; letter-spacing: 3px; text-decoration: none; border-radius: 4px; color: #242B1C; background: #9C9C74; border: 2px solid #C2C29E; transition: transform .2s, background .2s;" style-hover="background: #C2C29E; transform: translateY(-2px);">Pridaj sa na Discord</a>
-        <a href="kronika.html" style="display: inline-block; padding: 13px 30px; font-family: 'Staatliches', sans-serif; font-size: 19px; letter-spacing: 3px; text-decoration: none; border-radius: 4px; color: #C2C29E; background: transparent; border: 2px solid #9C9C74; transition: transform .2s, background .2s;" style-hover="background: #35402A; transform: translateY(-2px);">Kronika kampane</a>
-      </div>
-    </div>
-    <div style="justify-self: center; position: relative; width: min(280px, 60vw); aspect-ratio: 1;">
-      <div style="position: absolute; inset: 0; border-radius: 50%; border: 3px solid #9C9C74; background: #35402A; box-shadow: inset 0 0 0 10px #35402A, inset 0 0 0 12px #9C9C74;"></div>
-      <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;">
-        <img src="assets/phoenix58.png" alt="Znak 58. Phoenix Group" style="width: 58%; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4));">
-      </div>
-    </div>
+<a class="skip" href="#obsah">Preskočiť na obsah</a>
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="index.html"><img src="assets/img/phoenix58.png" alt="" width="32" height="32"><span>58. Phoenix Group</span></a>
+    <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="nav__links" aria-label="Hlavná navigácia">
+      <a class="nav__link" href="index.html" aria-current="page">Domov</a>
+      <a class="nav__link" href="kronika.html">Kampaň</a>
+      <a class="nav__link" href="podpora.html">Podpora</a>
+      <a class="nav__login" href="clenska-zona.html" data-acc>Prihlásiť sa</a>
+    </nav>
   </div>
 </header>
-
-<div id="pg-domov2-lista" style="background: #1C2216; border-bottom: 1px solid #35402A;">
-  <div style="display: flex; align-items: center; gap: 20px 32px; flex-wrap: wrap; max-width: 1120px; margin: 0 auto; padding: 16px 24px;">
-    <span style="font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: 3px; color: #C2A57B;">Najbližšia misia</span>
-    <span id="pg-domov2-datum" style="font-family: 'Staatliches', sans-serif; font-size: 18px; letter-spacing: 2px; color: #C2C29E;">—</span>
-    <span id="pg-domov2-nazov" style="font-size: 15px; color: #D8D8C0;">—</span>
-    <span id="pg-domov2-odpocet" style="font-family: 'Staatliches', sans-serif; font-size: 18px; letter-spacing: 2px; color: #E8E8CC; background: #35402A; border: 1px solid #9C9C74; border-radius: 4px; padding: 3px 14px; font-feature-settings: 'tnum' 1;">—</span>
-    
+<main id="obsah">
+<section class="hero" aria-label="Úvod">
+  <img class="hero__media" src="assets/media/promo-poster.webp" alt="" fetchpriority="high">
+  <video class="hero__media" data-promo muted loop playsinline preload="none" poster="assets/media/promo-poster.webp" aria-hidden="true" hidden>
+    <source src="assets/media/promo.mp4" type="video/mp4">
+  </video>
+  <span class="hero__shade"></span>
+  <div class="hero__in">
+    <div class="eyebrow eyebrow--light">Rise up to fire</div>
+    <h1 class="h-display">Šesť rokov,<br>jedna vojna</h1>
+    <p class="lead">Česko-slovenská <strong>Arma 3 MILSIM</strong> jednotka, ktorá replikuje slovenskú armádu. Každú sobotu píšeme ďalšiu kapitolu súvislej príbehovej kampane.</p>
+    <div class="hero__cta">
+      <a class="btn" href="https://discord.gg/2sQKH3RkG9" data-discord rel="noopener">Pridaj sa na Discord</a>
+      <a class="btn btn--ghost" href="kronika.html">Kronika kampane</a>
+    </div>
   </div>
+</section>
+
+<div class="mbar" aria-live="polite">
+  <span class="mbar__label">Najbližšia misia</span>
+  <span class="mbar__date" data-misia-datum>Sobota · 15:30</span>
+  <span class="mbar__name" data-misia-nazov>Pravidelná príbehová misia</span>
+  <span class="mbar__count num" data-misia-odpocet></span>
 </div>
 
-<section id="onas" data-reveal="" style="padding: 72px 0; scroll-margin-top: 118px;">
-  <div style="max-width: 1120px; margin: 0 auto; padding: 0 24px;">
-    <div style="margin-bottom: 40px;">
-      <div style="font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: 5px; color: #C2A57B;">Kto sme</div>
-      <h2 style="font-family: 'Staatliches', sans-serif; font-weight: 400; letter-spacing: 3px; color: #C2C29E; font-size: clamp(30px, 5vw, 42px); margin: 4px 0 0;">Vojenská simulácia, priatelia navyše</h2>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px;">
-      <div>
-        <p style="margin: 0;">58. Phoenix Group je komunita českých a slovenských hráčov, ktorá funguje <strong style="color: #C2C29E; font-weight: 600;">od roku 2020</strong>. Hráme misie a scenáre na MILSIM úrovni, no nájdeš u nás aj akcie na odľahčené hranie — vážne to berieme s taktikou, nie so sebou.</p>
-        <p style="margin: 16px 0 0;">Zameriavame sa na <strong style="color: #C2C29E; font-weight: 600;">replikáciu slovenskej armády</strong> — pechota, špeciálne tímy, guľomety, kokpit vrtuľníka aj ovládač dronu. U nás si svoje miesto nájdeš.</p>
-        <p style="margin: 16px 0 0;">Pravidelne sa zúčastňujeme <strong style="color: #C2C29E; font-weight: 600;">Joint Ops misií</strong> s ďalšími česko-slovenskými aj zahraničnými skupinami — spoločné akcie pre desiatky hráčov.</p>
-      </div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-content: start;">
-        <div style="background: #35402A; border: 1px solid #9C9C74; border-radius: 6px; padding: 20px 22px;">
-          <div style="font-family: 'Staatliches', sans-serif; font-size: 34px; color: #C2C29E; line-height: 1;">6+</div>
-          <div style="font-size: 14px; color: #A8A890; margin-top: 6px;">rokov fungovania</div>
-        </div>
-        <div style="background: #35402A; border: 1px solid #9C9C74; border-radius: 6px; padding: 20px 22px;">
-          <div style="font-family: 'Staatliches', sans-serif; font-size: 34px; color: #C2C29E; line-height: 1;">So 15:30</div>
-          <div style="font-size: 14px; color: #A8A890; margin-top: 6px;">pravidelné príbehové misie</div>
-        </div>
-        <div style="background: #35402A; border: 1px solid #9C9C74; border-radius: 6px; padding: 20px 22px;">
-          <div style="font-family: 'Staatliches', sans-serif; font-size: 34px; color: #C2C29E; line-height: 1;">18</div>
-          <div style="font-size: 14px; color: #A8A890; margin-top: 6px;">zameraní ako v skutočnej armáde</div>
-        </div>
-        <div style="background: #35402A; border: 1px solid #9C9C74; border-radius: 6px; padding: 20px 22px;">
-          <div style="font-family: 'Staatliches', sans-serif; font-size: 34px; color: #C2C29E; line-height: 1;">CZ/SK</div>
-          <div style="font-size: 14px; color: #A8A890; margin-top: 6px;">komunita + zahraničné Joint Ops</div>
-        </div>
-      </div>
+<nav class="subnav" aria-label="Sekcie stránky"><div class="subnav__in">
+    <a class="subnav__a" href="#onas">Kto sme</a>
+    <a class="subnav__a" href="#timy">Tímy</a>
+    <a class="subnav__a" href="#zamerania">Zamerania</a>
+    <a class="subnav__a" href="#galeria">Galéria</a>
+    <a class="subnav__a" href="#modpacky">Modpacky</a>
+    <a class="subnav__a" href="#nabor">Nábor</a>
+</div></nav>
+
+<section id="onas" class="section reveal">
+  <div class="wrap-n center">
+    <div class="eyebrow">Kto sme</div>
+    <p class="lead lead--big" data-mt>Komunita českých a slovenských hráčov Arma 3 od roku 2020. Hráme misie na MILSIM úrovni, no vážne berieme taktiku — nie seba. Replikujeme slovenskú armádu od pechoty cez špeciálne tímy až po vrtuľníky a pravidelne robíme Joint Ops s ďalšími skupinami.</p>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div><b>6+</b><span>rokov fungovania</span></div>
+      <div><b>So 15:30</b><span>príbehové misie</span></div>
+      <div><b>18</b><span>zameraní</span></div>
+      <div><b>CZ/SK</b><span>+ zahraničné Joint Ops</span></div>
     </div>
   </div>
 </section>
 
-<section id="timy" data-reveal="" style="padding: 72px 0; background: #2C3522; scroll-margin-top: 118px;">
-  <div style="max-width: 1120px; margin: 0 auto; padding: 0 24px;">
-    <div style="margin-bottom: 36px;">
-      <div style="font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: 5px; color: #C2A57B;">Štruktúra</div>
-      <h2 style="font-family: 'Staatliches', sans-serif; font-weight: 400; letter-spacing: 3px; color: #C2C29E; font-size: clamp(30px, 5vw, 42px); margin: 4px 0 0;">Naše tímy</h2>
-      <p style="max-width: 560px; margin: 12px 0 0; font-size: 15px; color: #A8A890;">Klikni na tím a zisti, čo robí, aké roly v ňom nájdeš a na akých frekvenciách ho počuješ.</p>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start;">
-      <sc-for list="{{ teams }}" as="tm" hint-placeholder-count="0">
-        <div style="background: #35402A; border: 1px solid {{ tm.border }}; border-radius: 6px; overflow: hidden; transition: border-color .25s, transform .25s;" style-hover="transform: translateY(-3px);">
-          <button onClick="{{ tm.toggle }}" style="display: flex; gap: 18px; align-items: flex-start; width: 100%; min-height: 148px; box-sizing: border-box; text-align: left; background: none; border: none; cursor: pointer; padding: 20px; color: inherit; font-family: inherit;">
-            <img src="{{ tm.patch }}" alt="" loading="lazy" style="width: 84px; flex-shrink: 0;">
-            <div style="min-width: 0; flex: 1;">
-              <h3 style="font-family: 'Staatliches', sans-serif; font-weight: 400; letter-spacing: 2px; color: #C2C29E; font-size: 22px; margin: 0;">{{ tm.name }}</h3>
-              <div style="font-size: 13px; letter-spacing: 1px; color: #C2A57B; font-family: 'Staatliches', sans-serif;">{{ tm.role }}</div>
-              <p style="font-size: 14px; color: #A8A890; margin: 8px 0 0; line-height: 1.5;">{{ tm.short }}</p>
-            </div>
-            <span style="color: #9C9C74; font-size: 15px; transition: transform .3s; transform: {{ tm.chevRot }};">▾</span>
-          </button>
-          <div style="display: grid; grid-template-rows: {{ tm.rows }}; transition: grid-template-rows .45s ease;">
-            <div style="overflow: hidden; min-height: 0;">
-              <div style="padding: 0 20px 20px; border-top: 1px solid #4A5A38;">
-                <p style="font-size: 14.5px; margin: 14px 0 0; line-height: 1.6;">{{ tm.desc }}</p>
-                <div style="font-family: 'Staatliches', sans-serif; font-size: 12px; letter-spacing: 3px; color: #C2A57B; margin: 14px 0 8px;">Roly v tíme</div>
-                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                  <sc-for list="{{ tm.roles }}" as="r" hint-placeholder-count="3">
-                    <span style="font-size: 12.5px; letter-spacing: 1px; padding: 3px 10px; border: 1px solid #9C9C74; border-radius: 3px; color: #C2C29E;">{{ r }}</span>
-                  </sc-for>
-                </div>
-                <div style="display: flex; gap: 18px; flex-wrap: wrap; margin-top: 14px; border-top: 1px solid #4A5A38; padding-top: 12px;">
-                  <span style="font-size: 13.5px; color: #A8A890;">LR <strong style="color: #C2C29E; font-weight: 600; font-feature-settings: 'tnum' 1;">{{ tm.lr }} MHz</strong></span>
-                  <span style="font-size: 13.5px; color: #A8A890;">SR <strong style="color: #C2C29E; font-weight: 600; font-feature-settings: 'tnum' 1;">{{ tm.sr }} MHz</strong></span>
-                  <span style="font-size: 13.5px; color: #A8A890;">Volací znak <strong style="color: #C2C29E; font-weight: 600;">{{ tm.callsign }}</strong></span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </sc-for>
-    </div>
+<section id="timy" class="section">
+  <div class="wrap sec-head reveal">
+    <div class="eyebrow">Štruktúra</div>
+    <h2 class="h-2">Naše tímy</h2>
+    <p class="lead">Klikni na tím a zisti, čo robí, aké roly v ňom nájdeš a na akých frekvenciách ho počuješ.</p>
+  </div>
+  <div class="teams">
+  <details class="team">
+    <summary>
+      <img class="team__bg" src="assets/img/gal-noc.webp" alt="" loading="lazy" decoding="async">
+      <span class="team__shade"></span>
+      <span class="team__head">
+        <img class="team__patch" src="assets/img/patch-alzbeta.png" alt="" loading="lazy" width="70" height="70">
+        <span class="team__txt">
+          <span class="team__role">Operačné veliteľstvo · ALŽBETA</span>
+          <span class="team__name">Alžbeta</span>
+          <span class="team__short">C2 a koordinácia síl — mozog každej operácie.</span>
+        </span>
+        <span class="team__plus" aria-hidden="true">+</span>
+      </span>
+    </summary>
+    <div class="team__body"><div>
+      <p>Alžbeta drží spravodajský obraz a velí operácii: koordinácia pozemných a vzdušných síl, prideľovanie podpory, spojenie s Joint Ops partnermi. Každý rozkaz má dôvod.</p>
+      <div class="mini-label">Roly v tíme</div>
+      <div class="tags"><span class="tag">Platoon Leader</span><span class="tag">RTO</span><span class="tag">JTAC</span><span class="tag">Spravodajský dôstojník</span></div>
+      <div class="freq"><span>LR <strong>30.0 MHz</strong></span><span>SR <strong>151.0 MHz</strong></span><span>Volací znak <strong>ALŽBETA</strong></span></div>
+    </div></div>
+  </details>
+  <details class="team">
+    <summary>
+      <img class="team__bg" src="assets/img/gal-prieskum.webp" alt="" loading="lazy" decoding="async">
+      <span class="team__shade"></span>
+      <span class="team__head">
+        <img class="team__patch" src="assets/img/team-fox.png" alt="" loading="lazy" width="70" height="70">
+        <span class="team__txt">
+          <span class="team__role">Prieskumný tím · FOX</span>
+          <span class="team__name">Líška</span>
+          <span class="team__short">Prieskum trás a predsunuté pozorovanie — vždy o krok vpred.</span>
+        </span>
+        <span class="team__plus" aria-hidden="true">+</span>
+      </span>
+    </summary>
+    <div class="team__body"><div>
+      <p>Líška operuje pred vlastnými silami: prieskum trás, predsunuté pozorovateľne, včasné varovanie a navádzanie. Malý tím, ľahká výbava, maximálna disciplína v éteri.</p>
+      <div class="mini-label">Roly v tíme</div>
+      <div class="tags"><span class="tag">Team Leader</span><span class="tag">Prieskumník</span><span class="tag">RTO</span><span class="tag">Pozorovateľ</span><span class="tag">Sharpshooter</span></div>
+      <div class="freq"><span>LR <strong>31.0 MHz</strong></span><span>SR <strong>152.0 MHz</strong></span><span>Volací znak <strong>FOX</strong></span></div>
+    </div></div>
+  </details>
+  <details class="team">
+    <summary>
+      <img class="team__bg" src="assets/img/gal-tim-vlk.webp" alt="" loading="lazy" decoding="async">
+      <span class="team__shade"></span>
+      <span class="team__head">
+        <img class="team__patch" src="assets/img/team-wolf.png" alt="" loading="lazy" width="70" height="70">
+        <span class="team__txt">
+          <span class="team__role">Podpora — ťažké zbrane · WOLF</span>
+          <span class="team__name">Vlk</span>
+          <span class="team__short">Mínomety, Spike a Javelin — palebná sila, keď nestačia pušky.</span>
+        </span>
+        <span class="team__plus" aria-hidden="true">+</span>
+      </span>
+    </summary>
+    <div class="team__body"><div>
+      <p>Vlk nesie ťažké zbrane jednotky: mínomety, ATGM systémy Spike a Javelin, ťažké guľomety. Pracuje na žiadosti o podporu z veliteľstva alebo priamo od tímov v kontakte.</p>
+      <div class="mini-label">Roly v tíme</div>
+      <div class="tags"><span class="tag">Team Leader</span><span class="tag">Heavy Weapon</span><span class="tag">Machinegunner</span><span class="tag">Ammo Bearer</span><span class="tag">RTO</span></div>
+      <div class="freq"><span>LR <strong>32.0 MHz</strong></span><span>SR <strong>153.0 MHz</strong></span><span>Volací znak <strong>WOLF</strong></span></div>
+    </div></div>
+  </details>
+  <details class="team">
+    <summary>
+      <img class="team__bg" src="assets/img/gal-pandur.webp" alt="" loading="lazy" decoding="async">
+      <span class="team__shade"></span>
+      <span class="team__head">
+        <img class="team__patch" src="assets/img/team-grizzly.png" alt="" loading="lazy" width="70" height="70">
+        <span class="team__txt">
+          <span class="team__role">Mechanizovaný tím · GRIZZLY</span>
+          <span class="team__name">Grizzly</span>
+          <span class="team__short">IFV a pechota v jednom celku — päsť, ktorá prerazí obranu.</span>
+        </span>
+        <span class="team__plus" aria-hidden="true">+</span>
+      </span>
+    </summary>
+    <div class="team__body"><div>
+      <p>Grizzly kombinuje bojové vozidlá pechoty s vlastným výsadkom. Prielom obrany, držanie pozícií, taktický transport a krytie presunov ostatných tímov.</p>
+      <div class="mini-label">Roly v tíme</div>
+      <div class="tags"><span class="tag">Section Leader</span><span class="tag">IFV Operátor</span><span class="tag">Rifleman</span><span class="tag">Grenade Launcher</span><span class="tag">Breacher</span><span class="tag">CLS</span></div>
+      <div class="freq"><span>LR <strong>33.0 MHz</strong></span><span>SR <strong>154.0 MHz</strong></span><span>Volací znak <strong>GRIZZLY</strong></span></div>
+    </div></div>
+  </details>
+  <details class="team">
+    <summary>
+      <img class="team__bg" src="assets/img/gal-tim-duch.webp" alt="" loading="lazy" decoding="async">
+      <span class="team__shade"></span>
+      <span class="team__head">
+        <img class="team__patch" src="assets/img/team-duch.png" alt="" loading="lazy" width="70" height="70">
+        <span class="team__txt">
+          <span class="team__role">Hĺbkový prieskum · GHOST</span>
+          <span class="team__name">Duch</span>
+          <span class="team__short">Deep recon, UAV a sniper dvojice za nepriateľskou líniou.</span>
+        </span>
+        <span class="team__plus" aria-hidden="true">+</span>
+      </span>
+    </summary>
+    <div class="team__body"><div>
+      <p>Duch pôsobí hlboko za líniou — ISR, operácie dronov, sniper/spotter dvojice a označovanie cieľov pre letectvo. Dni v teréne bez podpory, komunikácia len v oknách.</p>
+      <div class="mini-label">Roly v tíme</div>
+      <div class="tags"><span class="tag">Team Leader</span><span class="tag">Sniper</span><span class="tag">Spotter</span><span class="tag">Operátor dronov</span><span class="tag">RTO</span></div>
+      <div class="freq"><span>LR <strong>34.0 MHz</strong></span><span>SR <strong>155.0 MHz</strong></span><span>Volací znak <strong>GHOST</strong></span></div>
+    </div></div>
+  </details>
+  <details class="team">
+    <summary>
+      <img class="team__bg" src="assets/img/gal-tim-hotel.webp" alt="" loading="lazy" decoding="async">
+      <span class="team__shade"></span>
+      <span class="team__head">
+        <img class="team__patch" src="assets/img/team-hotel.png" alt="" loading="lazy" width="70" height="70">
+        <span class="team__txt">
+          <span class="team__role">Vrtuľníkové krídlo · HOTEL</span>
+          <span class="team__name">Hotel</span>
+          <span class="team__short">Air assault a MEDEVAC na UH-60 — cesta tam aj späť.</span>
+        </span>
+        <span class="team__plus" aria-hidden="true">+</span>
+      </span>
+    </summary>
+    <div class="team__body"><div>
+      <p>Hotel lieta UH-60 Black Hawk: vrtuľníkové výsadky, MEDEVAC pod paľbou, zásobovanie zo vzduchu a podpora door gunnerov. Bez Hotelu sa nikto nedostane ďaleko.</p>
+      <div class="mini-label">Roly v tíme</div>
+      <div class="tags"><span class="tag">Pilot</span><span class="tag">Kopilot</span><span class="tag">Palubný technik</span><span class="tag">Door Gunner</span><span class="tag">Medic</span></div>
+      <div class="freq"><span>LR <strong>35.0 MHz</strong></span><span>SR <strong>156.0 MHz</strong></span><span>Volací znak <strong>HOTEL</strong></span></div>
+    </div></div>
+  </details>
   </div>
 </section>
 
-<section id="zamerania" data-reveal="" style="padding: 72px 0; scroll-margin-top: 118px;">
-  <div style="max-width: 1120px; margin: 0 auto; padding: 0 24px;">
-    <div style="margin-bottom: 32px;">
-      <div style="font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: 5px; color: #C2A57B;">Špecializácie</div>
-      <h2 style="font-family: 'Staatliches', sans-serif; font-weight: 400; letter-spacing: 3px; color: #C2C29E; font-size: clamp(30px, 5vw, 42px); margin: 4px 0 0;">Nájdi si svoje zameranie</h2>
-      <p style="max-width: 620px; margin: 12px 0 0; font-size: 15.5px;">Po absolvovaní základného výcviku si vyberieš kurz špecializácie. Každé zameranie má vlastný výcvik s inštruktorom — presne ako v skutočnej armáde. Klikni na zameranie a zisti, čo ťa v ňom čaká.</p>
+<section id="zamerania" class="section section--alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Špecializácie</div>
+      <h2 class="h-2">Nájdi si zameranie</h2>
+      <p class="lead">Po základnom výcviku si vyberieš kurz špecializácie — vlastný výcvik s inštruktorom, presne ako v skutočnej armáde. Klikni na zameranie a zisti viac.</p>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px;">
-      <sc-for list="{{ specs }}" as="sp" hint-placeholder-count="18">
-        <button onClick="{{ sp.pick }}" style="text-align: left; cursor: pointer; background: {{ sp.bg }}; border: 1px solid {{ sp.border }}; border-radius: 4px; padding: 10px 12px; transition: background .2s, border-color .2s, transform .2s; font-family: inherit;" style-hover="transform: translateY(-2px); border-color: #C2C29E;">
-          <div style="font-family: 'Staatliches', sans-serif; font-size: 17px; letter-spacing: 2px; color: {{ sp.codeColor }};">{{ sp.code }}</div>
-          <div style="font-size: 12.5px; color: {{ sp.nameColor }}; line-height: 1.3; margin-top: 2px;">{{ sp.name }}</div>
-        </button>
-      </sc-for>
+    <div class="specs" role="group" aria-label="Zamerania">
+      <button class="spec" type="button" aria-pressed="false" aria-controls="spec-detail" data-kod="MED" data-nazov="Medic" data-popis="Jednotkový zdravotník — pokročilá ACE medicína, triáž, stabilizácia a riadenie evakuácie ranených. Najžiadanejšia rola v jednotke."><b>MED</b><span>Medic</span></button>
+      <button class="spec" type="button" aria-pressed="false" aria-controls="spec-detail" data-kod="CLS" data-nazov="Combat Life Saver" data-popis="Prvá pomoc pod paľbou — zastavenie krvácania a stabilizácia raneného do príchodu medika. Základ pre každý tím."><b>CLS</b><span>Combat Life Saver</span></button>
+      <button class="spec" type="button" aria-pressed="false" aria-controls="spec-detail" data-kod="RTO" data-nazov="Radio Operator" data-popis="Spojenie tímu s velením — ACRE siete, hlásenia, MEDEVAC 9-liner a žiadosti o palebnú podporu."><b>RTO</b><span>Radio Operator</span></button>
+      <button class="spec" type="button" aria-pressed="false" aria-controls="spec-detail" data-kod="MG" data-nazov="Machinegunner" data-popis="Univerzálny guľomet — palebná prevaha, krytie presunov a umlčanie nepriateľských pozícií."><b>MG</b><span>Machinegunner</span></button>
+      <button class="spec" type="button" aria-pressed="false" aria-controls="spec-detail" data-kod="AR" data-nazov="Automatic Rifleman" data-popis="Ľahký guľomet družstva — okamžitá palebná podpora na úrovni tímu."><b>AR</b><span>Automatic Rifleman</span></button>
+      <button class="spec" type="button" aria-pressed="false" aria-controls="spec-detail" data-kod="GL" data-nazov="Grenade Launcher" data-popis="Podvesný granátomet — ničenie krytov, dymové clony a označovanie cieľov."><b>GL</b><span>Grenade Launcher</span></button>
+      <button class="spec" type="button" aria-pressed="false" aria-controls="spec-detail" data-kod="R" data-nazov="Rifleman" data-popis="Základ družstva — puška, disciplína a univerzálnosť. Prvý krok každého nováčika."><b>R</b><span>Rifleman</span></button>
+      <button class="spec" type="button" aria-pressed="false" aria-controls="spec-detail" data-kod="SS" data-nazov="Sharpshooter" data-popis="Presná streľba na stredné vzdialenosti v rámci družstva — DMR puška a rýchle rozhodovanie."><b>SS</b><span>Sharpshooter</span></button>
+      <button class="spec" type="button" aria-pressed="false" aria-controls="spec-detail" data-kod="SN" data-nazov="Sniper" data-popis="Diaľková presná streľba — balistika, maskovanie a práca v dvojici so spotterom."><b>SN</b><span>Sniper</span></button>
+      <button class="spec" type="button" aria-pressed="false" aria-controls="spec-detail" data-kod="IFV-O" data-nazov="IFV Operátor" data-popis="Obsluha bojového vozidla pechoty — strelec-operátor a vodič, spolupráca s výsadkom."><b>IFV-O</b><span>IFV Operátor</span></button>
+      <button class="spec" type="button" aria-pressed="false" aria-controls="spec-detail" data-kod="AB" data-nazov="Ammo Bearer" data-popis="Nosič munície — zásobovanie guľometných a protitankových tímov priamo v boji."><b>AB</b><span>Ammo Bearer</span></button>
+      <button class="spec" type="button" aria-pressed="false" aria-controls="spec-detail" data-kod="BR" data-nazov="Breacher" data-popis="Násilné vstupy — trhaviny, brokovnica, CQB a prielomy prekážok."><b>BR</b><span>Breacher</span></button>
+      <button class="spec" type="button" aria-pressed="false" aria-controls="spec-detail" data-kod="HW" data-nazov="Heavy Weapon" data-popis="Ťažké zbrane — mínomety, ATGM Spike a Javelin, statické systémy."><b>HW</b><span>Heavy Weapon</span></button>
+      <button class="spec" type="button" aria-pressed="false" aria-controls="spec-detail" data-kod="EOD" data-nazov="Pyrotechnik" data-popis="Zneškodňovanie IED a mín, demolácie a ženijná podpora postupu."><b>EOD</b><span>Pyrotechnik</span></button>
+      <button class="spec" type="button" aria-pressed="false" aria-controls="spec-detail" data-kod="UAV" data-nazov="Operátor dronov" data-popis="Prieskumné drony — ISR obraz pre veliteľstvo a navádzanie podpory."><b>UAV</b><span>Operátor dronov</span></button>
+      <button class="spec" type="button" aria-pressed="false" aria-controls="spec-detail" data-kod="TL" data-nazov="Team Leader" data-popis="Vedenie štvorčlenného tímu v boji — rozkazy, formácie, hlásenia nahor."><b>TL</b><span>Team Leader</span></button>
+      <button class="spec" type="button" aria-pressed="false" aria-controls="spec-detail" data-kod="SL" data-nazov="Section Leader" data-popis="Velenie družstvu — koordinácia tímov, podpory a plnenie zámeru veliteľa."><b>SL</b><span>Section Leader</span></button>
+      <button class="spec" type="button" aria-pressed="false" aria-controls="spec-detail" data-kod="PL" data-nazov="Platoon Leader" data-popis="Velenie čate — plánovanie operácie, C2 a spolupráca s velením kampane."><b>PL</b><span>Platoon Leader</span></button>
     </div>
-    <div style="display: grid; grid-template-rows: {{ specRows }}; transition: grid-template-rows .45s ease;">
-      <div style="overflow: hidden; min-height: 0;">
-        <div style="margin-top: 18px; background: #2C3522; border: 1px solid #9C9C74; border-radius: 6px; padding: 22px 24px; display: flex; gap: 20px; align-items: baseline; flex-wrap: wrap;">
-          <span style="font-family: 'Staatliches', sans-serif; font-size: 30px; letter-spacing: 2px; color: #C2C29E;">{{ selSpecCode }}</span>
-          <div style="flex: 1; min-width: 240px;">
-            <div style="font-family: 'Staatliches', sans-serif; font-size: 19px; letter-spacing: 2px; color: #E8E8CC;">{{ selSpecName }}</div>
-            <p style="font-size: 14.5px; color: #D8D8C0; margin: 6px 0 0;">{{ selSpecDesc }}</p>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div class="spec-detail" id="spec-detail" aria-live="polite" hidden><h3></h3><p></p></div>
   </div>
 </section>
 
-<section id="kampan" data-reveal="" style="padding: 0; background: linear-gradient(rgba(28,34,22,.88), rgba(28,34,22,.94)), url('assets/gal-noc.webp') center / cover no-repeat; border-top: 1px solid #35402A; border-bottom: 1px solid #35402A; scroll-margin-top: 118px;">
-  <div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px;">
-    <div style="font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: 5px; color: #C2A57B;">Príbehová kampaň</div>
-    <h2 style="font-family: 'Staatliches', sans-serif; font-weight: 400; letter-spacing: 3px; color: #C2C29E; font-size: clamp(30px, 5vw, 42px); margin: 4px 0 0;">Šesť rokov, jedna vojna</h2>
-    <p style="max-width: 560px; margin: 18px 0 0; font-size: 17px;">Naše sobotné misie píšu jednu súvislú príbehovú kampaň už od roku 2020. Kronika kampane prináša <strong style="color: #C2C29E; font-weight: 600;">interaktívnu mapu aliancií</strong>, <strong style="color: #C2C29E; font-weight: 600;">časovú os udalostí</strong> a celý príbeh od prvého výsadku.</p>
-    <div style="margin-top: 30px;">
-      <div id="odpocet-misie" style="margin: 26px 0 6px; font-family: 'Staatliches', sans-serif; letter-spacing: 2px;">
-  <div style="font-size: 14px; letter-spacing: 4px; color: #C2A57B;">Najbližšia kapitola</div>
-  <div id="odpocet-cas" style="font-size: clamp(30px, 5vw, 44px); color: #C2C29E; line-height: 1.2;">—</div>
-  <div id="pg-domov-misia-info" style="font-size: 14px; letter-spacing: 2px; color: #A8A890;">—</div>
-</div>
-<a href="kronika.html" style="display: inline-block; padding: 13px 30px; font-family: 'Staatliches', sans-serif; font-size: 19px; letter-spacing: 3px; text-decoration: none; border-radius: 4px; color: #242B1C; background: #9C9C74; border: 2px solid #C2C29E; transition: transform .2s, background .2s;" style-hover="background: #C2C29E; transform: translateY(-2px);">Otvoriť kroniku</a>
+<section class="band" aria-labelledby="kampan-t">
+  <img class="band__bg" src="assets/img/gal-prieskum.webp" alt="" loading="lazy">
+  <span class="band__shade"></span>
+  <div class="band__in reveal"><div>
+    <div class="eyebrow">Príbehová kampaň</div>
+    <h2 class="h-2" id="kampan-t">Kronika kampane</h2>
+    <p>Sobotné misie píšu jeden súvislý príbeh už od roku 2020. Kronika prináša mapu aliancií, fázy vojny, frakcie na Altise a celý príbeh od zrady PMC.</p>
+    <div class="row" data-mt><a class="btn btn--accent" href="kronika.html">Otvoriť kroniku</a></div>
+  </div></div>
+</section>
+
+<section id="galeria" class="section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Z našich misií</div>
+      <h2 class="h-2">Takto to u nás vyzerá</h2>
     </div>
+    <div class="gallery">
+      <button type="button" data-src="assets/img/gal-sniper.webp" data-alt="Strelec s DMR puškou na skrytej pozícii"><img src="assets/img/gal-sniper.webp" alt="Strelec s DMR puškou na skrytej pozícii" loading="lazy" decoding="async"></button>
+      <button type="button" data-src="assets/img/gal-pandur.webp" data-alt="Obrnený transportér s posádkou"><img src="assets/img/gal-pandur.webp" alt="Obrnený transportér s posádkou" loading="lazy" decoding="async"></button>
+      <button type="button" data-src="assets/img/gal-cqb.webp" data-alt="Dvojica pri vstupe do budovy počas CQB zásahu"><img src="assets/img/gal-cqb.webp" alt="Dvojica pri vstupe do budovy počas CQB zásahu" loading="lazy" decoding="async"></button>
+      <button type="button" data-src="assets/img/gal-uav.webp" data-alt="Vojak vypúšťa prieskumný dron"><img src="assets/img/gal-uav.webp" alt="Vojak vypúšťa prieskumný dron" loading="lazy" decoding="async"></button>
+      <button type="button" data-src="assets/img/gal-schody.webp" data-alt="Tím stúpa po schodisku v nočnom videní"><img src="assets/img/gal-schody.webp" alt="Tím stúpa po schodisku v nočnom videní" loading="lazy" decoding="async"></button>
+      <button type="button" data-src="assets/img/gal-clny.webp" data-alt="Nočný presun na člnoch"><img src="assets/img/gal-clny.webp" alt="Nočný presun na člnoch" loading="lazy" decoding="async"></button>
+      <button type="button" data-src="assets/img/gal-prieskum.webp" data-alt="Prieskumná dvojica postupuje trávou za úsvitu"><img src="assets/img/gal-prieskum.webp" alt="Prieskumná dvojica postupuje trávou za úsvitu" loading="lazy" decoding="async"></button>
+      <button type="button" data-src="assets/img/gal-noc.webp" data-alt="Nočné videnie — rakety nad morom"><img src="assets/img/gal-noc.webp" alt="Nočné videnie — rakety nad morom" loading="lazy" decoding="async"></button>
+      <button type="button" data-src="assets/img/gal-strecha.webp" data-alt="Tím zaisťuje strechu budovy"><img src="assets/img/gal-strecha.webp" alt="Tím zaisťuje strechu budovy" loading="lazy" decoding="async"></button>
+    </div>
+  </div>
+  <dialog class="lightbox" aria-label="Galéria">
+    <img src="assets/img/gal-noc.webp" alt="">
+    <div class="lightbox__bar">
+      <button class="btn btn--sm btn--ghost" type="button" data-lb="prev" aria-label="Predchádzajúca">◂</button>
+      <span data-lb-count class="num"></span>
+      <button class="btn btn--sm btn--ghost" type="button" data-lb="next" aria-label="Ďalšia">▸</button>
+      <button class="btn btn--sm" type="button" data-lb="close">Zavrieť</button>
+    </div>
+  </dialog>
+</section>
+
+<section id="modpacky" class="section section--alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Výbava</div>
+      <h2 class="h-2">Modpacky a pripojenie</h2>
+      <p class="lead">Každá éra má vlastný modpack na Steam Workshope — jedno kliknutie a Steam stiahne všetko sám.</p>
+    </div>
+    <div class="cards cards--4">
+      <a class="ccard" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2228993880" rel="noopener"><span class="ccard__era">Súčasnosť</span><h3>Moderna</h3><p>Moderné konflikty — hlavný modpack sobotných misií.</p><span class="ccard__go">Steam Workshop ▸</span></a>
+      <a class="ccard" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2469330290" rel="noopener"><span class="ccard__era">1947 – 1991</span><h3>Cold War</h3><p>Studená vojna — konflikty východu a západu.</p><span class="ccard__go">Steam Workshop ▸</span></a>
+      <a class="ccard" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2228994186" rel="noopener"><span class="ccard__era">1939 – 1945</span><h3>WW II</h3><p>Druhá svetová vojna — historické operácie.</p><span class="ccard__go">Steam Workshop ▸</span></a>
+      <a class="ccard" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2228993580" rel="noopener"><span class="ccard__era">Základ · povinný</span><h3>Engine</h3><p>Technické jadro — potrebné pre všetky éry.</p><span class="ccard__go">Steam Workshop ▸</span></a>
+    </div>
+    <div class="mini-label">Vlastné módy 58. PG — vyvíja ich pre nás Pastoman</div>
+    <div class="mods">
+      <a class="mod" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2014515158" rel="noopener"><b>Slovak Armed Forces by 58. PG</b><span>Výstroj, uniformy a technika slovenskej armády</span></a>
+      <a class="mod" href="https://steamcommunity.com/sharedfiles/filedetails/?id=2193193979" rel="noopener"><b>Portable Drone</b><span>Prenosný prieskumný dron do poľa</span></a>
+    </div>
+    <p class="small muted" data-mt>Oficiálna jednotka: <a href="https://units.arma3.com/unit/58pg" rel="noopener">Arma 3 Units — 58. Phoenix Group</a></p>
   </div>
 </section>
 
-<section id="galeria" data-reveal="" style="padding: 72px 0; scroll-margin-top: 118px;">
-  <div style="max-width: 1120px; margin: 0 auto; padding: 0 24px;">
-    <div style="margin-bottom: 36px;">
-      <div style="font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: 5px; color: #C2A57B;">Z našich misií</div>
-      <h2 style="font-family: 'Staatliches', sans-serif; font-weight: 400; letter-spacing: 3px; color: #C2C29E; font-size: clamp(30px, 5vw, 42px); margin: 4px 0 0;">Takto to u nás vyzerá</h2>
+<section id="nabor" class="section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Nábor</div>
+      <h2 class="h-2">Ako sa k nám pridáš</h2>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;">
-      <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="0">
-        <img src="{{ g.src }}" alt="{{ g.alt }}" loading="lazy" decoding="async" onClick="{{ g.open }}" style="width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 6px; border: 1px solid #35402A; display: block; cursor: zoom-in; transition: transform .25s, border-color .25s;" style-hover="transform: scale(1.02); border-color: #9C9C74;">
-      </sc-for>
+    <div class="cards cards--3">
+      <div class="ccard"><span class="ccard__num">01</span><h3>Napíš nám na Discord</h3><p>Stačí správa v náborovom kanáli. Máme radi osobný kontakt — žiadne formuláre na tri strany.</p></div>
+      <div class="ccard"><span class="ccard__num">02</span><h3>Pohovor s moderátorom</h3><p>Predstavíme ti fungovanie klanu a radi sa dozvieme niečo o tebe.</p></div>
+      <div class="ccard"><span class="ccard__num">03</span><h3>Základný výcvik</h3><p>Šesť etáp a výber jedného z 18 zameraní — potom miesto v tíme.</p></div>
     </div>
+    <p class="center muted small" data-mt>Na veku ani skúsenostiach nezáleží. Stačí základná Arma 3, TeamSpeak a Discord — módy ti pomôžeme nastaviť. <a href="podpora.html">Prvé kroky krok za krokom ▸</a></p>
   </div>
 </section>
 
-<div onClick="{{ lbClose }}" style="display: {{ lbDisplay }}; position: fixed; inset: 0; z-index: 100; background: rgba(20,25,15,.94); align-items: center; justify-content: center; padding: 40px; cursor: zoom-out;">
-  <button onClick="{{ lbPrev }}" style="position: absolute; left: 18px; top: 50%; transform: translateY(-50%); background: rgba(53,64,42,.8); border: 1px solid #9C9C74; border-radius: 4px; color: #C2C29E; font-size: 26px; padding: 8px 16px; cursor: pointer; z-index: 2;">‹</button>
-  <figure style="margin: 0; max-width: min(1100px, 92vw); text-align: center;">
-    <sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}"><img src="{{ lbSrc }}" alt="{{ lbAlt }}" style="max-width: 100%; max-height: 82vh; border: 1px solid #9C9C74; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,.6);"></sc-if>
-    <figcaption style="margin-top: 12px; font-size: 14.5px; color: #C2C29E;">{{ lbAlt }} <span style="color: #C2A57B; font-family: 'Staatliches', sans-serif; letter-spacing: 2px; margin-left: 10px;">{{ lbCounter }}</span></figcaption>
-  </figure>
-  <button onClick="{{ lbNext }}" style="position: absolute; right: 18px; top: 50%; transform: translateY(-50%); background: rgba(53,64,42,.8); border: 1px solid #9C9C74; border-radius: 4px; color: #C2C29E; font-size: 26px; padding: 8px 16px; cursor: pointer; z-index: 2;">›</button>
-  <button onClick="{{ lbClose }}" style="position: absolute; top: 18px; right: 18px; background: rgba(53,64,42,.8); border: 1px solid #9C9C74; border-radius: 4px; color: #C2C29E; font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: 2px; padding: 8px 14px; cursor: pointer; z-index: 2;">Zavrieť ✕</button>
-</div>
-
-<section id="modpacky" data-reveal="" style="padding: 72px 0; background: #2C3522; scroll-margin-top: 118px;">
-  <div style="max-width: 1120px; margin: 0 auto; padding: 0 24px;">
-    <div style="margin-bottom: 36px;">
-      <div style="font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: 5px; color: #C2A57B;">Výbava</div>
-      <h2 style="font-family: 'Staatliches', sans-serif; font-weight: 400; letter-spacing: 3px; color: #C2C29E; font-size: clamp(30px, 5vw, 42px); margin: 4px 0 0;">Modpacky a pripojenie</h2>
-    </div>
-    <p style="max-width: 620px; margin: -20px 0 24px; font-size: 15px; color: #A8A890;">Každá éra má vlastný modpack na Steam Workshope — jedno kliknutie, Steam stiahne všetko sám.</p>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
-      <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2228993880" style="text-decoration: none; background: #35402A; border: 1px solid #9C9C74; border-radius: 6px; padding: 20px; display: grid; gap: 4px; align-content: start; transition: transform .25s, border-color .25s;" style-hover="transform: translateY(-3px); border-color: #C2C29E;">
-        <div style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 3px; color: #C2A57B;">Súčasnosť</div>
-        <div style="font-family: 'Staatliches', sans-serif; font-size: 22px; letter-spacing: 2px; color: #C2C29E;">Moderna</div>
-        <p style="font-size: 13.5px; color: #A8A890; margin: 0;">Moderné konflikty — hlavný modpack sobotných misií</p>
-        <span style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 1px; color: #9C9C74; margin-top: 8px;">Steam Workshop ▸</span>
-      </a>
-      <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2469330290" style="text-decoration: none; background: #35402A; border: 1px solid #4A5A38; border-radius: 6px; padding: 20px; display: grid; gap: 4px; align-content: start; transition: transform .25s, border-color .25s;" style-hover="transform: translateY(-3px); border-color: #9C9C74;">
-        <div style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 3px; color: #C2A57B;">1947 – 1991</div>
-        <div style="font-family: 'Staatliches', sans-serif; font-size: 22px; letter-spacing: 2px; color: #C2C29E;">Cold War</div>
-        <p style="font-size: 13.5px; color: #A8A890; margin: 0;">Studená vojna — konflikty východu a západu</p>
-        <span style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 1px; color: #9C9C74; margin-top: 8px;">Steam Workshop ▸</span>
-      </a>
-      <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2228994186" style="text-decoration: none; background: #35402A; border: 1px solid #4A5A38; border-radius: 6px; padding: 20px; display: grid; gap: 4px; align-content: start; transition: transform .25s, border-color .25s;" style-hover="transform: translateY(-3px); border-color: #9C9C74;">
-        <div style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 3px; color: #C2A57B;">1939 – 1945</div>
-        <div style="font-family: 'Staatliches', sans-serif; font-size: 22px; letter-spacing: 2px; color: #C2C29E;">WW II</div>
-        <p style="font-size: 13.5px; color: #A8A890; margin: 0;">Druhá svetová vojna — historické operácie</p>
-        <span style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 1px; color: #9C9C74; margin-top: 8px;">Steam Workshop ▸</span>
-      </a>
-      <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2228993580" style="text-decoration: none; background: #35402A; border: 1px solid #4A5A38; border-radius: 6px; padding: 20px; display: grid; gap: 4px; align-content: start; transition: transform .25s, border-color .25s;" style-hover="transform: translateY(-3px); border-color: #9C9C74;">
-        <div style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 3px; color: #C2A57B;">Základ</div>
-        <div style="font-family: 'Staatliches', sans-serif; font-size: 22px; letter-spacing: 2px; color: #C2C29E;">Engine</div>
-        <p style="font-size: 13.5px; color: #A8A890; margin: 0;">Technické jadro — potrebné pre všetky éry</p>
-        <span style="font-family: 'Staatliches', sans-serif; font-size: 13px; letter-spacing: 1px; color: #9C9C74; margin-top: 8px;">Steam Workshop ▸</span>
-      </a>
-    </div>
-    <div style="margin-top: 28px; background: #2C3522; border: 1px solid #4A5A38; border-radius: 6px; padding: 22px 24px;">
-      <div style="font-family: 'Staatliches', sans-serif; font-size: 18px; letter-spacing: 2px; color: #C2C29E;">Vlastné módy 58. PG</div>
-      <p style="font-size: 14px; color: #A8A890; margin: 6px 0 14px;">Vyvíja ich pre nás <strong style="color: #C2C29E; font-weight: 600;">Pastoman</strong> — ak sa ti páčia, poteší nás palec hore na Workshope.</p>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;">
-        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2014515158" style="text-decoration: none; background: #35402A; border: 1px solid #4A5A38; border-radius: 6px; padding: 16px 18px; transition: border-color .25s;" style-hover="border-color: #9C9C74;">
-          <div style="font-family: 'Staatliches', sans-serif; font-size: 17px; letter-spacing: 1.5px; color: #C2C29E;">Slovak Armed Forces by 58. PG</div>
-          <div style="font-size: 13.5px; color: #A8A890; margin-top: 4px;">Výstroj, uniformy a technika slovenskej armády</div>
-        </a>
-        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2193193979" style="text-decoration: none; background: #35402A; border: 1px solid #4A5A38; border-radius: 6px; padding: 16px 18px; transition: border-color .25s;" style-hover="border-color: #9C9C74;">
-          <div style="font-family: 'Staatliches', sans-serif; font-size: 17px; letter-spacing: 1.5px; color: #C2C29E;">Portable Drone</div>
-          <div style="font-size: 13.5px; color: #A8A890; margin-top: 4px;">Prenosný prieskumný dron do poľa</div>
-        </a>
-      </div>
-      <p style="font-size: 13.5px; color: #A8A890; margin: 14px 0 0;">Oficiálna jednotka: <a href="https://units.arma3.com/unit/58pg" style="color: #C2C29E;">Arma 3 Units — 58. Phoenix Group</a></p>
-    </div>
-  </div>
-</section>
-
-<section id="nabor" data-reveal="" style="padding: 72px 0; scroll-margin-top: 118px;">
-  <div style="max-width: 1120px; margin: 0 auto; padding: 0 24px;">
-    <div style="margin-bottom: 36px;">
-      <div style="font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: 5px; color: #C2A57B;">Nábor</div>
-      <h2 style="font-family: 'Staatliches', sans-serif; font-weight: 400; letter-spacing: 3px; color: #C2C29E; font-size: clamp(30px, 5vw, 42px); margin: 4px 0 0;">Ako sa k nám pridáš</h2>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
-      <div style="background: #2C3522; border: 1px solid #9C9C74; border-radius: 6px; padding: 26px 24px; transition: transform .25s;" style-hover="transform: translateY(-3px);">
-        <div style="font-family: 'Staatliches', sans-serif; font-size: 30px; color: #C2A57B; margin-bottom: 8px;">01</div>
-        <h3 style="font-family: 'Staatliches', sans-serif; font-weight: 400; letter-spacing: 2px; color: #C2C29E; font-size: 21px; margin: 0;">Napíš nám na Discord</h3>
-        <p style="margin: 8px 0 0; font-size: 15px;">Stačí správa v náborovom kanáli. Máme radi osobný kontakt — žiadne formuláre na tri strany.</p>
-      </div>
-      <div style="background: #2C3522; border: 1px solid #9C9C74; border-radius: 6px; padding: 26px 24px; transition: transform .25s;" style-hover="transform: translateY(-3px);">
-        <div style="font-family: 'Staatliches', sans-serif; font-size: 30px; color: #C2A57B; margin-bottom: 8px;">02</div>
-        <h3 style="font-family: 'Staatliches', sans-serif; font-weight: 400; letter-spacing: 2px; color: #C2C29E; font-size: 21px; margin: 0;">Pohovor s moderátorom</h3>
-        <p style="margin: 8px 0 0; font-size: 15px;">Predstavíme ti fungovanie klanu a radi sa dozvieme niečo o tebe.</p>
-      </div>
-      <div style="background: #2C3522; border: 1px solid #9C9C74; border-radius: 6px; padding: 26px 24px; transition: transform .25s;" style-hover="transform: translateY(-3px);">
-        <div style="font-family: 'Staatliches', sans-serif; font-size: 30px; color: #C2A57B; margin-bottom: 8px;">03</div>
-        <h3 style="font-family: 'Staatliches', sans-serif; font-weight: 400; letter-spacing: 2px; color: #C2C29E; font-size: 21px; margin: 0;">Základný výcvik</h3>
-        <p style="margin: 8px 0 0; font-size: 15px;">Šesť etáp a výber jedného z 18 zameraní — potom miesto v tíme.</p>
-      </div>
-    </div>
-    <p style="margin: 28px 0 0; max-width: 620px; color: #A8A890; font-size: 15px;">Na veku ani skúsenostiach nezáleží. Stačí základná Arma 3, TeamSpeak a Discord — módy ti pomôžeme nastaviť.</p>
-    <div style="margin-top: 28px;">
-      <a href="https://discord.gg/2sQKH3RkG9" style="display: inline-block; padding: 13px 30px; font-family: 'Staatliches', sans-serif; font-size: 19px; letter-spacing: 3px; text-decoration: none; border-radius: 4px; color: #242B1C; background: #9C9C74; border: 2px solid #C2C29E; transition: transform .2s, background .2s;" style-hover="background: #C2C29E; transform: translateY(-2px);">Chcem sa pridať</a>
-    </div>
-  </div>
+<section class="band band--center" aria-labelledby="cta-t">
+  <img class="band__bg" src="assets/img/gal-cqb.webp" alt="" loading="lazy">
+  <span class="band__shade"></span>
+  <div class="band__in reveal"><div>
+    <div class="eyebrow">Nábor otvorený</div>
+    <h2 class="h-1" id="cta-t">Nastúp do príbehu</h2>
+    <div class="hero__cta"><a class="btn btn--accent" href="https://discord.gg/2sQKH3RkG9" data-discord rel="noopener">Pridaj sa na Discord</a></div>
+  </div></div>
 </section>
 </main>
-
-<footer style="background: #1C2216; border-top: 1px solid #35402A; padding: 48px 0 32px;">
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; max-width: 1120px; margin: 0 auto; padding: 0 24px;">
-    <div>
-      <img src="assets/phoenix58.png" alt="" style="width: 64px; margin-bottom: 10px;">
-      <p style="font-family: 'Staatliches', sans-serif; font-size: 16px; letter-spacing: 4px; color: #C2A57B; margin: 0;">Rise Up To Fire</p>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <img src="assets/img/phoenix58.png" alt="" width="44" height="44">
+        <div class="foot__motto">Rise up to fire</div>
+      </div>
+      <div>
+        <h4>Web</h4>
+        <ul>
+          <li><a href="index.html">Domov</a></li>
+          <li><a href="kronika.html">Kampaň</a></li>
+          <li><a href="podpora.html">Podpora</a></li>
+          <li><a href="clenska-zona.html">Členská zóna</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Nájdeš nás</h4>
+        <ul>
+          <li><a href="https://discord.gg/2sQKH3RkG9" data-discord rel="noopener">Discord</a></li>
+          <li><a href="https://www.instagram.com/58_phoenix_group/" rel="noopener">Instagram</a></li>
+          <li><a href="https://units.arma3.com/unit/58pg" rel="noopener">Arma 3 Units</a></li>
+          <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2014515158" rel="noopener">Naše módy</a></li>
+        </ul>
+      </div>
     </div>
-    <div style="display: grid; gap: 8px; align-content: start;">
-      <div style="font-family: 'Staatliches', sans-serif; font-size: 16px; letter-spacing: 3px; color: #C2C29E; margin-bottom: 4px;">Stránka</div>
-      <a href="#onas" style="font-size: 14.5px; letter-spacing: 1px; text-decoration: none; color: #9C9C74;" style-hover="color: #C2C29E;">O nás</a>
-      <a href="#timy" style="font-size: 14.5px; letter-spacing: 1px; text-decoration: none; color: #9C9C74;" style-hover="color: #C2C29E;">Tímy</a>
-      <a href="#zamerania" style="font-size: 14.5px; letter-spacing: 1px; text-decoration: none; color: #9C9C74;" style-hover="color: #C2C29E;">Zamerania</a>
-      <a href="kronika.html" style="font-size: 14.5px; letter-spacing: 1px; text-decoration: none; color: #9C9C74;" style-hover="color: #C2C29E;">Kronika kampane</a>
-      <a href="#nabor" style="font-size: 14.5px; letter-spacing: 1px; text-decoration: none; color: #9C9C74;" style-hover="color: #C2C29E;">Nábor</a>
-    </div>
-    <div style="display: grid; gap: 8px; align-content: start;">
-      <div style="font-family: 'Staatliches', sans-serif; font-size: 16px; letter-spacing: 3px; color: #C2C29E; margin-bottom: 4px;">Nájdeš nás</div>
-      <a href="https://discord.gg/2sQKH3RkG9" style="font-size: 14.5px; letter-spacing: 1px; text-decoration: none; color: #9C9C74;" style-hover="color: #C2C29E;">Discord</a>
-      <a href="https://www.instagram.com/58_phoenix_group/" style="font-size: 14.5px; letter-spacing: 1px; text-decoration: none; color: #9C9C74;" style-hover="color: #C2C29E;">Instagram</a>
-      <a href="https://units.arma3.com/unit/58pg" style="font-size: 14.5px; letter-spacing: 1px; text-decoration: none; color: #9C9C74;" style-hover="color: #C2C29E;">Arma 3 Units</a>
-      <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2014515158" style="font-size: 14.5px; letter-spacing: 1px; text-decoration: none; color: #9C9C74;" style-hover="color: #C2C29E;">Naše módy</a>
+    <div class="foot__legal">
+      <p>© 2020–<span data-rok>2026</span> · 58. Phoenix Group · Česko-slovenská Arma 3 MILSIM komunita · <span data-ver></span></p>
+      <p>58. Phoenix Group je fanúšikovská herná komunita (MILSIM) pre hru Arma 3. Všetok obsah webu — jednotky, hodnosti, výcviky aj operácie — je čisto herný a fiktívny. Nie sme skutočná vojenská ani polovojenská organizácia a nemáme žiadne prepojenie s ozbrojenými silami, štátnymi inštitúciami ani reálnymi konfliktami. Arma 3 je produkt spoločnosti Bohemia Interactive a.s.; tento web s ňou nie je oficiálne spojený.</p>
+      <p>Web nepoužíva sledovacie cookies ani analytiku a nenačítava nič od tretích strán. <a href="sukromie.html">Ochrana osobných údajov</a></p>
     </div>
   </div>
-  <p style="margin: 36px 0 0; text-align: center; font-size: 13px; letter-spacing: 1px; color: #A8A890;">© 2020–2026 · 58. Phoenix Group · Česko-slovenská Arma 3 MILSIM komunita</p>
-
-<div style="max-width: 880px; margin: 26px auto 0; padding: 18px 24px 0; border-top: 1px solid rgba(74,90,56,.45); text-align: center;">
-  <p style="margin: 0 0 8px; font-size: 12px; line-height: 1.65; color: #8F8F7A;">58. Phoenix Group je fanúšikovská herná komunita (MILSIM) pre hru <strong style="color:#A8A890; font-weight:600;">Arma 3</strong>. Všetok obsah webu — jednotky, hodnosti, výcviky, operácie aj vyznamenania — je čisto herný a fiktívny. Nie sme skutočná vojenská ani polovojenská organizácia a nemáme žiadne prepojenie s ozbrojenými silami, štátnymi inštitúciami ani reálnymi konfliktami. Arma 3 je produkt spoločnosti Bohemia Interactive a.s.; tento fanúšikovský web s ňou nie je oficiálne spojený.</p>
-  <p style="margin: 0; font-size: 12px; line-height: 1.65; color: #8F8F7A;"><strong style="color:#A8A890; font-weight:600;">Súkromie:</strong> web nepoužíva cookies na sledovanie, reklamu ani analytiku a nenačítava nič od tretích strán (fonty a knižnice sú uložené priamo na webe). Členská zóna používa prihlásenie cez Discord a spracúva len údaje potrebné na chod klanu. <a href="sukromie.html" style="color:#C2C29E;">Ochrana osobných údajov</a></p>
-</div>
 </footer>
-</x-dc>
-<script type="text/x-dc" data-dc-script>
-class Component extends DCLogic {
-  state = { team: -1, spec: -1, lb: -1, now: Date.now(), active: "" };
-  navIds = ["onas", "timy", "zamerania", "galeria", "nabor"];
-  teamData = [
-    { name: "Líška", role: "Prieskumný tím", patch: "assets/team-fox.png", callsign: "FOX", lr: "31.0", sr: "152.0",
-      short: "Prieskum trás a predsunuté pozorovanie — vždy o krok vpred.",
-      desc: "Líška operuje pred vlastnými silami: prieskum trás, predsunuté pozorovateľne, včasné varovanie a navádzanie. Malý tím, ľahká výbava, maximálna disciplína v éteri.",
-      roles: ["Team Leader", "Prieskumník", "RTO", "Pozorovateľ", "Sharpshooter"] },
-    { name: "Vlk", role: "Podpora — ťažké zbrane", patch: "assets/team-wolf.png", callsign: "WOLF", lr: "32.0", sr: "153.0",
-      short: "Mínomety, Spike a Javelin — palebná sila, keď nestačia pušky.",
-      desc: "Vlk nesie ťažké zbrane jednotky: mínomety, ATGM systémy Spike a Javelin, ťažké guľomety. Pracuje na žiadosti o podporu z veliteľstva alebo priamo od tímov v kontakte.",
-      roles: ["Team Leader", "Heavy Weapon", "Machinegunner", "Ammo Bearer", "RTO"] },
-    { name: "Grizzly", role: "Mechanizovaný tím", patch: "assets/team-grizzly.png", callsign: "GRIZZLY", lr: "33.0", sr: "154.0",
-      short: "IFV a pechota v jednom celku — päsť, ktorá prerazí obranu.",
-      desc: "Grizzly kombinuje bojové vozidlá pechoty s vlastným výsadkom. Prielom obrany, držanie pozícií, taktický transport a krytie presunov ostatných tímov.",
-      roles: ["Section Leader", "IFV Operátor", "Rifleman", "Grenade Launcher", "Breacher", "CLS"] },
-    { name: "Duch", role: "Hĺbkový prieskum", patch: "assets/team-duch.png", callsign: "GHOST", lr: "34.0", sr: "155.0",
-      short: "Deep recon, UAV a sniper dvojice za nepriateľskou líniou.",
-      desc: "Duch pôsobí hlboko za líniou — ISR, operácie dronov, sniper/spotter dvojice a označovanie cieľov pre letectvo. Dni v teréne bez podpory, komunikácia len v oknách.",
-      roles: ["Team Leader", "Sniper", "Spotter", "Operátor dronov", "RTO"] },
-    { name: "Hotel", role: "Vrtuľníkové krídlo", patch: "assets/team-hotel.png", callsign: "HOTEL", lr: "35.0", sr: "156.0",
-      short: "Air assault a MEDEVAC na UH-60 — cesta tam aj späť.",
-      desc: "Hotel lieta UH-60 Black Hawk: vrtuľníkové výsadky, MEDEVAC pod paľbou, zásobovanie zo vzduchu a podpora door gunnerov. Bez Hotelu sa nikto nedostane ďaleko.",
-      roles: ["Pilot", "Kopilot", "Palubný technik", "Door Gunner", "Medic"] },
-    { name: "Alžbeta", role: "Operačné veliteľstvo", patch: "assets/patch-alzbeta.png", callsign: "ALŽBETA", lr: "30.0", sr: "151.0",
-      short: "C2 a koordinácia síl — mozog každej operácie.",
-      desc: "Alžbeta drží spravodajský obraz a velí operácii: koordinácia pozemných a vzdušných síl, prideľovanie podpory, spojenie s Joint Ops partnermi. Každý rozkaz má dôvod.",
-      roles: ["Platoon Leader", "RTO", "JTAC", "Spravodajský dôstojník"] }
-  ];
-  specData = [
-    ["MED", "Medic", "Jednotkový zdravotník — pokročilá ACE medicína, triáž, stabilizácia a riadenie evakuácie ranených. Najžiadanejšia rola v jednotke."],
-    ["CLS", "Combat Life Saver", "Prvá pomoc pod paľbou — zastavenie krvácania a stabilizácia raneného do príchodu medika. Základ pre každý tím."],
-    ["RTO", "Radio Operator", "Spojenie tímu s velením — ACRE siete, hlásenia, MEDEVAC 9-liner a žiadosti o palebnú podporu."],
-    ["MG", "Machinegunner", "Univerzálny guľomet — palebná prevaha, krytie presunov a umlčanie nepriateľských pozícií."],
-    ["AR", "Automatic Rifleman", "Ľahký guľomet družstva — okamžitá palebná podpora na úrovni tímu."],
-    ["GL", "Grenade Launcher", "Podvesný granátomet — ničenie krytov, dymové clony a označovanie cieľov."],
-    ["R", "Rifleman", "Základ družstva — puška, disciplína a univerzálnosť. Prvý krok každého nováčika."],
-    ["SS", "Sharpshooter", "Presná streľba na stredné vzdialenosti v rámci družstva — DMR puška a rýchle rozhodovanie."],
-    ["SN", "Sniper", "Ďiaľková presná streľba — balistika, maskovanie a práca v dvojici so spotterom."],
-    ["IFV-O", "IFV Operátor", "Obsluha bojového vozidla pechoty — strelec-operátor a vodič, spolupráca s výsadkom."],
-    ["AB", "Ammo Bearer", "Nosič munície — zásobovanie guľometných a protitankových tímov priamo v boji."],
-    ["BR", "Breacher", "Násilné vstupy — trhaviny, brokovnica, CQB a prielomy prekážok."],
-    ["HW", "Heavy Weapon", "Ťažké zbrane — mínomety, ATGM Spike a Javelin, statické systémy."],
-    ["EOD", "Pyrotechnik", "Zneškodňovanie IED a mín, demolácie a ženijná podpora postupu."],
-    ["UAV", "Operátor dronov", "Prieskumné drony — ISR obraz pre veliteľstvo a navádzanie podpory."],
-    ["TL", "Team Leader", "Vedenie štvorčlenného tímu v boji — rozkazy, formácie, hlásenia nahor."],
-    ["SL", "Section Leader", "Velenie družstvu — koordinácia tímov, podpory a plnenie zámeru veliteľa."],
-    ["PL", "Platoon Leader", "Velenie čate — plánovanie operácie, C2 a spolupráca s velením kampane."]
-  ];
-  galleryData = [
-    { src: "assets/gal-sniper.webp", alt: "Strelec s DMR puškou na skrytej pozícii" },
-    { src: "assets/gal-pandur.webp", alt: "Obrnený transportér s posádkou" },
-    { src: "assets/gal-cqb.webp", alt: "Dvojica pri vstupe do budovy počas CQB zásahu" },
-    { src: "assets/gal-uav.webp", alt: "Vojak vypúšťa prieskumný dron" },
-    { src: "assets/gal-schody.webp", alt: "Tím stúpa po schodisku v nočnom videní" },
-    { src: "assets/gal-clny.webp", alt: "Nočný presun na člnoch" },
-    { src: "assets/gal-prieskum.webp", alt: "Prieskumná dvojica postupuje trávou za úsvitu" },
-    { src: "assets/gal-noc.webp", alt: "Nočné videnie — rakety nad morom" },
-    { src: "assets/gal-strecha.webp", alt: "Tím zaisťuje strechu budovy" }
-  ];
-  componentDidMount() {
-    const els = Array.from(document.querySelectorAll("[data-reveal]"));
-    els.forEach(el => { el.style.opacity = "0"; el.style.transform = "translateY(30px)"; el.style.transition = "opacity .7s ease, transform .7s ease"; });
-    this._io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { e.target.style.opacity = "1"; e.target.style.transform = "none"; this._io.unobserve(e.target); }
-    }), { threshold: 0.1 });
-    els.forEach(el => this._io.observe(el));
-    this._spy = new IntersectionObserver(entries => {
-      const vis = entries.filter(e => e.isIntersecting);
-      if (vis.length) this.setState({ active: vis[0].target.id });
-    }, { rootMargin: "-30% 0px -60% 0px" });
-    this.navIds.forEach(id => { const el = document.getElementById(id); if (el) this._spy.observe(el); });
-    this._t = setInterval(() => this.setState({ now: Date.now() }), 1000);
-    this._key = (e) => {
-      if (this.state.lb < 0) return;
-      if (e.key === "Escape") this.setState({ lb: -1 });
-      if (e.key === "ArrowRight") this.setState(s => ({ lb: (s.lb + 1) % this.galleryData.length }));
-      if (e.key === "ArrowLeft") this.setState(s => ({ lb: (s.lb - 1 + this.galleryData.length) % this.galleryData.length }));
-    };
-    window.addEventListener("keydown", this._key);
-  }
-  componentWillUnmount() {
-    if (this._io) this._io.disconnect();
-    if (this._spy) this._spy.disconnect();
-    clearInterval(this._t);
-    window.removeEventListener("keydown", this._key);
-  }
-  renderVals() {
-    const { team, spec, lb } = this.state;
-    const now = new Date();
-    const target = new Date(now);
-    target.setDate(now.getDate() + ((6 - now.getDay() + 7) % 7));
-    target.setHours(15, 30, 0, 0);
-    if (target <= now) target.setDate(target.getDate() + 7);
-    const ms = target - now;
-    const d = Math.floor(ms / 86400000), h = Math.floor(ms / 3600000) % 24, m = Math.floor(ms / 60000) % 60, s = Math.floor(ms / 1000) % 60;
-    const pad = n => String(n).padStart(2, "0");
-    const months = ["1.", "2.", "3.", "4.", "5.", "6.", "7.", "8.", "9.", "10.", "11.", "12."];
-    const selSpec = spec >= 0 ? this.specData[spec] : null;
-    const n = this.galleryData.length;
-    const nav = {};
-    this.navIds.forEach(id => {
-      const key = id.charAt(0).toUpperCase() + id.slice(1);
-      nav["nav" + key] = this.state.active === id ? "#E8E8CC" : "#9C9C74";
-      nav["ul" + key] = this.state.active === id ? "#C2A57B" : "transparent";
-    });
-    return {
-      ...nav,
-      countdown: d + "d " + pad(h) + ":" + pad(m) + ":" + pad(s),
-      nextDate: "Sobota " + target.getDate() + ". " + months[target.getMonth()] + " — 15:30",
-      teams: this.teamData.map((t, i) => ({
-        ...t,
-        toggle: () => this.setState({ team: team === i ? -1 : i }),
-        rows: team === i ? "1fr" : "0fr",
-        chevRot: team === i ? "rotate(180deg)" : "rotate(0deg)",
-        border: team === i ? "#C2C29E" : "#9C9C74"
-      })),
-      specs: this.specData.map((sd, i) => ({
-        code: sd[0], name: sd[1],
-        pick: () => this.setState({ spec: spec === i ? -1 : i }),
-        bg: spec === i ? "#9C9C74" : "#2C3522",
-        border: spec === i ? "#C2C29E" : "#4A5A38",
-        codeColor: spec === i ? "#242B1C" : "#C2C29E",
-        nameColor: spec === i ? "#35402A" : "#A8A890"
-      })),
-      specRows: spec >= 0 ? "1fr" : "0fr",
-      selSpecCode: selSpec ? selSpec[0] : "", selSpecName: selSpec ? selSpec[1] : "", selSpecDesc: selSpec ? selSpec[2] : "",
-      gallery: this.galleryData.map((g, i) => ({ ...g, open: () => this.setState({ lb: i }) })),
-      lbOpen: lb >= 0,
-      lbDisplay: lb >= 0 ? "flex" : "none",
-      lbSrc: lb >= 0 ? this.galleryData[lb].src : "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
-      lbAlt: lb >= 0 ? this.galleryData[lb].alt : "",
-      lbCounter: lb >= 0 ? (lb + 1) + " / " + n : "",
-      lbClose: () => this.setState({ lb: -1 }),
-      lbPrev: (e) => { e.stopPropagation(); this.setState({ lb: (lb - 1 + n) % n }); },
-      lbNext: (e) => { e.stopPropagation(); this.setState({ lb: (lb + 1) % n }); }
-    };
-  }
-}
-</script>
-<script>
-(function () {
-  var MISIA = null; // {nazov, datum:Date}
-  function el(id){ return document.getElementById(id); }
-  function odpocetText(diff) {
-    if (diff <= 0) return 'prebieha';
-    var d = Math.floor(diff / 86400000);
-    var hod = Math.floor(diff % 86400000 / 3600000);
-    var min = Math.floor(diff % 3600000 / 60000);
-    var sek = Math.floor(diff % 60000 / 1000);
-    return (d > 0 ? d + 'd ' : '') + hod + 'h ' + min + 'm' + (d > 0 ? '' : ' ' + sek + 's');
-  }
-  function vypln() {
-    var a = el('odpocet-cas'), info = el('pg-domov-misia-info');
-    var l2 = el('pg-domov2-lista'), ld = el('pg-domov2-datum'), ln = el('pg-domov2-nazov'), lo = el('pg-domov2-odpocet');
-    if (MISIA === null) return; // este nemame odpoved
-    if (MISIA === false) { // ziadna misia
-      if (a) a.textContent = '—';
-      if (info) info.textContent = 'Žiadna misia nie je vypísaná';
-      if (l2) l2.style.display = 'none';
-      return;
-    }
-    var diff = MISIA.datum.getTime() - Date.now();
-    var datumTxt = MISIA.datum.toLocaleDateString('sk-SK', { weekday: 'long', day: 'numeric', month: 'numeric' })
-      + ' — ' + MISIA.datum.toLocaleTimeString('sk-SK', { hour: '2-digit', minute: '2-digit' });
-    if (a) a.textContent = (diff <= -5*3600000) ? '—' : (diff <= 0 ? 'Kapitola sa práve píše' : odpocetText(diff));
-    if (info) info.textContent = MISIA.nazov + ' · ' + datumTxt;
-    if (l2) l2.style.display = '';
-    if (ld) ld.textContent = datumTxt;
-    if (ln) ln.textContent = MISIA.nazov;
-    if (lo) lo.textContent = (diff <= 0 ? 'prebieha' : 'o ' + odpocetText(diff));
-  }
-  setInterval(vypln, 1000); // beží stále — prežije aj dc prekreslenie elementov
-  fetch(SUPA_URL + "/functions/v1/verejna-misia", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "apikey": SUPA_ANON },
-    body: "{}"
-  }).then(function(r){ return r.json(); }).then(function(v){
-    if (!v || !v.misia) { MISIA = false; }
-    else { MISIA = { nazov: v.misia.nazov || '', datum: new Date(v.misia.datum) }; }
-    vypln();
-  }).catch(function(){ MISIA = null; });
-})();
-</script>
-<script src="./assets/vendor/supabase.js"></script>
-
+<script src="assets/js/domov.js?v=1.0"></script>
 </body>
 </html>
