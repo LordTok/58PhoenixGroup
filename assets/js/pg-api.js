@@ -118,7 +118,8 @@
     var ident = (s.user.identities || []).filter(function (x) { return x.provider === "discord"; })[0];
     var discordId = ident ? ident.id : (s.user.user_metadata || {}).provider_id;
     if (!discordId) { brana("login"); return null; }
-    var v = await PG.volaj("over-clenstvo", { discord_id: discordId });
+    // identitu si server berie z prihlasovacieho tokenu, nie z tela požiadavky (1.2.1)
+    var v = await PG.volaj("over-clenstvo", {});
     if (!v || v.error) { if (!(v && v.vyprsalo)) brana("chyba"); return null; }
     if (!v.je_clen) { PG.ulozUcet(null); brana("nie-clen"); return null; }
     var stary = PG.ucet() || {};
