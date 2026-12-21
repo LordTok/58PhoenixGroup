@@ -119,6 +119,86 @@
     for (var i = 0; i < PG.POZADIA.length; i++) if (PG.POZADIA[i][0] === k) return "assets/img/gal-" + k + ".webp";
     return "";
   };
+  // výber pozadia (radio dlaždice) — kluc "" = bez pozadia
+  PG.vyberPozadia = function (akt, cls) {
+    akt = PG.kod(akt) || "";
+    var volba = function (kluc, nazov, obr) {
+      var r = PG.el("input", { attrs: { type: "radio", name: "pozadie", value: kluc } }); r.checked = kluc === akt;
+      return PG.el("label", { attrs: { title: nazov } }, [r, obr ? PG.el("img", { attrs: { src: obr, alt: "", loading: "lazy" } }) : PG.el("span", { "class": "bgpick__none", text: "Bez pozadia" }), obr ? PG.el("span", { text: nazov }) : null]);
+    };
+    return PG.el("div", { "class": "bgpick" + (cls ? " " + cls : "") }, [volba("", "Bez pozadia", "")].concat(PG.POZADIA.map(function (x) { return volba(x[0], x[1], PG.pozadieUrl(x[0])); })));
+  };
+
+  // ---------- MISIE: modpacky, sloty, pozadie ----------
+  // MUSIA sa zhodovať s Edge Functions posli-misiu-tlacidla a sprava-misie
+  var WS = "https://steamcommunity.com/sharedfiles/filedetails/?id=";
+  PG.MODPACKY = { engine: ["Engine", WS + "2228993580"], moderna: ["Moderna", WS + "2228993880"], coldwar: ["Cold War", WS + "2469330290"], ww2: ["WW II", WS + "2228994186"] };
+  PG.ERY = [["moderna", "Moderna"], ["coldwar", "Cold War"], ["ww2", "WW II"], ["iny", "Iný (vlastný odkaz)"], ["", "Žiadna éra (len Engine)"]];
+  // https odkaz, inak ""
+  PG.httpsUrl = function (u) {
+    u = String(u || "").trim();
+    if (!u || u.length > 500 || /[\s<>"]/.test(u)) return "";
+    try { var x = new URL(u); return x.protocol === "https:" ? x.toString() : ""; } catch (e) { return ""; }
+  };
+  // polia formulára misie (do .form-grid); m = existujúca misia alebo null
+  PG.polaMisie = function (m) {
+    m = m || {};
+    var nova = !m.id;
+    var engine = PG.el("input", { attrs: { type: "checkbox", name: "mp_engine" } });
+    engine.checked = nova ? true : m.modpack_engine !== false;
+    var era = PG.el("select", { "class": "select", attrs: { name: "mp_era" } }, PG.ERY.map(function (x) { return PG.el("option", { text: x[1], attrs: { value: x[0] } }); }));
+    era.value = nova ? "moderna" : (m.modpack_era || "");
+    var url = PG.el("input", { "class": "input", attrs: { name: "mp_url", type: "url", maxlength: 500, placeholder: "https://steamcommunity.com/sharedfiles/…", autocomplete: "off" } });
+    url.value = m.modpack_url || "";
+    var urlPole = PG.el("label", { "class": "field full" }, [PG.el("span", { text: "Odkaz na iný modpack" }), url]);
+    var prepni = function () { urlPole.hidden = era.value !== "iny"; url.required = era.value === "iny"; };
+    era.addEventListener("change", prepni); prepni();
+    var sloty = PG.el("input", { "class": "input", attrs: { name: "sloty_url", type: "url", maxlength: 500, placeholder: "prázdne = bez obmedzenia", autocomplete: "off" } });
+    sloty.value = m.sloty_url || "";
+    return [
+      PG.el("label", { "class": "field" }, [PG.el("span", { text: "Modpack éry" }), era]),
+      PG.el("div", { "class": "field" }, [PG.el("span", { "class": "label", text: "Základ" }), PG.el("label", { "class": "check" }, [engine, " Engine (technický základ)"])]),
+      urlPole,
+      PG.el("label", { "class": "field full" }, [PG.el("span", { text: "Odkaz na sloty / listovanie hráčov" }), sloty]),
+      PG.el("fieldset", { "class": "field full ad-fs" }, [PG.el("legend", { "class": "label", text: "Pozadie dlaždice misie" }), PG.vyberPozadia(nova ? "" : m.pozadie, "bgpick--sm")])
+    ];
+  };
+  // hodnoty z formulára → { ...polia } alebo { chyba }
+  PG.hodnotyMisie = function (f) {
+    var era = f.querySelector("[name=mp_era]").value;
+    var engine = f.querySelector("[name=mp_engine]").checked;
+    if (!engine && !era) return { chyba: "Vyber aspoň jeden modpack." };
+    var url = null;
+    if (era === "iny") {
+      url = PG.httpsUrl(f.querySelector("[name=mp_url]").value);
+      if (!url) return { chyba: "Pri „Iný“ zadaj platný odkaz začínajúci https://" };
+    }
+    var sRaw = f.querySelector("[name=sloty_url]").value.trim();
+    var sloty = sRaw ? PG.httpsUrl(sRaw) : "";
+    if (sRaw && !sloty) return { chyba: "Odkaz na sloty musí byť platný a začínať https://" };
+    var poz = f.querySelector("input[name=pozadie]:checked");
+    return { modpack_engine: engine, modpack_era: era || null, modpack_url: url, sloty_url: sloty || null, pozadie: (poz && poz.value) || null };
+  };
+  // riadok „Modpack: … · Sloty: …“ s odkazmi (nové okno, bez referera)
+  PG.infoMisie = function (m, cls) {
+    var odkaz = function (text, href) {
+      href = PG.httpsUrl(href);
+      return href ? PG.el("a", { text: text + " ↗", attrs: { href: href, target: "_blank", rel: "noopener noreferrer" } }) : PG.el("span", { text: text });
+    };
+    var mp = [];
+    if (m.modpack_engine !== false && (m.modpack_era !== undefined || /engine/i.test(m.modpack || ""))) mp.push(odkaz("Engine", PG.MODPACKY.engine[1]));
+    if (m.modpack_era === "iny" && m.modpack_url) mp.push(odkaz("Iný modpack", m.modpack_url));
+    else if (m.modpack_era && PG.MODPACKY[m.modpack_era]) mp.push(odkaz(PG.MODPACKY[m.modpack_era][0], PG.MODPACKY[m.modpack_era][1]));
+    else if (m.modpack_era === undefined && /moderna/i.test(m.modpack || "")) mp.push(odkaz("Moderna", PG.MODPACKY.moderna[1]));
+    var deti = [];
+    if (mp.length) {
+      deti.push(PG.el("span", { "class": "minfo__k", text: "Modpack" }));
+      mp.forEach(function (x, i) { if (i) deti.push(" + "); deti.push(x); });
+    }
+    deti.push(PG.el("span", { "class": "minfo__k", text: "Sloty" }));
+    deti.push(m.sloty_url && PG.httpsUrl(m.sloty_url) ? odkaz("Slotovanie", m.sloty_url) : PG.el("span", { "class": "muted", text: "Bez obmedzenia" }));
+    return PG.el("div", { "class": "minfo" + (cls ? " " + cls : "") }, deti);
+  };
   // nick + prezývka za ním (text, nikdy HTML)
   PG.meno = function (nick, prezyvka, cls) {
     var p = String(prezyvka || "").trim();

@@ -66,10 +66,10 @@
     }
     var t = new Date(nb.datum);
     var meta = [];
-    if (nb.modpack) meta.push("Modpack: " + nb.modpack);
     if (nb.pocet_prihlasenych !== undefined && nb.pocet_prihlasenych !== null) meta.push("Prihlásených: " + nb.pocet_prihlasenych);
+    var bg = PG.pozadieUrl(nb.pozadie) || "assets/img/gal-strecha.webp";
     PG.vypln(box, [
-      el("img", { "class": "mission__bg", attrs: { src: "assets/img/gal-strecha.webp", alt: "" } }),
+      el("img", { "class": "mission__bg" + (nb.pozadie ? " mission__bg--vlastne" : ""), attrs: { src: bg, alt: "" } }),
       el("div", { "class": "mission__in" }, [
         el("div", { "class": "mission__meta" }, [
           el("span", { "class": "mission__when", text: PG.typNazov(nb.typ) + " · " + PG.denCas(t, true) }),
@@ -77,6 +77,7 @@
         ]),
         el("h2", { text: nb.nazov || "" }),
         nb.brief ? el("p", { text: nb.brief }) : null,
+        PG.infoMisie(nb),
         meta.length ? el("p", { "class": "small muted", text: meta.join(" · ") }) : null,
         tlacidlaPrihlasenia(nb, function () { nacitajPrehlad(); if (nacitane.kalendar) nacitajKalendar(); })
       ])
@@ -191,11 +192,6 @@
     var p = PROFIL || {};
     var inp = el("input", { "class": "input", attrs: { name: "prezyvka", maxlength: PREZ_MAX, autocomplete: "off", placeholder: "napr. Sokol" } });
     inp.value = p.prezyvka || "";
-    var akt = PG.kod(p.profil_pozadie) || "";
-    var volba = function (kluc, nazov, obr) {
-      var r = el("input", { attrs: { type: "radio", name: "pozadie", value: kluc } }); r.checked = kluc === akt;
-      return el("label", { attrs: { title: nazov } }, [r, obr ? el("img", { attrs: { src: obr, alt: "", loading: "lazy" } }) : el("span", { "class": "bgpick__none", text: "Bez pozadia" }), obr ? el("span", { text: nazov }) : null]);
-    };
     var msg = el("p", { "class": "form-msg", attrs: { "aria-live": "polite" } });
     var ulozit = el("button", { "class": "btn btn--sm btn--accent", text: "Uložiť", attrs: { type: "submit" } });
     var dl = el("dialog", { "class": "dlg dlg--wide", attrs: { "aria-labelledby": "pg-prof-t" } });
@@ -204,7 +200,7 @@
       el("label", { "class": "field" }, [el("span", { text: "Prezývka (zobrazí sa za tvojím menom)" }), inp]),
       el("p", { "class": "small muted", text: "Max. " + PREZ_MAX + " znakov — písmená, čísla, medzera a . - _ ' . Nevhodnú prezývku môže veliteľ vymazať." }),
       el("fieldset", { "class": "field ad-fs" }, [el("legend", { "class": "label", text: "Pozadie dlaždice" }),
-        el("div", { "class": "bgpick" }, [volba("", "Bez pozadia", "")].concat(PG.POZADIA.map(function (x) { return volba(x[0], x[1], PG.pozadieUrl(x[0])); })))]),
+        PG.vyberPozadia(p.profil_pozadie)]),
       msg,
       el("div", { "class": "row" }, [ulozit, el("button", { "class": "btn btn--sm btn--ghost", text: "Zrušiť", attrs: { type: "button" }, on: { click: function () { dl.close(); } } })])
     ]);
@@ -349,10 +345,13 @@
     var neak = m.neaktivny_do && new Date(m.neaktivny_do).getTime() > Date.now();
     return el("div", { "class": "roster__row", attrs: { role: "row" } }, [
       PG.avatar(m.avatar_url, m.nick),
-      el("div", { attrs: { role: "cell" } }, [el("div", { "class": "roster__nick" }, PG.meno(m.nick, m.prezyvka)), el("div", { "class": "roster__rank", text: m.hodnost || "—" })]),
+      el("div", { "class": "roster__who", attrs: { role: "cell" } }, [
+        el("div", { "class": "roster__nick" }, PG.meno(m.nick, m.prezyvka)),
+        el("div", { "class": "roster__rank", text: m.hodnost || "—" }),
+        neak ? el("span", { "class": "pill pill--off pill--xs", text: "Neaktívny do " + PG.datum(m.neaktivny_do, { day: "numeric", month: "numeric" }) }) : null
+      ]),
       el("div", { "class": "roster__flags", attrs: { role: "cell" } }, [
-        m.je_velitel ? el("span", { "class": "pill pill--cmd", text: "Veliteľ" }) : el("span", { "class": "small muted", text: "člen" }),
-        neak ? el("span", { "class": "pill pill--off", text: "Neaktívny do " + PG.datum(m.neaktivny_do, { day: "numeric", month: "numeric" }) }) : null
+        m.je_velitel ? el("span", { "class": "pill pill--cmd", text: "Veliteľ" }) : el("span", { "class": "small muted", text: "člen" })
       ]),
       el("div", { "class": "roster__spec", attrs: { role: "cell" }, text: (m.vycviky || []).length ? (m.vycviky || []).map(function (k) { return PG.kod(k).toUpperCase(); }).join(" · ") : "—" }),
       el("div", { "class": "roster__date num", attrs: { role: "cell", title: "Vstup" }, text: PG.datum(m.vstup) }),
@@ -362,7 +361,7 @@
   function vykresliRoster() {
     var box = $("#cz-roster"), q = ($("#cz-hladaj").value || "").trim().toLowerCase();
     var z = (CLENOVIA || []).filter(function (m) { return !q || (String(m.nick || "") + " " + String(m.prezyvka || "")).toLowerCase().indexOf(q) > -1 || String(m.hodnost || "").toLowerCase().indexOf(q) > -1; });
-    var hlava = el("div", { "class": "roster__head", attrs: { role: "row" } }, ["", "Člen", "Oprávnenie", "Zamerania", "Vstup", "Naposledy hral"].map(function (t) { return el("span", { text: t, attrs: { role: "columnheader" } }); }));
+    var hlava = el("div", { "class": "roster__head", attrs: { role: "row" } }, ["", "Člen", "Rola", "Zamerania", "Vstup", "Naposledy hral"].map(function (t) { return el("span", { text: t, attrs: { role: "columnheader" } }); }));
     if (!z.length) return PG.vypln(box, [hlava, el("div", { "class": "empty", text: q ? "Nikoho takého nenachádzam." : "Zatiaľ žiadni členovia v databáze." })]);
     box.setAttribute("role", "table"); box.setAttribute("aria-label", "Členovia jednotky");
     PG.vypln(box, [hlava, z.map(riadokClena)]);
@@ -378,7 +377,7 @@
   // ---------- KALENDÁR / ARCHÍV ----------
   function kartaUdalosti(m, archiv) {
     var meta = [];
-    if (m.modpack) meta.push("Modpack: " + m.modpack);
+    if (archiv && m.modpack) meta.push("Modpack: " + m.modpack);
     if (m.pocet_prihlasenych !== undefined && m.pocet_prihlasenych !== null) meta.push((archiv ? "Prihlásených bolo: " : "Prihlásených: ") + m.pocet_prihlasenych);
     var ucastnici = null;
     if (archiv && m.ucastnici && m.ucastnici.length) {
@@ -389,10 +388,13 @@
         osp.length ? el("div", null, [el("b", { "class": "c-warn", text: "Ospravedlnení (" + osp.length + "): " }), osp.join(", ")]) : null
       ]);
     }
-    return el("article", { "class": "ev ev--" + PG.kod(m.typ || "misia") }, [
+    var bg = PG.pozadieUrl(m.pozadie);
+    return el("article", { "class": "ev ev--" + PG.kod(m.typ || "misia") + (bg ? " ev--bg" : "") }, [
+      bg ? el("img", { "class": "ev__bg", attrs: { src: bg, alt: "", loading: "lazy" } }) : null,
       el("div", { "class": "ev__top" }, [el("span", { "class": "ev__date", text: PG.denCas(m.datum) }), el("span", { "class": "pill", text: PG.typNazov(m.typ) }), archiv ? null : stavPill(m.moj_stav)]),
       el("h3", { text: m.nazov || "" }),
       m.brief ? el("p", { text: m.brief }) : null,
+      archiv ? null : PG.infoMisie(m),
       meta.length ? el("div", { "class": "ev__meta", text: meta.join(" · ") }) : null,
       ucastnici,
       archiv ? null : tlacidlaPrihlasenia(m, function () { nacitajKalendar(); nacitajPrehlad(); })

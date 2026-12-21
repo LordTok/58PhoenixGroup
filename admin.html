@@ -11,9 +11,9 @@
 <meta name="theme-color" content="#0a0b0d">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/Oswald-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/pg.css?v=1.1">
-<script src="assets/js/config.js?v=1.1"></script>
-<script src="assets/js/pg-core.js?v=1.1"></script>
+<link rel="stylesheet" href="assets/css/pg.css?v=1.2">
+<script src="assets/js/config.js?v=1.2"></script>
+<script src="assets/js/pg-core.js?v=1.2"></script>
 </head>
 <body>
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
@@ -24,7 +24,7 @@
     <nav class="nav__links" aria-label="Hlavná navigácia">
       <a class="nav__link" href="index.html">Domov</a>
       <a class="nav__link" href="kronika.html">Kampaň</a>
-      <a class="nav__link" href="podpora.html">Podpora</a>
+      <a class="nav__link" href="podpora.html">Pridaj sa</a>
       <a class="nav__login" href="clenska-zona.html" data-acc>Prihlásiť sa</a>
     </nav>
   </div>
@@ -83,7 +83,7 @@
           <label class="field"><span>Názov</span><input class="input" name="nazov" maxlength="140" required></label>
           <label class="field"><span>Typ</span><select class="select" name="typ"><option value="misia">Misia</option><option value="vycvik">Výcvik</option><option value="event">Event</option></select></label>
           <label class="field"><span>Dátum a čas</span><input class="input" type="datetime-local" name="datum" required></label>
-          <fieldset class="field ad-fs"><span class="label">Modpack</span><div class="row"><label class="check"><input type="checkbox" name="modpack" value="Engine" checked> Engine</label><label class="check"><input type="checkbox" name="modpack" value="Moderna" checked> Moderna</label></div></fieldset>
+          <div class="ad-mp" id="ad-nova-mp"></div>
           <label class="field full"><span>Briefing</span><textarea class="textarea" name="brief" maxlength="2000"></textarea></label>
           <div class="full row"><button class="btn btn--sm btn--accent" type="submit">Vytvoriť a poslať na Discord</button><span class="form-msg" id="ad-nova-msg" aria-live="polite"></span></div>
         </form>
@@ -139,7 +139,7 @@
         <ul>
           <li><a href="index.html">Domov</a></li>
           <li><a href="kronika.html">Kampaň</a></li>
-          <li><a href="podpora.html">Podpora</a></li>
+          <li><a href="podpora.html">Pridaj sa · FAQ</a></li>
           <li><a href="clenska-zona.html">Členská zóna</a></li>
         </ul>
       </div>
@@ -160,8 +160,8 @@
     </div>
   </div>
 </footer>
-<script src="assets/vendor/supabase.js?v=1.1"></script>
-<script src="assets/js/pg-api.js?v=1.1"></script>
-<script src="assets/js/admin.js?v=1.1"></script>
+<script src="assets/vendor/supabase.js?v=1.2"></script>
+<script src="assets/js/pg-api.js?v=1.2"></script>
+<script src="assets/js/admin.js?v=1.2"></script>
 </body>
 </html>

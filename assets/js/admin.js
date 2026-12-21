@@ -190,12 +190,16 @@
     var z = v.clenovia || [];
     var u = UDALOSTI.filter(function (x) { return x.id === misiaId; })[0] || {};
     var pr = z.filter(function (c) { return c.prihlaseny === "prihlaseny"; }).length;
+    var edit = formUpravy(u, function () { nacitajUdalosti(); });
     var akcie = el("div", { "class": "row" }, [
+      el("button", { "class": "btn btn--sm btn--ghost", text: "Upraviť", attrs: { type: "button", "aria-expanded": "false" }, on: { click: function (e) { edit.hidden = !edit.hidden; e.currentTarget.setAttribute("aria-expanded", String(!edit.hidden)); if (!edit.hidden) edit.nazov.focus(); } } }),
       el("button", { "class": "btn btn--sm btn--ghost", text: "Archivovať misiu", attrs: { type: "button" }, on: { click: function (e) { archivuj(misiaId, e.currentTarget); } } }),
       el("button", { "class": "btn btn--sm btn--danger", text: "Zmazať misiu", attrs: { type: "button" }, on: { click: function (e) { zmaz(misiaId, u.nazov, e.currentTarget, nacitajUdalosti); } } })
     ]);
     PG.vypln(box, [
       el("div", { "class": "row cz-between" }, [el("h3", { "class": "h-3", text: (u.nazov || "") }), akcie]),
+      PG.infoMisie(u),
+      edit,
       el("p", { "class": "small muted", text: "Prihlásených cez Discord/web: " + pr + " · zelená bodka = prihlásený, modrá = ospravedlnený. Druhý klik na stav ho zruší." }),
       z.length ? el("div", null, z.map(function (c) { return riadokDochadzky(misiaId, c); })) : el("div", { "class": "empty", text: "V databáze zatiaľ nie sú členovia." })
     ]);
@@ -246,21 +250,64 @@
   }
   function initNova() {
     var f = $("#ad-nova"), msg = $("#ad-nova-msg");
+    PG.vypln($("#ad-nova-mp"), PG.polaMisie(null));
     f.addEventListener("submit", async function (e) {
       e.preventDefault();
       var nazov = f.nazov.value.trim(), dt = f.datum.value;
       msg.className = "form-msg";
       if (!nazov || !dt) { msg.textContent = "Vyplň aspoň názov a dátum."; msg.className = "form-msg is-err"; return; }
       var t = new Date(dt); if (isNaN(t)) { msg.textContent = "Neplatný dátum."; msg.className = "form-msg is-err"; return; }
-      var modpack = PG.$$("input[name=modpack]:checked", f).map(function (x) { return x.value; }).join(" + ");
+      var mp = PG.hodnotyMisie(f);
+      if (mp.chyba) { msg.textContent = mp.chyba; msg.className = "form-msg is-err"; return; }
       var b = $("button[type=submit]", f); PG.zaneprazdni(b, true, "Posielam…"); msg.textContent = "Ukladám a posielam na Discord…";
-      var v = await PG.volaj("posli-misiu-tlacidla", { nazov: nazov, typ: f.typ.value, datum: t.toISOString(), brief: f.brief.value.trim(), modpack: modpack });
+      var v = await PG.volaj("posli-misiu-tlacidla", Object.assign({ nazov: nazov, typ: f.typ.value, datum: t.toISOString(), brief: f.brief.value.trim() }, mp));
       PG.zaneprazdni(b, false);
       if (!v || v.error) { msg.textContent = "Zlyhalo: " + PG.chybaText(v); msg.className = "form-msg is-err"; return; }
       msg.textContent = "✓ Vytvorené a odoslané na Discord."; msg.className = "form-msg is-ok";
       f.nazov.value = ""; f.brief.value = ""; f.datum.value = "";
-      AKT_UD = v.misiaId || null; nacitajUdalosti();
+      PG.vypln($("#ad-nova-mp"), PG.polaMisie(null));
+      AKT_UD = v.misiaId || null; nacitajUdalosti(); nacitane.archiv = false;
     });
+  }
+
+  // formulár úpravy misie (nadchádzajúca aj archív) — zmena sa prepíše aj do oznámenia na Discorde
+  function formUpravy(m, poUlozeni) {
+    var edit = el("form", { "class": "form-grid ad-edit", hidden: true, attrs: { "data-mt": "" } });
+    var lok = "";
+    try { var d = new Date(m.datum); lok = new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); } catch (x) { }
+    var pole = function (lbl, name, typ, hod, full) {
+      var inp = typ === "textarea" ? el("textarea", { "class": "textarea", attrs: { name: name, maxlength: 2000 } }) : el("input", { "class": "input", attrs: { name: name, type: typ || "text", maxlength: 140 } });
+      inp.value = hod || "";
+      return el("label", { "class": "field" + (full ? " full" : "") }, [el("span", { text: lbl }), inp]);
+    };
+    var typ = el("select", { "class": "select", attrs: { name: "typ" } }, [["misia", "Misia"], ["vycvik", "Výcvik"], ["event", "Event"]].map(function (x) { return el("option", { text: x[1], attrs: { value: x[0] } }); }));
+    typ.value = m.typ || "misia";
+    var msg = el("span", { "class": "form-msg", attrs: { "aria-live": "polite" } });
+    PG.vypln(edit, [
+      pole("Názov", "nazov", "text", m.nazov), pole("Dátum a čas", "datum", "datetime-local", lok),
+      el("label", { "class": "field" }, [el("span", { text: "Typ" }), typ])
+    ].concat(PG.polaMisie(m), [
+      pole("Briefing", "brief", "textarea", m.brief, true),
+      el("div", { "class": "full row" }, [el("button", { "class": "btn btn--sm btn--accent", text: "Uložiť zmeny", attrs: { type: "submit" } }), msg])
+    ]));
+    edit.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      msg.className = "form-msg"; msg.textContent = "";
+      var nazov = edit.nazov.value.trim();
+      if (!nazov) { msg.textContent = "Názov nesmie byť prázdny."; msg.className = "form-msg is-err"; return; }
+      var mp = PG.hodnotyMisie(edit);
+      if (mp.chyba) { msg.textContent = mp.chyba; msg.className = "form-msg is-err"; return; }
+      var extra = Object.assign({ nazov: nazov, typ: edit.typ.value, brief: edit.brief.value.trim() }, mp);
+      if (edit.datum.value) { var t = new Date(edit.datum.value); if (!isNaN(t)) extra.datum = t.toISOString(); }
+      var b = $("button[type=submit]", edit); PG.zaneprazdni(b, true, "Ukladám…");
+      var v = await PG.volaj("sprava-misie", Object.assign({ misiaId: m.id, akcia: "upravit" }, extra));
+      PG.zaneprazdni(b, false);
+      if (!ok(v, "Úprava zlyhala")) return;
+      if (v.discord && v.discord.ok === false) PG.toast("Misia upravená, ale oznámenie na Discorde sa neaktualizovalo (" + (v.discord.detail || "chyba") + ").", "err");
+      else PG.toast(m.discord_msg_id ? "Misia upravená aj na Discorde." : "Misia upravená.");
+      poUlozeni();
+    });
+    return edit;
   }
 
   // =================== ARCHÍV ===================
@@ -275,7 +322,7 @@
   function kartaArchivu(m) {
     var sk = function (s) { return (m.ucastnici || []).filter(function (x) { return x.stav === s; }).map(function (x) { return x.nick; }); };
     var dor = sk("dorazil"), osp = sk("osprav"), ned = sk("nedorazil");
-    var edit = el("form", { "class": "form-grid", hidden: true, attrs: { "data-mt": "" } });
+    var edit = formUpravy(m, nacitajArchiv);
     var karta = el("article", { "class": "ev ev--" + PG.kod(m.typ || "misia") }, [
       el("div", { "class": "ev__top" }, [el("span", { "class": "ev__date", text: PG.denCas(m.datum) }), el("span", { "class": "pill", text: PG.typNazov(m.typ) })]),
       el("h3", { text: m.nazov || "" }),
@@ -303,28 +350,6 @@
       ]),
       edit
     ]);
-    var lok = "";
-    try { var d = new Date(m.datum); lok = new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); } catch (x) { }
-    var pole = function (lbl, name, typ, hod, full) {
-      var inp = typ === "textarea" ? el("textarea", { "class": "textarea", attrs: { name: name, maxlength: 2000 } }) : el("input", { "class": "input", attrs: { name: name, type: typ || "text", maxlength: 140 } });
-      inp.value = hod || "";
-      return el("label", { "class": "field" + (full ? " full" : "") }, [el("span", { text: lbl }), inp]);
-    };
-    PG.vypln(edit, [
-      pole("Názov", "nazov", "text", m.nazov), pole("Dátum a čas", "datum", "datetime-local", lok),
-      pole("Modpack", "modpack", "text", m.modpack), pole("Briefing", "brief", "textarea", m.brief, true),
-      el("div", { "class": "full row" }, el("button", { "class": "btn btn--sm btn--accent", text: "Uložiť zmeny", attrs: { type: "submit" } }))
-    ]);
-    edit.addEventListener("submit", async function (e) {
-      e.preventDefault();
-      var extra = { nazov: edit.nazov.value.trim(), modpack: edit.modpack.value.trim(), brief: edit.brief.value.trim() };
-      if (edit.datum.value) { var t = new Date(edit.datum.value); if (!isNaN(t)) extra.datum = t.toISOString(); }
-      var b = $("button[type=submit]", edit); PG.zaneprazdni(b, true, "Ukladám…");
-      var v = await PG.volaj("sprava-misie", Object.assign({ misiaId: m.id, akcia: "upravit" }, extra));
-      PG.zaneprazdni(b, false);
-      if (!ok(v, "Úprava zlyhala")) return;
-      PG.toast("Misia upravená."); nacitajArchiv();
-    });
     return karta;
   }
 
