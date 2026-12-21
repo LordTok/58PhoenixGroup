@@ -112,6 +112,20 @@
   PG.uroven = function (u) { u = PG.kod(u); return PG.UROVNE.indexOf(u) > -1 ? u : "bronz"; };
   PG.typNazov = function (t) { return t === "vycvik" ? "Výcvik" : (t === "event" ? "Event" : "Misia"); };
 
+  // pozadia profilovej dlaždice — MUSIA sa zhodovať so zoznamom v Edge Function sprava-profilu
+  PG.POZADIA = [["noc", "Nočná operácia"], ["prieskum", "Prieskum za úsvitu"], ["pandur", "Obrnenec"], ["strecha", "Strecha"], ["cqb", "CQB vstup"], ["uav", "Dron"], ["schody", "Schodisko"], ["clny", "Člny"], ["sniper", "Strelec"], ["tim-vlk", "Tím Vlk"], ["tim-duch", "Tím Duch"], ["tim-hotel", "Tím Hotel"]];
+  PG.pozadieUrl = function (k) {
+    k = PG.kod(k);
+    for (var i = 0; i < PG.POZADIA.length; i++) if (PG.POZADIA[i][0] === k) return "assets/img/gal-" + k + ".webp";
+    return "";
+  };
+  // nick + prezývka za ním (text, nikdy HTML)
+  PG.meno = function (nick, prezyvka, cls) {
+    var p = String(prezyvka || "").trim();
+    return PG.el("span", { "class": cls || "meno" }, [String(nick || ""), p ? PG.el("span", { "class": "prez", text: "„" + p + "“" }) : null]);
+  };
+  PG.jeNeaktivny = function (doDatum) { var t = doDatum ? new Date(doDatum) : null; return !!(t && !isNaN(t) && t.getTime() > Date.now()); };
+
   // ================= toast =================
   var toastT;
   PG.toast = function (text, chyba) {
@@ -150,6 +164,11 @@
   // Neobsahuje žiadne oprávnenia — server si rolu overuje pri každom volaní.
   var UCET_KEY = "pg_ucet";
   PG.ucet = function () { try { return JSON.parse(localStorage.getItem(UCET_KEY) || "null"); } catch (e) { return null; } };
+  PG.doplnUcet = function (polia) {
+    var u = PG.ucet(); if (!u) return;
+    Object.keys(polia).forEach(function (k) { u[k] = polia[k]; });
+    PG.ulozUcet(u); PG.obnovNav();
+  };
   PG.ulozUcet = function (u) { try { if (u) localStorage.setItem(UCET_KEY, JSON.stringify(u)); else localStorage.removeItem(UCET_KEY); } catch (e) { } };
 
   // ================= navigácia =================
@@ -166,10 +185,12 @@
     var u = PG.ucet();
     if (!u) return; // necháme statický odkaz „Prihlásiť sa"
     var jeVel = u.rola === "velitel";
+    var neak = PG.jeNeaktivny(u.neaktivny_do);
     var menuId = "pg-acc-menu";
     var tl = PG.el("button", { "class": "acc__btn", attrs: { type: "button", "aria-haspopup": "true", "aria-expanded": "false", "aria-controls": menuId } }, [
       PG.avatar(u.avatar, u.nick, "acc__av"),
-      PG.el("span", { "class": "acc__nick", text: u.nick || "Člen" }),
+      PG.meno(u.nick || "Člen", u.prezyvka, "acc__nick"),
+      neak ? PG.el("span", { "class": "acc__off", text: "Neaktívny", attrs: { title: "Nahlásená neaktivita do " + PG.datum(u.neaktivny_do) } }) : null,
       PG.el("span", { "class": "acc__chev", text: "▾", attrs: { "aria-hidden": "true" } })
     ]);
     var polozky = [
@@ -178,6 +199,7 @@
     ];
     var menu = PG.el("div", { "class": "acc__menu", hidden: true, attrs: { id: menuId } }, [
       PG.el("div", { "class": "acc__label", text: "Členská zóna" }),
+      neak ? PG.el("a", { "class": "acc__item acc__item--off", text: "Neaktívny do " + PG.datum(u.neaktivny_do), attrs: { href: "clenska-zona.html#profil" } }) : null,
       polozky.map(function (p) { return PG.el("a", { "class": "acc__item", text: p[0], attrs: { href: p[1] } }); }),
       jeVel ? PG.el("a", { "class": "acc__item acc__item--admin", text: "⚙ Veliteľské rozhranie", attrs: { href: "admin.html" } }) : null,
       PG.el("a", { "class": "acc__item acc__item--out", text: "Odhlásiť sa", attrs: { href: "clenska-zona.html#odhlasit" } })

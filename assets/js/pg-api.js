@@ -121,7 +121,9 @@
     var v = await PG.volaj("over-clenstvo", { discord_id: discordId });
     if (!v || v.error) { if (!(v && v.vyprsalo)) brana("chyba"); return null; }
     if (!v.je_clen) { PG.ulozUcet(null); brana("nie-clen"); return null; }
-    var ucet = { nick: String(v.nick || ""), avatar: PG.imgUrl(v.avatar_url), rola: v.je_velitel ? "velitel" : "clen" };
+    var stary = PG.ucet() || {};
+    var ucet = { nick: String(v.nick || ""), avatar: PG.imgUrl(v.avatar_url), rola: v.je_velitel ? "velitel" : "clen",
+      prezyvka: stary.prezyvka || "", neaktivny_do: stary.neaktivny_do || null }; // prezývku a neaktivitu doplní členská zóna
     PG.ulozUcet(ucet);
     PG.obnovNav();
     if (potreba === "velitel" && ucet.rola !== "velitel") { brana("nie-velitel"); return null; }

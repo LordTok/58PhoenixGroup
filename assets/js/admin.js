@@ -17,7 +17,7 @@
   // =================== KARTY ČLENOV ===================
   function vykresliZoznam() {
     var q = ($("#ad-hladaj").value || "").trim().toLowerCase(), box = $("#ad-zoznam");
-    var z = CLENOVIA.filter(function (c) { return !q || meno(c).toLowerCase().indexOf(q) > -1; });
+    var z = CLENOVIA.filter(function (c) { return !q || (meno(c) + " " + (c.prezyvka || "")).toLowerCase().indexOf(q) > -1; });
     if (!z.length) return PG.prazdne(box, q ? "Nikoho takého nenachádzam." : "Žiadni členovia.");
     PG.vypln(box, z.map(function (c) {
       return el("button", {
@@ -25,7 +25,7 @@
         on: { click: function () { vyberClena(c.id); } }
       }, [
         el("img", { attrs: { src: PG.hodImg(c.hodnost), alt: "" } }),
-        el("span", null, [el("b", { text: meno(c) }), el("small", { text: (c.hodnost || "—") + (c.status && c.status !== "Aktívny" ? " · " + c.status : "") + (c.je_velitel ? " · veliteľ" : "") })])
+        el("span", null, [el("b", null, PG.meno(meno(c), c.prezyvka)), el("small", { text: (c.hodnost || "—") + (c.status && c.status !== "Aktívny" ? " · " + c.status : "") + (c.je_velitel ? " · veliteľ" : "") })])
       ]);
     }));
   }
@@ -58,15 +58,28 @@
       el("div", { "class": "prof__av" }, PG.imgUrl(c.avatar_url) ? el("img", { attrs: { src: PG.imgUrl(c.avatar_url), alt: "", referrerpolicy: "no-referrer" } }) : String(c.nick || "?").charAt(0).toUpperCase()),
       el("div", null, [
         el("div", { "class": "eyebrow", text: "Karta člena" }),
-        el("h2", { text: c.nick || "" }),
+        el("h2", null, PG.meno(c.nick, c.prezyvka)),
         el("div", { "class": "prof__sub" }, [
           el("img", { attrs: { src: PG.hodImg(c.hodnost), alt: "" } }),
           el("span", { text: c.hodnost || "—" }),
           c.vstup ? el("span", { "class": "muted", text: "· v jednotke od " + PG.datum(c.vstup, { month: "2-digit", year: "numeric" }) }) : null,
           c.je_velitel ? el("span", { "class": "pill pill--cmd", text: "Veliteľ" }) : null
-        ])
+        ]),
+        c.prezyvka ? el("div", { "class": "row", attrs: { "data-mt": "" } }, el("button", {
+          "class": "btn btn--sm btn--danger", text: "Vymazať prezývku", attrs: { type: "button" },
+          on: { click: function (e) { zmazPrezyvku(c, e.currentTarget); } }
+        })) : null
       ])
     ]);
+  }
+  async function zmazPrezyvku(c, btn) {
+    if (!(await PG.potvrd("Vymazať prezývku „" + c.prezyvka + "“ člena " + (c.nick || "") + "? Zapíše sa do záznamu aktivity.", { text: "Vymazať", nebezpecne: true }))) return;
+    PG.zaneprazdni(btn, true);
+    var v = await PG.volaj("sprava-profilu", { akcia: "zmazat_prezyvku", clenId: c.id });
+    PG.zaneprazdni(btn, false);
+    if (!ok(v, "Prezývku sa nepodarilo vymazať")) return;
+    c.prezyvka = ""; vykresliZoznam(); if (AKT === c.id) vykresliHlavu(c);
+    PG.toast("Prezývka vymazaná."); nacitane.log = false;
   }
   function naplnFormy() {
     var f = $("#ad-zakladne");
