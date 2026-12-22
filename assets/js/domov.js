@@ -11,7 +11,17 @@
     var velke = window.matchMedia && window.matchMedia("(min-width: 900px)").matches;
     if (sporne || pokoj || !velke) return;
     v.hidden = false; v.preload = "auto";
-    var p = v.play(); if (p && p.catch) p.catch(function () { v.hidden = true; });
+    // WCAG 2.2.2: pohyb, ktorý sa spustí sám a trvá dlhšie ako 5 s, musí ísť zastaviť
+    var tl = PG.$("[data-promo-pauza]");
+    var stav = function () {
+      if (!tl) return;
+      tl.textContent = v.paused ? "Prehrať video" : "Pozastaviť video"; // mení sa popis, nie aria-pressed
+    };
+    if (tl) tl.addEventListener("click", function () { if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () { }); } else v.pause(); });
+    v.addEventListener("play", stav); v.addEventListener("pause", stav);
+    var p = v.play();
+    if (p && p.then) p.then(function () { if (tl) { tl.hidden = false; stav(); } }, function () { v.hidden = true; });
+    else if (tl) { tl.hidden = false; stav(); }
   })();
 
   // --- najbližšia misia (verejná funkcia, bez prihlásenia) ---

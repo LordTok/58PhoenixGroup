@@ -85,7 +85,6 @@
     PG.vypln(gateAkcie, T[2].length ? PG.el("div", { "class": "row gate__row" }, T[2]) : null);
     var f = PG.$("button, a", gateAkcie); if (f) f.focus();
   }
-  PG.brana = brana;
 
   var uzVyprsalo = false;
   function vyprsalo() {
@@ -105,7 +104,7 @@
   PG.odhlas = async function () {
     try { var k = PG.klient(); if (k) await k.auth.signOut(); } catch (e) { }
     PG.ulozUcet(null);
-    try { localStorage.removeItem("pg58_auth"); localStorage.removeItem("pg_rola"); sessionStorage.clear(); } catch (e) { }
+    try { localStorage.removeItem("pg58_auth"); sessionStorage.clear(); } catch (e) { }
     location.href = "index.html";
   };
 
@@ -119,12 +118,10 @@
     brana("overujem");
     var s = await relacia();
     if (!s) { PG.ulozUcet(null); PG.obnovNav(); brana("login"); return null; }
-    var ident = (s.user.identities || []).filter(function (x) { return x.provider === "discord"; })[0];
-    var discordId = ident ? ident.id : (s.user.user_metadata || {}).provider_id;
-    if (!discordId) { brana("login"); return null; }
-    // identitu si server berie z prihlasovacieho tokenu, nie z tela požiadavky (1.2.1)
+    // relácia bez Discord identity → znova prihlásiť; identitu aj tak berie server len z tokenu (1.2.3)
+    if (!(s.user.identities || []).some(function (x) { return x.provider === "discord"; })) { brana("login"); return null; }
     var v = await PG.volaj("over-clenstvo", sDatami ? { s_datami: true } : {});
-    if (!v || v.error) { if (!(v && v.vyprsalo)) brana("chyba"); return null; }
+    if (!v || v.error) { if (!(v && v.vyprsalo)) brana("chyba", v && v.error ? PG.chybaText(v) : ""); return null; }
     if (!v.je_clen) { PG.ulozUcet(null); brana("nie-clen"); return null; }
     var stary = PG.ucet() || {};
     var ucet = { nick: String(v.nick || ""), avatar: PG.imgUrl(v.avatar_url), rola: v.je_velitel ? "velitel" : "clen",

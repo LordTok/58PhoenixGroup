@@ -48,9 +48,18 @@
     var jePr = m.moj_stav === "prihlaseny", jeOs = m.moj_stav === "ospravedlneny";
     var b1 = el("button", { "class": "btn btn--sm" + (jePr ? " is-on" : " btn--ghost"), text: jePr ? "✓ Zúčastním sa" : "Zúčastním sa", attrs: { type: "button", "aria-pressed": String(jePr) } });
     var b2 = el("button", { "class": "btn btn--sm" + (jeOs ? " is-on-warn" : " btn--ghost"), text: jeOs ? "✓ Ospravedlnený" : "Ospravedlním sa", attrs: { type: "button", "aria-pressed": String(jeOs) } });
-    b1.addEventListener("click", async function () { if (await prihlas(m.id, jePr ? "odhlasit" : "prihlasit", b1)) poZmene(); });
-    b2.addEventListener("click", async function () { if (await prihlas(m.id, jeOs ? "odhlasit" : "ospravedlnit", b2)) poZmene(); });
-    return el("div", { "class": "row" }, [b1, b2]);
+    var skup = el("div", { "class": "row", attrs: { role: "group", "aria-label": "Účasť na misii " + (m.nazov || "") } }, [b1, b2]);
+    var bezi = false;
+    var klik = async function (akcia, btn, druhy) {
+      if (bezi) return; bezi = true;
+      skup.setAttribute("aria-busy", "true"); druhy.disabled = true;
+      var ok = await prihlas(m.id, akcia, btn);
+      druhy.disabled = false; skup.removeAttribute("aria-busy"); bezi = false;
+      if (ok) poZmene();
+    };
+    b1.addEventListener("click", function () { klik(jePr ? "odhlasit" : "prihlasit", b1, b2); });
+    b2.addEventListener("click", function () { klik(jeOs ? "odhlasit" : "ospravedlnit", b2, b1); });
+    return skup;
   }
 
   // ---------- NÁSTENKA ----------
@@ -73,7 +82,7 @@
       el("div", { "class": "mission__in" }, [
         el("div", { "class": "mission__meta" }, [
           el("span", { "class": "mission__when", text: PG.typNazov(nb.typ) + " · " + PG.denCas(t, true) }),
-          el("span", { "class": "countdown num", attrs: { "data-odpocet": isNaN(t) ? "" : t.toISOString() }, text: PG.odpocet(t.getTime()) ? "o " + PG.odpocet(t.getTime()) : "prebieha" })
+          el("span", { "class": "countdown num", attrs: { role: "timer", "aria-live": "off", "data-odpocet": isNaN(t) ? "" : t.toISOString() }, text: PG.odpocet(t.getTime()) ? "o " + PG.odpocet(t.getTime()) : "prebieha" })
         ]),
         el("h2", { text: nb.nazov || "" }),
         nb.brief ? el("p", { text: nb.brief }) : null,
@@ -155,7 +164,6 @@
   function vykresliProfilHlavu() {
     var p = PROFIL || {}, v = PREHLAD || {};
     var hod = p.hodnost || v.hodnost || "";
-    var vstup = p.vstup ? new Date(p.vstup) : null;
     var neak = v.neaktivita && PG.jeNeaktivny(v.neaktivita["do"]) ? v.neaktivita : null;
     var bg = PG.pozadieUrl(p.profil_pozadie);
     var box = $("#cz-prof");
@@ -172,7 +180,7 @@
         el("div", { "class": "prof__sub" }, [
           hod ? el("img", { attrs: { src: PG.hodImg(hod), alt: "" } }) : null,
           el("span", { text: hod || "bez hodnosti" }),
-          vstup && !isNaN(vstup) ? el("span", { "class": "muted", text: "· v jednotke od " + String(vstup.getMonth() + 1).padStart(2, "0") + "/" + vstup.getFullYear() }) : null,
+          p.vstup ? el("span", { "class": "muted", text: "· v jednotke od " + PG.datum(p.vstup, { month: "2-digit", year: "numeric" }) }) : null,
           UCET && UCET.rola === "velitel" ? el("span", { "class": "pill pill--cmd", text: "Veliteľ" }) : null
         ]),
         neak ? el("div", { "class": "prof__sub prof__offline", text: "Nahlásená neaktivita do " + PG.datum(neak["do"]) + " — z misií si automaticky ospravedlnený." }) : null
@@ -248,7 +256,7 @@
     if (!vyc.length) return PG.prazdne(box, "Zatiaľ žiadne kvalifikácie — absolvuj výcvik.");
     PG.vypln(box, el("div", { "class": "badges" }, vyc.map(function (x) {
       var kod = PG.kod(x.kod), ur = PG.uroven(x.uroven), nazov = PG.vycNazov(kod);
-      var img = el("img", { attrs: { src: "assets/odznaky/odznak-" + kod + "-" + ur + ".png", alt: "", loading: "lazy" } });
+      var img = el("img", { attrs: { src: "assets/odznaky/odznak-" + kod + "-" + ur + ".webp", alt: "", loading: "lazy" } });
       var ph = el("span", { "class": "badge__ph", text: kod.toUpperCase(), hidden: true });
       img.addEventListener("error", function () { img.hidden = true; ph.hidden = false; });
       return el("div", { "class": "badge" }, [img, ph, el("b", { text: nazov }), el("small", { text: ur })]);
@@ -297,14 +305,13 @@
         el("div", { "class": "row", attrs: { "data-mt": "" } }, zrus)
       ]);
     }
-    var dnes = new Date(); dnes.setMinutes(dnes.getMinutes() - dnes.getTimezoneOffset());
     var f = el("form", { "class": "stack" }, [
-      el("p", { "class": "small muted", text: "Ideš na dovolenku alebo nemáš čas? Nahlás neaktivitu — z misií v tom čase budeš automaticky ospravedlnený a zapíše sa aj do Discord #log." }),
+      el("p", { "class": "small muted", text: "Ideš na dovolenku alebo nemáš čas? Nahlás neaktivitu — z misií v tom čase budeš automaticky ospravedlnený. Do Discord #log ide len dátum; dôvod vidíš ty a velitelia vo veliteľskom rozhraní. Zdravotné podrobnosti sem radšej nepíš." }),
       el("label", { "class": "field" }, [el("span", { text: "Neaktívny do" }), el("input", {
-        "class": "input", attrs: { type: "date", name: "do", required: true, min: dnes.toISOString().slice(0, 10) },
+        "class": "input", attrs: { type: "date", name: "do", required: true, min: PG.dnesBA() },
         on: { click: function (e) { try { if (e.currentTarget.showPicker) e.currentTarget.showPicker(); } catch (x) { /* staršie prehliadače: ikonka */ } } }
       })]),
-      el("label", { "class": "field" }, [el("span", { text: "Dôvod (nepovinné)" }), el("input", { "class": "input", attrs: { name: "dovod", maxlength: 200 } })]),
+      el("label", { "class": "field" }, [el("span", { text: "Dôvod (nepovinné, vidia ho velitelia)" }), el("input", { "class": "input", attrs: { name: "dovod", maxlength: 200 } })]),
       el("div", { "class": "row" }, el("button", { "class": "btn btn--sm btn--accent", text: "Nahlásiť neaktivitu", attrs: { type: "submit" } }))
     ]);
     f.addEventListener("submit", async function (e) {
@@ -346,7 +353,7 @@
 
   // ---------- ČLENOVIA ----------
   function riadokClena(m) {
-    var neak = m.neaktivny_do && new Date(m.neaktivny_do).getTime() > Date.now();
+    var neak = PG.jeNeaktivny(m.neaktivny_do);
     return el("div", { "class": "roster__row", attrs: { role: "row" } }, [
       PG.avatar(m.avatar_url, m.nick),
       el("div", { "class": "roster__who", attrs: { role: "cell" } }, [
@@ -383,15 +390,6 @@
     var meta = [];
     if (archiv && m.modpack) meta.push("Modpack: " + m.modpack);
     if (m.pocet_prihlasenych !== undefined && m.pocet_prihlasenych !== null) meta.push((archiv ? "Prihlásených bolo: " : "Prihlásených: ") + m.pocet_prihlasenych);
-    var ucastnici = null;
-    if (archiv && m.ucastnici && m.ucastnici.length) {
-      var sk = function (s) { return m.ucastnici.filter(function (x) { return x.stav === s; }).map(function (x) { return x.nick; }); };
-      var dor = sk("dorazil"), osp = sk("osprav");
-      ucastnici = el("div", { "class": "who" }, [
-        el("div", null, [el("b", { "class": "c-ok", text: "Dorazili (" + dor.length + "): " }), dor.join(", ") || "—"]),
-        osp.length ? el("div", null, [el("b", { "class": "c-warn", text: "Ospravedlnení (" + osp.length + "): " }), osp.join(", ")]) : null
-      ]);
-    }
     var bg = PG.pozadieUrl(m.pozadie);
     return el("article", { "class": "ev ev--" + PG.kod(m.typ || "misia") + (bg ? " ev--bg" : "") }, [
       bg ? el("img", { "class": "ev__bg", attrs: { src: bg, alt: "", loading: "lazy" } }) : null,
@@ -400,7 +398,6 @@
       m.brief ? el("p", { text: m.brief }) : null,
       archiv ? null : PG.infoMisie(m),
       meta.length ? el("div", { "class": "ev__meta", text: meta.join(" · ") }) : null,
-      ucastnici,
       archiv ? null : tlacidlaPrihlasenia(m, function () { nacitajKalendar(); nacitajPrehlad(); })
     ]);
   }

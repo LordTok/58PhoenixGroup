@@ -76,12 +76,37 @@
   };
 
   // ================= formátovanie =================
+  // Všetky časy sa zobrazujú a zadávajú v čase SR/ČR (rovnako ako na Discorde), nie podľa zóny prehliadača.
+  var ZONA = "Europe/Bratislava";
+  PG.ZONA = ZONA;
   function d(x) { var t = x instanceof Date ? x : new Date(x); return isNaN(t) ? null : t; }
-  PG.datum = function (x, opt) { var t = d(x); return t ? t.toLocaleDateString("sk-SK", opt || { day: "numeric", month: "numeric", year: "numeric" }) : "—"; };
-  PG.cas = function (x) { var t = d(x); return t ? t.toLocaleTimeString("sk-SK", { hour: "2-digit", minute: "2-digit" }) : ""; };
+  function sZonou(opt) { var o = {}; Object.keys(opt).forEach(function (k) { o[k] = opt[k]; }); o.timeZone = ZONA; return o; }
+  PG.datum = function (x, opt) { var t = d(x); return t ? t.toLocaleDateString("sk-SK", sZonou(opt || { day: "numeric", month: "numeric", year: "numeric" })) : "—"; };
+  PG.cas = function (x) { var t = d(x); return t ? t.toLocaleTimeString("sk-SK", sZonou({ hour: "2-digit", minute: "2-digit" })) : ""; };
   PG.denCas = function (x, dlhy) {
     var t = d(x); if (!t) return "";
-    return t.toLocaleDateString("sk-SK", { weekday: dlhy ? "long" : "short", day: "numeric", month: "numeric" }) + " · " + PG.cas(t);
+    return t.toLocaleDateString("sk-SK", sZonou({ weekday: dlhy ? "long" : "short", day: "numeric", month: "numeric" })) + " · " + PG.cas(t);
+  };
+  // časti dátumu a času v SR/ČR: { y, m, d, h, mi }
+  function castiBA(t) {
+    var o = {};
+    new Intl.DateTimeFormat("en-GB", { timeZone: ZONA, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(t).forEach(function (p) { o[p.type] = p.value; });
+    return { y: o.year, m: o.month, d: o.day, h: o.hour === "24" ? "00" : o.hour, mi: o.minute };
+  }
+  // dnešný dátum v SR/ČR ako "YYYY-MM-DD" (pre <input type="date">)
+  PG.dnesBA = function () { var c = castiBA(new Date()); return c.y + "-" + c.m + "-" + c.d; };
+  // ISO čas → hodnota pre <input type="datetime-local"> v čase SR/ČR
+  PG.vstupBA = function (x) { var t = d(x); if (!t) return ""; var c = castiBA(t); return c.y + "-" + c.m + "-" + c.d + "T" + c.h + ":" + c.mi; };
+  // hodnota z <input type="datetime-local"> (čas SR/ČR) → Date; null pri neplatnom vstupe
+  PG.zVstupuBA = function (s) {
+    var m = String(s || "").match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    if (!m) return null;
+    var ciel = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+    var posun = function (ms) { var c = castiBA(new Date(ms)); return Date.UTC(+c.y, +c.m - 1, +c.d, +c.h, +c.mi) - ms; };
+    var t = ciel - posun(ciel);
+    t = ciel - posun(t); // druhý krok kvôli prechodu letného času
+    return isNaN(t) ? null : new Date(t);
   };
   PG.odpocet = function (cielMs) {
     var r = cielMs - Date.now();
@@ -186,10 +211,9 @@
       return href ? PG.el("a", { text: text + " ↗", attrs: { href: href, target: "_blank", rel: "noopener noreferrer" } }) : PG.el("span", { text: text });
     };
     var mp = [];
-    if (m.modpack_engine !== false && (m.modpack_era !== undefined || /engine/i.test(m.modpack || ""))) mp.push(odkaz("Engine", PG.MODPACKY.engine[1]));
+    if (m.modpack_engine !== false) mp.push(odkaz("Engine", PG.MODPACKY.engine[1]));
     if (m.modpack_era === "iny" && m.modpack_url) mp.push(odkaz("Iný modpack", m.modpack_url));
     else if (m.modpack_era && PG.MODPACKY[m.modpack_era]) mp.push(odkaz(PG.MODPACKY[m.modpack_era][0], PG.MODPACKY[m.modpack_era][1]));
-    else if (m.modpack_era === undefined && /moderna/i.test(m.modpack || "")) mp.push(odkaz("Moderna", PG.MODPACKY.moderna[1]));
     var deti = [];
     if (mp.length) {
       deti.push(PG.el("span", { "class": "minfo__k", text: "Modpack" }));

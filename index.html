@@ -8,18 +8,21 @@
 <meta name="robots" content="index,follow">
 <title>58. Phoenix Group — Arma 3 MILSIM komunita</title>
 <meta name="description" content="Česko-slovenská Arma 3 MILSIM jednotka, ktorá replikuje slovenskú armádu. Každú sobotu ďalšia kapitola súvislej príbehovej kampane. Pridaj sa na Discord.">
+<link rel="canonical" href="https://lordtok.github.io/58PhoenixGroup/">
 <meta name="theme-color" content="#0a0b0d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="58. Phoenix Group">
 <meta property="og:title" content="58. Phoenix Group — Arma 3 MILSIM komunita">
 <meta property="og:description" content="Česko-slovenská Arma 3 MILSIM jednotka, ktorá replikuje slovenskú armádu. Každú sobotu ďalšia kapitola súvislej príbehovej kampane. Pridaj sa na Discord.">
+<meta property="og:url" content="https://lordtok.github.io/58PhoenixGroup/">
 <meta property="og:image" content="https://lordtok.github.io/58PhoenixGroup/assets/img/og-nahlad.jpg">
+<meta property="og:image:alt" content="Nástup jednotky 58. Phoenix Group pri vozidlách a vrtuľníku v hre Arma 3">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/Oswald-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/pg.css?v=1.2.2">
-<script src="assets/js/config.js?v=1.2.2"></script>
-<script src="assets/js/pg-core.js?v=1.2.2"></script>
+<link rel="stylesheet" href="assets/css/pg.css?v=1.2.3">
+<script src="assets/js/config.js?v=1.2.3"></script>
+<script src="assets/js/pg-core.js?v=1.2.3"></script>
 </head>
 <body>
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
@@ -41,6 +44,7 @@
   <video class="hero__media" data-promo muted loop playsinline preload="none" poster="assets/media/promo-poster.webp" aria-hidden="true" hidden>
     <source src="assets/media/promo.mp4" type="video/mp4">
   </video>
+  <button class="hero__pause" type="button" data-promo-pauza hidden>Pozastaviť video</button>
   <span class="hero__shade"></span>
   <div class="hero__in">
     <div class="eyebrow eyebrow--light">Rise up to fire</div>
@@ -54,11 +58,11 @@
   <a class="hero__cue" href="#onas">Zisti viac<span aria-hidden="true">▾</span></a>
 </section>
 
-<div class="mbar" aria-live="polite">
+<div class="mbar">
   <span class="mbar__label">Najbližšia misia</span>
   <span class="mbar__date" data-misia-datum>Sobota · 15:30</span>
   <span class="mbar__name" data-misia-nazov>Pravidelná príbehová misia</span>
-  <span class="mbar__count num" data-misia-odpocet></span>
+  <span class="mbar__count num" data-misia-odpocet role="timer" aria-live="off"></span>
 </div>
 
 <nav class="subnav" aria-label="Sekcie stránky"><div class="subnav__in">
@@ -372,6 +376,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/domov.js?v=1.2.2"></script>
+<script src="assets/js/domov.js?v=1.2.3"></script>
 </body>
 </html>

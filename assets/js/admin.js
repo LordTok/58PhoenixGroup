@@ -12,6 +12,14 @@
     if (v.discord && v.discord.ok === false) PG.toast("Uložené v DB, ale Discord sa nezmenil (" + (v.discord.detail || "?") + ").", true);
     return true;
   }
+  // F9: prekreslenie bez straty fokusu (prvky nesú data-k)
+  function sFokusom(box, kresli) {
+    var a = document.activeElement, k = a && box && box.contains(a) ? a.getAttribute("data-k") : null;
+    kresli();
+    if (!k) return;
+    var n = PG.$$("[data-k]", box).filter(function (x) { return x.getAttribute("data-k") === k; })[0];
+    if (n) n.focus();
+  }
   function meno(c) { var i = PG.HODNOSTI.indexOf(c.hodnost); return (i > -1 ? PG.HOD_SKR[i] + " " : "") + (c.nick || ""); }
 
   // =================== KARTY ČLENOV ===================
@@ -19,15 +27,15 @@
     var q = ($("#ad-hladaj").value || "").trim().toLowerCase(), box = $("#ad-zoznam");
     var z = CLENOVIA.filter(function (c) { return !q || (meno(c) + " " + (c.prezyvka || "")).toLowerCase().indexOf(q) > -1; });
     if (!z.length) return PG.prazdne(box, q ? "Nikoho takého nenachádzam." : "Žiadni členovia.");
-    PG.vypln(box, z.map(function (c) {
+    sFokusom(box, function () { PG.vypln(box, z.map(function (c) {
       return el("button", {
-        "class": "mitem", attrs: { type: "button", role: "listitem", "aria-current": String(c.id === AKT) },
+        "class": "mitem", attrs: { type: "button", role: "listitem", "aria-current": String(c.id === AKT), "data-k": "c" + c.id },
         on: { click: function () { vyberClena(c.id); } }
       }, [
         el("img", { attrs: { src: PG.hodImg(c.hodnost), alt: "" } }),
         el("span", null, [el("b", null, PG.meno(meno(c), c.prezyvka)), el("small", { text: (c.hodnost || "—") + (c.status && c.status !== "Aktívny" ? " · " + c.status : "") + (c.je_velitel ? " · veliteľ" : "") })])
       ]);
-    }));
+    })); });
   }
   async function nacitajClenov() {
     PG.nacitavam($("#ad-zoznam"), "Načítavam členov");
@@ -49,8 +57,9 @@
     var v = await PG.volaj("nacitaj-clena-admin", { clenId: id });
     if (AKT !== id) return; // medzitým klikol na iného
     if (!v || v.error || !v.clen) { chyba.textContent = "Kartu sa nepodarilo načítať: " + PG.chybaText(v || {}); chyba.hidden = false; return; }
-    KARTA = { hodnost: v.clen.hodnost || c.hodnost, status: v.clen.status || c.status || "Aktívny", xp: Number(v.clen.xp) || 0, vycviky: v.clen.vycviky || {} };
+    KARTA = { id: id, hodnost: v.clen.hodnost || c.hodnost, status: v.clen.status || c.status || "Aktívny", xp: Number(v.clen.xp) || 0, vycviky: v.clen.vycviky || {} };
     c.hodnost = KARTA.hodnost; c.status = KARTA.status;
+    c.neaktivny_do = v.clen.neaktivny_do || null; c.neaktivita_dovod = v.clen.neaktivita_dovod || "";
     vykresliHlavu(c); naplnFormy(); vykresliOdznaky();
   }
   function vykresliHlavu(c) {
@@ -65,6 +74,10 @@
           c.vstup ? el("span", { "class": "muted", text: "· v jednotke od " + PG.datum(c.vstup, { month: "2-digit", year: "numeric" }) }) : null,
           c.je_velitel ? el("span", { "class": "pill pill--cmd", text: "Veliteľ" }) : null
         ]),
+        PG.jeNeaktivny(c.neaktivny_do) ? el("div", { "class": "prof__sub prof__offline" }, [
+          el("span", { "class": "pill pill--off pill--xs", text: "Neaktívny do " + PG.datum(c.neaktivny_do) }),
+          c.neaktivita_dovod ? el("span", { text: "Dôvod: " + c.neaktivita_dovod }) : (c.neaktivita_dovod === "" ? el("span", { "class": "muted", text: "bez uvedeného dôvodu" }) : null)
+        ]) : null,
         c.prezyvka ? el("div", { "class": "row", attrs: { "data-mt": "" } }, el("button", {
           "class": "btn btn--sm btn--danger", text: "Vymazať prezývku", attrs: { type: "button" },
           on: { click: function (e) { zmazPrezyvku(c, e.currentTarget); } }
@@ -90,7 +103,7 @@
   function initFormy() {
     $("#ad-zakladne").addEventListener("submit", async function (e) {
       e.preventDefault(); if (!KARTA || !AKT) return;
-      var f = e.currentTarget, nh = f.hodnost.value, ns = f.status.value, id = AKT;
+      var f = e.currentTarget, nh = f.hodnost.value, ns = f.status.value, id = AKT, k = KARTA;
       if (nh === KARTA.hodnost && ns === KARTA.status) return PG.toast("Žiadna zmena.");
       if (nh !== KARTA.hodnost) {
         var vyssia = PG.HODNOSTI.indexOf(nh) > PG.HODNOSTI.indexOf(KARTA.hodnost);
@@ -98,68 +111,75 @@
       }
       var b = $("button[type=submit]", f); PG.zaneprazdni(b, true, "Ukladám…");
       var chyby = 0;
-      if (nh !== KARTA.hodnost) { if (ok(await PG.volaj("uloz-clena-admin", { clenId: id, akcia: "hodnost", hodnost: nh }), "Hodnosť sa neuložila")) KARTA.hodnost = nh; else chyby++; }
-      if (ns !== KARTA.status) { if (ok(await PG.volaj("uloz-clena-admin", { clenId: id, akcia: "status", status: ns }), "Status sa neuložil")) KARTA.status = ns; else chyby++; }
+      if (nh !== k.hodnost) { if (ok(await PG.volaj("uloz-clena-admin", { clenId: id, akcia: "hodnost", hodnost: nh }), "Hodnosť sa neuložila")) k.hodnost = nh; else chyby++; }
+      if (ns !== k.status) { if (ok(await PG.volaj("uloz-clena-admin", { clenId: id, akcia: "status", status: ns }), "Status sa neuložil")) k.status = ns; else chyby++; }
       PG.zaneprazdni(b, false);
-      var c = clen(id); if (c) { c.hodnost = KARTA.hodnost; c.status = KARTA.status; }
+      var c = clen(id); if (c) { c.hodnost = k.hodnost; c.status = k.status; }
       vykresliZoznam(); if (c && AKT === id) { vykresliHlavu(c); naplnFormy(); }
       if (!chyby) PG.toast("Zmeny uložené.");
       nacitane.log = false;
     });
     $("#ad-xp").addEventListener("submit", async function (e) {
       e.preventDefault(); if (!KARTA || !AKT) return;
-      var f = e.currentTarget, nove = parseInt(f.xp.value, 10), dovod = f.dovod.value.trim();
+      var f = e.currentTarget, nove = parseInt(f.xp.value, 10), dovod = f.dovod.value.trim(), id = AKT, k = KARTA;
       if (!isFinite(nove)) return PG.chyba("Zadaj celé číslo.");
       if (nove === KARTA.xp) return PG.toast("XP je bez zmeny.");
       var b = $("button[type=submit]", f); PG.zaneprazdni(b, true, "Ukladám…");
-      var v = await PG.volaj("uloz-clena-admin", { clenId: AKT, akcia: "xp", xp: nove, dovod: dovod });
+      var v = await PG.volaj("uloz-clena-admin", { clenId: id, akcia: "xp", xp: nove, dovod: dovod });
       PG.zaneprazdni(b, false);
-      if (!ok(v, "XP sa neuložilo")) { f.xp.value = KARTA.xp; return; }
-      KARTA.xp = nove; f.dovod.value = "";
+      if (!ok(v, "XP sa neuložilo")) { if (AKT === id) f.xp.value = k.xp; return; }
+      k.xp = nove; if (AKT === id) f.dovod.value = "";
       PG.toast("XP uložené" + (dovod ? " (dôvod zapísaný do záznamu)." : "."));
       nacitane.log = false; nacitane.xp = false;
     });
   }
+  var BEZI = {}; // "clenId:kod" → prebieha uloženie výcviku
   function vykresliOdznaky() {
     if (!KARTA) return;
-    PG.vypln($("#ad-odznaky"), PG.VYCVIKY.map(function (vc) {
+    var box = $("#ad-odznaky");
+    sFokusom(box, function () { PG.vypln(box, PG.VYCVIKY.map(function (vc) {
       var kod = vc[0], nazov = vc[1], ma = KARTA.vycviky[kod] ? PG.uroven(KARTA.vycviky[kod]) : null;
-      var obr = ma || "zlato";
-      return el("div", { "class": "bcell" + (ma ? " has" : "") }, [
+      var obr = ma || "zlato", bezi = !!BEZI[KARTA.id + ":" + kod];
+      return el("div", { "class": "bcell" + (ma ? " has" : ""), attrs: { "aria-busy": bezi ? "true" : false } }, [
         el("button", {
-          "class": "bcell__toggle", attrs: { type: "button", "aria-pressed": String(!!ma), "aria-label": (ma ? "Odobrať" : "Udeliť") + " výcvik " + nazov },
+          "class": "bcell__toggle", attrs: { type: "button", "data-k": "v" + kod, "aria-pressed": String(!!ma), "aria-label": (ma ? "Odobrať" : "Udeliť") + " výcvik " + nazov },
           on: { click: function () { prepniVycvik(kod, nazov); } }
         }, [obrazokOdznaku(kod, obr), el("span", { "class": "bcell__mark", text: ma ? "✓" : "+", attrs: { "aria-hidden": "true" } })]),
         el("span", { text: nazov }),
         el("div", { "class": "lvls", attrs: { role: "group", "aria-label": "Úroveň: " + nazov } }, PG.UROVNE.map(function (u) {
           return el("button", {
-            text: u.charAt(0).toUpperCase() + u.slice(1), attrs: { type: "button", "aria-pressed": String(ma === u), disabled: !ma },
+            text: u.charAt(0).toUpperCase() + u.slice(1), attrs: { type: "button", "data-k": "l" + kod + u, "aria-pressed": String(ma === u), disabled: !ma },
             on: { click: function () { if (ma !== u) ulozVycvik(kod, u, ma); } }
           });
         }))
       ]);
-    }));
+    })); });
   }
   // chýbajúca grafika odznaku → textová náhrada s kódom výcviku
   function obrazokOdznaku(kod, ur) {
-    var img = el("img", { attrs: { src: "assets/odznaky/odznak-" + kod + "-" + ur + ".png", alt: "", loading: "lazy" } });
+    var img = el("img", { attrs: { src: "assets/odznaky/odznak-" + kod + "-" + ur + ".webp", alt: "", loading: "lazy" } });
     img.addEventListener("error", function () { img.replaceWith(el("span", { "class": "badge__ph bcell__ph", text: kod.toUpperCase() })); });
     return img;
   }
   async function prepniVycvik(kod, nazov) {
+    if (!KARTA || BEZI[KARTA.id + ":" + kod]) return;
     var povodna = KARTA.vycviky[kod] || null;
     if (povodna && !(await PG.potvrd("Odobrať výcvik „" + nazov + "“?", { text: "Odobrať", nebezpecne: true }))) return;
     ulozVycvik(kod, povodna ? null : "bronz", povodna);
   }
   async function ulozVycvik(kod, nova, povodna) {
-    var id = AKT;
-    if (nova) KARTA.vycviky[kod] = nova; else delete KARTA.vycviky[kod];
+    var k = KARTA; if (!k) return;
+    var kluc = k.id + ":" + kod;
+    if (BEZI[kluc]) return; // predchádzajúci klik ešte beží
+    BEZI[kluc] = true;
+    if (nova) k.vycviky[kod] = nova; else delete k.vycviky[kod];
     vykresliOdznaky();
-    var v = await PG.volaj("uloz-clena-admin", { clenId: id, akcia: "vycvik", vycvik: kod, uroven: nova });
-    if (!ok(v, "Výcvik sa neuložil")) {
-      if (AKT === id && KARTA) { if (povodna) KARTA.vycviky[kod] = povodna; else delete KARTA.vycviky[kod]; vykresliOdznaky(); }
-      return;
-    }
+    var v = await PG.volaj("uloz-clena-admin", { clenId: k.id, akcia: "vycvik", vycvik: kod, uroven: nova });
+    delete BEZI[kluc];
+    var uspech = ok(v, "Výcvik sa neuložil");
+    if (!uspech) { if (povodna) k.vycviky[kod] = povodna; else delete k.vycviky[kod]; }
+    if (KARTA === k) vykresliOdznaky();
+    if (!uspech) return;
     if (!(v.discord && v.discord.ok === false)) PG.toast("Výcvik uložený.");
     nacitane.log = false; nacitane.xp = false;
   }
@@ -176,10 +196,10 @@
   function vykresliUdalosti() {
     var box = $("#ad-udalosti");
     if (!UDALOSTI.length) { PG.prazdne(box, "Žiadna vypísaná misia ani výcvik. Vytvor novú udalosť vyššie."); PG.vypln($("#ad-doch"), null); return; }
-    PG.vypln(box, UDALOSTI.map(function (u) {
-      return el("button", { "class": "chip", attrs: { type: "button", "aria-pressed": String(u.id === AKT_UD) }, on: { click: function () { AKT_UD = u.id; vykresliUdalosti(); } } },
+    sFokusom(box, function () { PG.vypln(box, UDALOSTI.map(function (u) {
+      return el("button", { "class": "chip", attrs: { type: "button", "data-k": "u" + u.id, "aria-pressed": String(u.id === AKT_UD) }, on: { click: function () { AKT_UD = u.id; vykresliUdalosti(); } } },
         [el("small", { text: PG.typNazov(u.typ).toUpperCase() }), PG.denCas(u.datum) + " · " + (u.nazov || "")]);
-    }));
+    })); });
     if (AKT_UD) nacitajDochadzku(AKT_UD);
   }
   async function nacitajDochadzku(misiaId) {
@@ -208,15 +228,21 @@
     var stav = c.dochadzka || null;
     var seg = el("div", { "class": "seg", attrs: { role: "group", "aria-label": "Dochádzka: " + c.nick } });
     var nastav = function (s) { PG.$$("button", seg).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-s") === s)); }); };
+    // aria-disabled namiesto disabled: fokus ostane na kliknutom tlačidle
+    var zamkni = function (ano) {
+      if (ano) seg.setAttribute("aria-busy", "true"); else seg.removeAttribute("aria-busy");
+      PG.$$("button", seg).forEach(function (b) { if (ano) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled"); });
+    };
     [["dorazil", "Dorazil"], ["osprav", "Ospravedlnený"], ["nedorazil", "Nedorazil"]].forEach(function (s) {
       seg.appendChild(el("button", {
         text: s[1], attrs: { type: "button", "data-s": s[0], "aria-pressed": String(stav === s[0]) },
         on: {
-          click: async function (e) {
-            var b = e.currentTarget, povodny = stav, novy = stav === s[0] ? null : s[0];
-            stav = novy; nastav(novy); b.disabled = true;
+          click: async function () {
+            if (seg.getAttribute("aria-busy") === "true") return; // predchádzajúci klik ešte beží
+            var povodny = stav, novy = stav === s[0] ? null : s[0];
+            stav = novy; nastav(novy); zamkni(true);
             var v = await PG.volaj("uloz-dochadzku", { misiaId: misiaId, clenId: c.clen_id, stav: novy });
-            b.disabled = false;
+            zamkni(false);
             if (!ok(v, "Dochádzka sa neuložila")) { stav = povodny; nastav(povodny); return; }
             PG.toast(novy ? "Dochádzka uložená." : "Dochádzka zrušená.");
             nacitane.xp = false;
@@ -256,7 +282,7 @@
       var nazov = f.nazov.value.trim(), dt = f.datum.value;
       msg.className = "form-msg";
       if (!nazov || !dt) { msg.textContent = "Vyplň aspoň názov a dátum."; msg.className = "form-msg is-err"; return; }
-      var t = new Date(dt); if (isNaN(t)) { msg.textContent = "Neplatný dátum."; msg.className = "form-msg is-err"; return; }
+      var t = PG.zVstupuBA(dt); if (!t) { msg.textContent = "Neplatný dátum."; msg.className = "form-msg is-err"; return; }
       var mp = PG.hodnotyMisie(f);
       if (mp.chyba) { msg.textContent = mp.chyba; msg.className = "form-msg is-err"; return; }
       var b = $("button[type=submit]", f); PG.zaneprazdni(b, true, "Posielam…"); msg.textContent = "Ukladám a posielam na Discord…";
@@ -273,8 +299,7 @@
   // formulár úpravy misie (nadchádzajúca aj archív) — zmena sa prepíše aj do oznámenia na Discorde
   function formUpravy(m, poUlozeni) {
     var edit = el("form", { "class": "form-grid ad-edit", hidden: true, attrs: { "data-mt": "" } });
-    var lok = "";
-    try { var d = new Date(m.datum); lok = new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); } catch (x) { }
+    var lok = PG.vstupBA(m.datum);
     var pole = function (lbl, name, typ, hod, full) {
       var inp = typ === "textarea" ? el("textarea", { "class": "textarea", attrs: { name: name, maxlength: 2000 } }) : el("input", { "class": "input", attrs: { name: name, type: typ || "text", maxlength: 140 } });
       inp.value = hod || "";
@@ -284,7 +309,7 @@
     typ.value = m.typ || "misia";
     var msg = el("span", { "class": "form-msg", attrs: { "aria-live": "polite" } });
     PG.vypln(edit, [
-      pole("Názov", "nazov", "text", m.nazov), pole("Dátum a čas", "datum", "datetime-local", lok),
+      pole("Názov", "nazov", "text", m.nazov), pole("Dátum a čas (SR/ČR)", "datum", "datetime-local", lok),
       el("label", { "class": "field" }, [el("span", { text: "Typ" }), typ])
     ].concat(PG.polaMisie(m), [
       pole("Briefing", "brief", "textarea", m.brief, true),
@@ -298,13 +323,12 @@
       var mp = PG.hodnotyMisie(edit);
       if (mp.chyba) { msg.textContent = mp.chyba; msg.className = "form-msg is-err"; return; }
       var extra = Object.assign({ nazov: nazov, typ: edit.typ.value, brief: edit.brief.value.trim() }, mp);
-      if (edit.datum.value) { var t = new Date(edit.datum.value); if (!isNaN(t)) extra.datum = t.toISOString(); }
+      if (edit.datum.value) { var t = PG.zVstupuBA(edit.datum.value); if (t) extra.datum = t.toISOString(); }
       var b = $("button[type=submit]", edit); PG.zaneprazdni(b, true, "Ukladám…");
       var v = await PG.volaj("sprava-misie", Object.assign({ misiaId: m.id, akcia: "upravit" }, extra));
       PG.zaneprazdni(b, false);
       if (!ok(v, "Úprava zlyhala")) return;
-      if (v.discord && v.discord.ok === false) PG.toast("Misia upravená, ale oznámenie na Discorde sa neaktualizovalo (" + (v.discord.detail || "chyba") + ").", "err");
-      else PG.toast(m.discord_msg_id ? "Misia upravená aj na Discorde." : "Misia upravená.");
+      if (!(v.discord && v.discord.ok === false)) PG.toast(m.discord_msg_id ? "Misia upravená aj na Discorde." : "Misia upravená.");
       poUlozeni();
     });
     return edit;
