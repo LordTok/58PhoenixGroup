@@ -327,6 +327,9 @@
       PG.chybaBox($("#cz-misia"), "Nástenku sa nepodarilo načítať (" + PG.chybaText(v) + ").", nacitajPrehlad);
       return;
     }
+    vykresliPrehlad(v);
+  }
+  function vykresliPrehlad(v) {
     PREHLAD = v;
     PG.doplnUcet({ neaktivny_do: v.neaktivita && PG.jeNeaktivny(v.neaktivita["do"]) ? v.neaktivita["do"] : null });
     vykresliNeakBanner(); vykresliMisiu(); vykresliOznamy();
@@ -337,8 +340,9 @@
   }
   async function nacitajProfil() {
     var v = await PG.volaj("nacitaj-profil", {});
-    if (v && !v.error && v.profil) { PROFIL = v.profil; PG.doplnUcet({ prezyvka: String(PROFIL.prezyvka || "") }); vykresliProfilHlavu(); vykresliPovysenia(); }
+    if (v && !v.error && v.profil) vykresliProfil(v.profil);
   }
+  function vykresliProfil(p) { PROFIL = p; PG.doplnUcet({ prezyvka: String(PROFIL.prezyvka || "") }); vykresliProfilHlavu(); vykresliPovysenia(); }
 
   // ---------- ČLENOVIA ----------
   function riadokClena(m) {
@@ -418,12 +422,17 @@
   // ---------- štart ----------
   async function start() {
     if (location.hash === "#odhlasit") return PG.odhlas();
-    UCET = await PG.overPristup("clen");
+    UCET = await PG.overPristup("clen", true);
     if (!UCET) return;
     initOznamForm();
     $("#cz-hladaj").addEventListener("input", vykresliRoster);
-    PG.nacitavam($("#cz-misia")); PG.nacitavam($("#cz-oznamy")); PG.nacitavam($("#cz-prof"));
-    nacitajPrehlad(); nacitajProfil();
+    // nástenka a profil prišli spolu s overením (1.2.2); ak nie, načítaj ich po starom
+    var st = PG.startData() || {};
+    if (st.prehlad) vykresliPrehlad(st.prehlad); else { PG.nacitavam($("#cz-misia")); PG.nacitavam($("#cz-oznamy")); nacitajPrehlad(); }
+    if (st.profil) vykresliProfil(st.profil); else { PG.nacitavam($("#cz-prof")); nacitajProfil(); }
+    // prednačítaj členov a kalendár na pozadí — až PO overení členstva, prepnutie záložky je potom okamžité
+    nacitane.clenovia = true; nacitajClenov();
+    nacitane.kalendar = true; nacitajKalendar();
     PG.zalozky({ nastenka: 1, clenovia: 1, kalendar: 1, archiv: 1, profil: 1 }, "nastenka", function (id) {
       if (id === "clenovia" && !nacitane.clenovia) { nacitane.clenovia = true; nacitajClenov(); }
       if (id === "kalendar" && !nacitane.kalendar) { nacitane.kalendar = true; nacitajKalendar(); }

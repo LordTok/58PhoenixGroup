@@ -111,7 +111,11 @@
 
   // Overí reláciu + členstvo na serveri. potreba: "clen" | "velitel"
   // Vráti { nick, avatar, rola } alebo null (a ukáže bránu).
-  PG.overPristup = async function (potreba) {
+  // sDatami (1.2.2): server pošle hneď aj nástenku a profil — LEN ak overenie prejde.
+  // Dáta sa držia iba v pamäti stránky (PG.startData), nikdy v úložisku prehliadača.
+  var START = null;
+  PG.startData = function () { var d = START; START = null; return d; };
+  PG.overPristup = async function (potreba, sDatami) {
     brana("overujem");
     var s = await relacia();
     if (!s) { PG.ulozUcet(null); PG.obnovNav(); brana("login"); return null; }
@@ -119,13 +123,14 @@
     var discordId = ident ? ident.id : (s.user.user_metadata || {}).provider_id;
     if (!discordId) { brana("login"); return null; }
     // identitu si server berie z prihlasovacieho tokenu, nie z tela požiadavky (1.2.1)
-    var v = await PG.volaj("over-clenstvo", {});
+    var v = await PG.volaj("over-clenstvo", sDatami ? { s_datami: true } : {});
     if (!v || v.error) { if (!(v && v.vyprsalo)) brana("chyba"); return null; }
     if (!v.je_clen) { PG.ulozUcet(null); brana("nie-clen"); return null; }
     var stary = PG.ucet() || {};
     var ucet = { nick: String(v.nick || ""), avatar: PG.imgUrl(v.avatar_url), rola: v.je_velitel ? "velitel" : "clen",
       prezyvka: stary.prezyvka || "", neaktivny_do: stary.neaktivny_do || null }; // prezývku a neaktivitu doplní členská zóna
     PG.ulozUcet(ucet);
+    START = sDatami ? { prehlad: v.prehlad || null, profil: v.profil || null } : null;
     PG.obnovNav();
     if (potreba === "velitel" && ucet.rola !== "velitel") { brana("nie-velitel"); return null; }
     if (gate) gate.hidden = true;
